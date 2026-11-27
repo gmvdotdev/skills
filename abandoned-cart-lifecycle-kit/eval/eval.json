@@ -1,0 +1,181 @@
+{
+  "slug": "abandoned-cart-lifecycle-kit",
+  "archetype": "lifecycle-email",
+  "sidekickSupported": true,
+  "input": {
+    "file": "assets/sample-cart-brand.json",
+    "minimumRecords": 15,
+    "records": "products"
+  },
+  "outputFiles": [
+    "flow-blueprint.json",
+    "01-reminder.shopify.html",
+    "01-reminder.klaviyo.html",
+    "02-reassurance.shopify.html",
+    "02-reassurance.klaviyo.html",
+    "03-incentive.shopify.html",
+    "03-incentive.klaviyo.html",
+    "preview.html"
+  ],
+  "assertions": [
+    {
+      "kind": "json",
+      "file": "flow-blueprint.json",
+      "path": "productsReviewed",
+      "equals": 18
+    },
+    {
+      "kind": "json",
+      "file": "flow-blueprint.json",
+      "path": "trigger",
+      "equals": "checkout_started"
+    },
+    {
+      "kind": "json",
+      "file": "flow-blueprint.json",
+      "path": "steps.0.delayHours",
+      "equals": 1
+    },
+    {
+      "kind": "json",
+      "file": "flow-blueprint.json",
+      "path": "steps.1.delayHours",
+      "equals": 24
+    },
+    {
+      "kind": "json",
+      "file": "flow-blueprint.json",
+      "path": "steps.2.delayHours",
+      "equals": 72
+    },
+    {
+      "kind": "json",
+      "file": "flow-blueprint.json",
+      "path": "steps.2.waitAfterPreviousHours",
+      "equals": 48
+    },
+    {
+      "kind": "json",
+      "file": "flow-blueprint.json",
+      "path": "steps.2.offer.percent",
+      "equals": 10
+    },
+    {
+      "kind": "json",
+      "file": "flow-blueprint.json",
+      "path": "steps.2.offer.minSubtotalCents",
+      "equals": 7500
+    },
+    {
+      "kind": "json",
+      "file": "flow-blueprint.json",
+      "path": "steps.2.offer.expiresHours",
+      "equals": 24
+    },
+    {
+      "kind": "json",
+      "file": "flow-blueprint.json",
+      "path": "suppressions.1",
+      "equals": "marketing_not_permitted"
+    },
+    {
+      "kind": "jsonLength",
+      "file": "flow-blueprint.json",
+      "path": "steps",
+      "equals": 3
+    },
+    {
+      "kind": "contains",
+      "file": "01-reminder.shopify.html",
+      "equals": "{{ unsubscribe_link }}"
+    },
+    {
+      "kind": "contains",
+      "file": "02-reassurance.shopify.html",
+      "equals": "{{ unsubscribe_link }}"
+    },
+    {
+      "kind": "contains",
+      "file": "03-incentive.shopify.html",
+      "equals": "{{ unsubscribe_link }}"
+    },
+    {
+      "kind": "contains",
+      "file": "01-reminder.klaviyo.html",
+      "equals": "{% unsubscribe %}"
+    },
+    {
+      "kind": "contains",
+      "file": "02-reassurance.klaviyo.html",
+      "equals": "{% unsubscribe %}"
+    },
+    {
+      "kind": "contains",
+      "file": "03-incentive.klaviyo.html",
+      "equals": "{% unsubscribe %}"
+    },
+    {
+      "kind": "contains",
+      "file": "01-reminder.shopify.html",
+      "equals": "{{ abandoned_checkout.url }}"
+    },
+    {
+      "kind": "contains",
+      "file": "01-reminder.klaviyo.html",
+      "equals": "{{ event.extra.checkout_url }}"
+    }
+  ],
+  "summaryMetrics": [
+    {
+      "label": "Reminder after (hours)",
+      "file": "flow-blueprint.json",
+      "path": "steps.0.delayHours"
+    },
+    {
+      "label": "Final send after (hours)",
+      "file": "flow-blueprint.json",
+      "path": "steps.2.delayHours"
+    },
+    {
+      "label": "Eligible incentive",
+      "file": "flow-blueprint.json",
+      "path": "steps.2.offer.percent",
+      "format": "percent"
+    }
+  ],
+  "screenshot": {
+    "file": "preview.html",
+    "title": "Three-email recovery sequence",
+    "viewports": [
+      {
+        "viewport": "desktop",
+        "width": 1280,
+        "height": 800
+      }
+    ],
+    "checks": [
+      {
+        "selector": ".mail-frame",
+        "action": "count",
+        "equals": 3
+      },
+      {
+        "selector": ".metric strong",
+        "action": "count",
+        "equals": 3
+      },
+      {
+        "frame": "iframe[title=\"Still thinking it over?\"]",
+        "selector": "h1",
+        "action": "text",
+        "equals": "Ready when you are."
+      },
+      {
+        "frame": "iframe[title=\"A little time to make it yours\"]",
+        "selector": "h1",
+        "action": "text",
+        "equals": "Take 10% off."
+      }
+    ]
+  }
+}

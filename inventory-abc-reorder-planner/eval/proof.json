@@ -1,0 +1,41 @@
+{
+  "slug": "inventory-abc-reorder-planner",
+  "archetype": "data-dashboard",
+  "testedAt": "2026-11-27T15:25:21.329Z",
+  "runnerHost": "Local Node.js CLI",
+  "runnerRuntime": "Node.js v24.22.1 · Playwright 1.58.0 · Chromium 159.0.8154.6",
+  "durationMs": 170.452,
+  "dataSource": "assets/sample-inventory.csv",
+  "assertionsPassed": 12,
+  "assertionsTotal": 12,
+  "sidekickSupported": true,
+  "summaryMetrics": [
+    {
+      "label": "SKUs planned",
+      "value": 24
+    },
+    {
+      "label": "Stockout risks",
+      "value": 4
+    },
+    {
+      "label": "Excess capital",
+      "value": "$4,663.00"
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "screenshot",
+      "title": "Inventory and reorder dashboard",
+      "viewport": "desktop",
+      "src": "/proofs/inventory-abc-reorder-planner/desktop.png",
+      "width": 1280,
+      "height": 800
+    }
+  ],
+  "outputFiles": [
+    "reorder-plan.csv",
+    "report.json",
+    "dashboard.html"
+  ]
+}

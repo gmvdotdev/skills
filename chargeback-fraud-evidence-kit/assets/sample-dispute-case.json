@@ -1,0 +1,175 @@
+{
+  "caseId": "DP-OO-10482",
+  "processor": "stripe",
+  "network": "visa",
+  "reason": "product_not_received",
+  "reasonCode": "13.1",
+  "asOf": "2026-10-25",
+  "deadline": "2026-10-30",
+  "order": {
+    "id": "FW-51803",
+    "placedAt": "2026-10-12T13:42:00Z",
+    "amount": "184.00",
+    "discount": "8.00",
+    "currency": "USD",
+    "shipMarket": "US",
+    "shippingAddressMatched": true,
+    "items": [
+      {
+        "sku": "FW-PK22",
+        "name": "Rolltop Daypack 22L",
+        "quantity": 1,
+        "amount": 116
+      },
+      {
+        "sku": "FW-BT60",
+        "name": "Trail Bottle 600 mL",
+        "quantity": 1,
+        "amount": 34
+      },
+      {
+        "sku": "FW-TP01",
+        "name": "Transit Tech Pouch",
+        "quantity": 1,
+        "amount": 42
+      }
+    ]
+  },
+  "payment": {
+    "authorizedAt": "2026-10-12T13:43:00Z",
+    "result": "authorized",
+    "avs": "match",
+    "cvv": "match",
+    "threeDS": "not_performed",
+    "authorizationRef": "PAY-81K7"
+  },
+  "shipment": {
+    "carrier": "ParcelPath Express",
+    "trackingRef": "DEMO-TRK-771542",
+    "status": "delivered",
+    "deliveredAt": "2026-10-17T18:42:00Z",
+    "proofRef": "POD-771542 photo",
+    "promisedBy": "2026-10-19"
+  },
+  "policy": {
+    "publishedAt": "2026-08-01",
+    "snapshotRef": "POL-2026-08",
+    "acknowledgedAt": "2026-10-12T13:41:00Z",
+    "summary": "Orders ship to the checkout address. Unused items are returnable within 30 days of delivery."
+  },
+  "refund": {
+    "status": "none",
+    "checkedAt": "2026-10-24T16:22:00Z",
+    "ledgerRef": "REF-51803"
+  },
+  "events": [
+    {
+      "at": "2026-10-12T13:41:00Z",
+      "kind": "checkout",
+      "detail": "Buyer acknowledged delivery and return policy",
+      "reference": "POL-2026-08"
+    },
+    {
+      "at": "2026-10-12T13:42:00Z",
+      "kind": "order",
+      "detail": "Three items ordered for delivery in the United States",
+      "reference": "FW-51803"
+    },
+    {
+      "at": "2026-10-12T13:43:00Z",
+      "kind": "payment",
+      "detail": "Authorization approved; AVS and CVV matched",
+      "reference": "PAY-81K7"
+    },
+    {
+      "at": "2026-10-12T13:51:00Z",
+      "kind": "order",
+      "detail": "Order confirmation queued",
+      "reference": "OMS-51803"
+    },
+    {
+      "at": "2026-10-13T10:10:00Z",
+      "kind": "fulfillment",
+      "detail": "Order released to US East warehouse",
+      "reference": "WMS-103"
+    },
+    {
+      "at": "2026-10-13T17:15:00Z",
+      "kind": "shipment",
+      "detail": "Carrier received package",
+      "reference": "SCAN-100"
+    },
+    {
+      "at": "2026-10-13T18:20:00Z",
+      "kind": "shipment",
+      "detail": "Shipment update queued",
+      "reference": "SHIP-51803"
+    },
+    {
+      "at": "2026-10-14T07:18:00Z",
+      "kind": "shipment",
+      "detail": "Package departed regional origin hub",
+      "reference": "SCAN-101"
+    },
+    {
+      "at": "2026-10-15T09:33:00Z",
+      "kind": "shipment",
+      "detail": "Linehaul transfer completed",
+      "reference": "SCAN-102"
+    },
+    {
+      "at": "2026-10-16T15:54:00Z",
+      "kind": "shipment",
+      "detail": "Package sorted at destination hub",
+      "reference": "SCAN-103"
+    },
+    {
+      "at": "2026-10-17T11:06:00Z",
+      "kind": "shipment",
+      "detail": "Package out for delivery",
+      "reference": "SCAN-104"
+    },
+    {
+      "at": "2026-10-17T18:42:00Z",
+      "kind": "shipment",
+      "detail": "Carrier marked delivered; photo reference captured",
+      "reference": "POD-771542"
+    },
+    {
+      "at": "2026-10-19T09:31:00Z",
+      "kind": "support",
+      "detail": "Buyer opened a non-receipt ticket",
+      "reference": "CS-7742"
+    },
+    {
+      "at": "2026-10-19T13:42:00Z",
+      "kind": "support",
+      "detail": "Agent requested secure delivery-location confirmation",
+      "reference": "CS-7742-2"
+    },
+    {
+      "at": "2026-10-21T15:09:00Z",
+      "kind": "support",
+      "detail": "Buyer reported package was still missing",
+      "reference": "CS-7742-3"
+    },
+    {
+      "at": "2026-10-23T10:59:00Z",
+      "kind": "dispute",
+      "detail": "Non-receipt dispute recorded",
+      "reference": "DP-OO-10482"
+    },
+    {
+      "at": "2026-10-24T16:22:00Z",
+      "kind": "refund",
+      "detail": "Ledger checked; no refund recorded",
+      "reference": "REF-51803"
+    },
+    {
+      "at": "2026-10-25T14:00:00Z",
+      "kind": "review",
+      "detail": "Carrier notification delivery remains unverified",
+      "reference": "REVIEW-03"
+    }
+  ]
+}

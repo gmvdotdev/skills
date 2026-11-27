@@ -1,0 +1,46 @@
+{
+  "slug": "abandoned-cart-lifecycle-kit",
+  "archetype": "lifecycle-email",
+  "testedAt": "2026-11-27T15:25:21.325Z",
+  "runnerHost": "Local Node.js CLI",
+  "runnerRuntime": "Node.js v24.22.1 · Playwright 1.58.0 · Chromium 159.0.8154.6",
+  "durationMs": 126.217,
+  "dataSource": "assets/sample-cart-brand.json",
+  "assertionsPassed": 23,
+  "assertionsTotal": 23,
+  "sidekickSupported": true,
+  "summaryMetrics": [
+    {
+      "label": "Reminder after (hours)",
+      "value": 1
+    },
+    {
+      "label": "Final send after (hours)",
+      "value": 72
+    },
+    {
+      "label": "Eligible incentive",
+      "value": "10%"
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "screenshot",
+      "title": "Three-email recovery sequence",
+      "viewport": "desktop",
+      "src": "/proofs/abandoned-cart-lifecycle-kit/desktop.png",
+      "width": 1280,
+      "height": 800
+    }
+  ],
+  "outputFiles": [
+    "flow-blueprint.json",
+    "01-reminder.shopify.html",
+    "01-reminder.klaviyo.html",
+    "02-reassurance.shopify.html",
+    "02-reassurance.klaviyo.html",
+    "03-incentive.shopify.html",
+    "03-incentive.klaviyo.html",
+    "preview.html"
+  ]
+}

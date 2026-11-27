@@ -1,0 +1,130 @@
+{
+  "slug": "google-meta-shopping-feed-qa",
+  "archetype": "seo-catalog-feed",
+  "sidekickSupported": false,
+  "input": {
+    "file": "assets/sample-shopping-feed.csv",
+    "minimumRecords": 15
+  },
+  "outputFiles": [
+    "cleaned-feed.tsv",
+    "cleaned-meta-feed.tsv",
+    "report.json",
+    "report.html"
+  ],
+  "assertions": [
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "inputRows",
+      "equals": 22
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "initiallyPassing",
+      "equals": 2
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "passRate",
+      "equals": 9.09
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "cleanRows",
+      "equals": 12
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "metaRows",
+      "equals": 12
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "heldRows",
+      "equals": 10
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "autoFixedItems",
+      "equals": 10
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "findings.0.after",
+      "equals": "Rolltop daypack 22L"
+    },
+    {
+      "kind": "delimitedRows",
+      "file": "cleaned-feed.tsv",
+      "equals": 12
+    },
+    {
+      "kind": "delimitedRows",
+      "file": "cleaned-meta-feed.tsv",
+      "equals": 12
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "cleaned-feed.tsv",
+      "row": 0,
+      "column": "availability",
+      "equals": "in_stock"
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "cleaned-meta-feed.tsv",
+      "row": 0,
+      "column": "availability",
+      "equals": "in stock"
+    }
+  ],
+  "summaryMetrics": [
+    {
+      "label": "Initial pass rate",
+      "file": "report.json",
+      "path": "passRate",
+      "format": "percent"
+    },
+    {
+      "label": "Cleaned offers",
+      "file": "report.json",
+      "path": "cleanRows"
+    },
+    {
+      "label": "Held offers",
+      "file": "report.json",
+      "path": "heldRows"
+    }
+  ],
+  "screenshot": {
+    "file": "report.html",
+    "title": "Shopping feed QA report",
+    "viewports": [
+      {
+        "viewport": "desktop",
+        "width": 1280,
+        "height": 800
+      }
+    ],
+    "checks": [
+      {
+        "selector": "h1",
+        "action": "text",
+        "equals": "Shopping feed QA"
+      },
+      {
+        "selector": ".metric",
+        "action": "count",
+        "equals": 4
+      }
+    ]
+  }
+}

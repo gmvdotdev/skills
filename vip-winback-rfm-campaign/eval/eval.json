@@ -1,0 +1,170 @@
+{
+  "slug": "vip-winback-rfm-campaign",
+  "archetype": "lifecycle-email",
+  "sidekickSupported": true,
+  "input": {
+    "file": "assets/sample-customers.csv",
+    "minimumRecords": 30
+  },
+  "outputFiles": [
+    "report.json",
+    "rfm-segments.csv",
+    "klaviyo-audience.csv",
+    "shopify-segments.csv",
+    "vip-appreciation.shopify.html",
+    "vip-appreciation.klaviyo.html",
+    "winback-reminder.shopify.html",
+    "winback-reminder.klaviyo.html",
+    "preview.html"
+  ],
+  "assertions": [
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "customers",
+      "equals": 32
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "contactable",
+      "equals": 27
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "campaignEligible",
+      "equals": 12
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "breakdown.0.customers",
+      "equals": 8
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "breakdown.0.contactable",
+      "equals": 6
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "breakdown.1.customers",
+      "equals": 8
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "breakdown.2.customers",
+      "equals": 7
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "breakdown.3.customers",
+      "equals": 9
+    },
+    {
+      "kind": "jsonLength",
+      "file": "report.json",
+      "path": "breakdown",
+      "equals": 4
+    },
+    {
+      "kind": "delimitedRows",
+      "file": "rfm-segments.csv",
+      "equals": 32
+    },
+    {
+      "kind": "delimitedRows",
+      "file": "klaviyo-audience.csv",
+      "equals": 12
+    },
+    {
+      "kind": "delimitedRows",
+      "file": "shopify-segments.csv",
+      "equals": 12
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "shopify-segments.csv",
+      "row": 0,
+      "column": "Tags",
+      "equals": "gmv-rfm-champions"
+    },
+    {
+      "kind": "contains",
+      "file": "vip-appreciation.shopify.html",
+      "equals": "{{ unsubscribe_link }}"
+    },
+    {
+      "kind": "contains",
+      "file": "winback-reminder.shopify.html",
+      "equals": "{{ unsubscribe_link }}"
+    },
+    {
+      "kind": "contains",
+      "file": "vip-appreciation.klaviyo.html",
+      "equals": "{% unsubscribe %}"
+    },
+    {
+      "kind": "contains",
+      "file": "winback-reminder.klaviyo.html",
+      "equals": "{% unsubscribe %}"
+    }
+  ],
+  "summaryMetrics": [
+    {
+      "label": "Profiles scored",
+      "file": "report.json",
+      "path": "customers"
+    },
+    {
+      "label": "Campaign eligible",
+      "file": "report.json",
+      "path": "campaignEligible"
+    },
+    {
+      "label": "Champions",
+      "file": "report.json",
+      "path": "breakdown.0.customers"
+    }
+  ],
+  "screenshot": {
+    "file": "preview.html",
+    "title": "RFM audience and email previews",
+    "viewports": [
+      {
+        "viewport": "desktop",
+        "width": 1280,
+        "height": 800
+      }
+    ],
+    "checks": [
+      {
+        "selector": "h1",
+        "action": "text",
+        "equals": "VIP & win-back segments"
+      },
+      {
+        "selector": ".mail-frame",
+        "action": "count",
+        "equals": 2
+      },
+      {
+        "frame": "iframe[title=\"A thank-you for coming back\"]",
+        "selector": "h1",
+        "action": "text",
+        "equals": "The best part is you."
+      },
+      {
+        "frame": "iframe[title=\"Find your next favorite\"]",
+        "selector": "h1",
+        "action": "text",
+        "equals": "The trail is still here."
+      }
+    ]
+  }
+}

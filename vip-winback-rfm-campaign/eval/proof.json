@@ -1,0 +1,47 @@
+{
+  "slug": "vip-winback-rfm-campaign",
+  "archetype": "lifecycle-email",
+  "testedAt": "2026-11-27T15:25:21.331Z",
+  "runnerHost": "Local Node.js CLI",
+  "runnerRuntime": "Node.js v24.22.1 · Playwright 1.58.0 · Chromium 159.0.8154.6",
+  "durationMs": 252.714,
+  "dataSource": "assets/sample-customers.csv",
+  "assertionsPassed": 21,
+  "assertionsTotal": 21,
+  "sidekickSupported": true,
+  "summaryMetrics": [
+    {
+      "label": "Profiles scored",
+      "value": 32
+    },
+    {
+      "label": "Campaign eligible",
+      "value": 12
+    },
+    {
+      "label": "Champions",
+      "value": 8
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "screenshot",
+      "title": "RFM audience and email previews",
+      "viewport": "desktop",
+      "src": "/proofs/vip-winback-rfm-campaign/desktop.png",
+      "width": 1280,
+      "height": 800
+    }
+  ],
+  "outputFiles": [
+    "report.json",
+    "rfm-segments.csv",
+    "klaviyo-audience.csv",
+    "shopify-segments.csv",
+    "vip-appreciation.shopify.html",
+    "vip-appreciation.klaviyo.html",
+    "winback-reminder.shopify.html",
+    "winback-reminder.klaviyo.html",
+    "preview.html"
+  ]
+}

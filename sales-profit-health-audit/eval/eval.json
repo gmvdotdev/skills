@@ -1,0 +1,165 @@
+{
+  "slug": "sales-profit-health-audit",
+  "archetype": "data-dashboard",
+  "sidekickSupported": true,
+  "input": {
+    "file": "assets/sample-orders.csv",
+    "minimumRecords": 30
+  },
+  "outputFiles": [
+    "report.json",
+    "dashboard.html"
+  ],
+  "assertions": [
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "inputRows",
+      "equals": 37
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "period.start",
+      "equals": "2026-10-19"
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "period.priorStart",
+      "equals": "2026-10-12"
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "current.orders",
+      "equals": 18
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "current.grossSales",
+      "equals": 1237
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "current.netSalesCents",
+      "equals": 90600
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "current.aov",
+      "equals": 50.33
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "current.refundRatePct",
+      "equals": 24.37
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "current.paymentFees",
+      "equals": 40.14
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "current.grossMarginPct",
+      "equals": 42.27
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "current.contribution",
+      "equals": 342.86
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "wowPct",
+      "equals": -30.95
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "topSkus.0.sku",
+      "equals": "FW-PK22"
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "worstSkus.0.grossProfit",
+      "equals": -62
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "alerts.4.type",
+      "equals": "Net sales slowdown"
+    },
+    {
+      "kind": "jsonLength",
+      "file": "report.json",
+      "path": "daily",
+      "equals": 7
+    },
+    {
+      "kind": "jsonLength",
+      "file": "report.json",
+      "path": "alerts",
+      "equals": 5
+    }
+  ],
+  "summaryMetrics": [
+    {
+      "label": "Net sales",
+      "file": "report.json",
+      "path": "current.netSales",
+      "format": "usd"
+    },
+    {
+      "label": "Gross margin",
+      "file": "report.json",
+      "path": "current.grossMarginPct",
+      "format": "percent"
+    },
+    {
+      "label": "Refund rate",
+      "file": "report.json",
+      "path": "current.refundRatePct",
+      "format": "percent"
+    }
+  ],
+  "screenshot": {
+    "file": "dashboard.html",
+    "title": "Sales and profit dashboard",
+    "viewports": [
+      {
+        "viewport": "desktop",
+        "width": 1280,
+        "height": 800
+      }
+    ],
+    "checks": [
+      {
+        "selector": "h1",
+        "action": "text",
+        "equals": "Sales & profit health"
+      },
+      {
+        "selector": ".metric",
+        "action": "count",
+        "equals": 5
+      },
+      {
+        "selector": ".trend svg",
+        "action": "visible",
+        "equals": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "slug": "checkout-trust-urgency-kit",
+  "archetype": "storefront-ui",
+  "testedAt": "2026-11-27T15:25:21.328Z",
+  "runnerHost": "Local Node.js CLI",
+  "runnerRuntime": "Node.js v24.22.1 · Playwright 1.58.0 · Chromium 159.0.8154.6",
+  "durationMs": 64.062,
+  "dataSource": "assets/sample-store-policy.json",
+  "assertionsPassed": 20,
+  "assertionsTotal": 20,
+  "sidekickSupported": true,
+  "summaryMetrics": [
+    {
+      "label": "Shipping threshold",
+      "value": "$150.00"
+    },
+    {
+      "label": "Remaining for free shipping",
+      "value": "$12.00"
+    },
+    {
+      "label": "Shipping progress",
+      "value": "92%"
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "screenshot",
+      "title": "Cart shipping and trust preview",
+      "viewport": "desktop",
+      "src": "/proofs/checkout-trust-urgency-kit/desktop.png",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "kind": "screenshot",
+      "title": "Cart shipping and trust preview",
+      "viewport": "mobile",
+      "src": "/proofs/checkout-trust-urgency-kit/mobile.png",
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "outputFiles": [
+    "trust-urgency-strip.liquid",
+    "shipping-policy.json",
+    "preview.html"
+  ]
+}

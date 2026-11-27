@@ -1,0 +1,140 @@
+{
+  "slug": "wismo-returns-support-playbook",
+  "archetype": "ops-support-compliance",
+  "sidekickSupported": true,
+  "input": {
+    "file": "assets/sample-tickets-returns.csv",
+    "minimumRecords": 25
+  },
+  "outputFiles": [
+    "support-macros.json",
+    "report.json",
+    "report.html"
+  ],
+  "assertions": [
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "tickets",
+      "equals": 30
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "classified",
+      "equals": 29
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "medianResponseHours",
+      "equals": 11
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "beyond24h",
+      "equals": 8
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "causes.0.id",
+      "equals": "wismo"
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "causes.0.count",
+      "equals": 10
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "bySku.0.sku",
+      "equals": "FW-PK22"
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "bySku.0.tickets",
+      "equals": 11
+    },
+    {
+      "kind": "json",
+      "file": "support-macros.json",
+      "path": "gorgias.0.actions.0.name",
+      "equals": "setResponseText"
+    },
+    {
+      "kind": "json",
+      "file": "support-macros.json",
+      "path": "zendesk.0.macro.active",
+      "equals": false
+    },
+    {
+      "kind": "json",
+      "file": "support-macros.json",
+      "path": "zendesk.0.macro.actions.0.field",
+      "equals": "comment_value"
+    },
+    {
+      "kind": "jsonLength",
+      "file": "support-macros.json",
+      "path": "macros",
+      "equals": 7
+    },
+    {
+      "kind": "jsonLength",
+      "file": "support-macros.json",
+      "path": "gorgias",
+      "equals": 7
+    },
+    {
+      "kind": "jsonLength",
+      "file": "support-macros.json",
+      "path": "zendesk",
+      "equals": 7
+    }
+  ],
+  "summaryMetrics": [
+    {
+      "label": "Tickets reviewed",
+      "file": "report.json",
+      "path": "tickets"
+    },
+    {
+      "label": "Order-status contacts",
+      "file": "report.json",
+      "path": "causes.0.count"
+    },
+    {
+      "label": "Median reply (hours)",
+      "file": "report.json",
+      "path": "medianResponseHours"
+    }
+  ],
+  "screenshot": {
+    "file": "report.html",
+    "title": "Support causes and macro preview",
+    "viewports": [
+      {
+        "viewport": "desktop",
+        "width": 1280,
+        "height": 800
+      }
+    ],
+    "checks": [
+      {
+        "selector": "h1",
+        "action": "text",
+        "equals": "Support & returns playbook"
+      },
+      {
+        "selector": ".reply",
+        "action": "visible",
+        "equals": true
+      }
+    ]
+  }
+}

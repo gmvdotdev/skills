@@ -1,0 +1,153 @@
+{
+  "slug": "checkout-trust-urgency-kit",
+  "archetype": "storefront-ui",
+  "sidekickSupported": true,
+  "input": {
+    "file": "assets/sample-store-policy.json",
+    "minimumRecords": 15,
+    "records": "scenarios"
+  },
+  "outputFiles": [
+    "trust-urgency-strip.liquid",
+    "shipping-policy.json",
+    "preview.html"
+  ],
+  "assertions": [
+    {
+      "kind": "json",
+      "file": "shipping-policy.json",
+      "path": "thresholdCents",
+      "equals": 15000
+    },
+    {
+      "kind": "json",
+      "file": "shipping-policy.json",
+      "path": "cart",
+      "equals": {
+        "subtotalCents": 13800,
+        "remainingCents": 1200,
+        "progressPct": 92,
+        "eligible": false
+      }
+    },
+    {
+      "kind": "json",
+      "file": "shipping-policy.json",
+      "path": "nextCutoffAt",
+      "equals": "2026-10-26T19:00:00.000Z"
+    },
+    {
+      "kind": "json",
+      "file": "shipping-policy.json",
+      "path": "scenarios.13.eligible",
+      "equals": false
+    },
+    {
+      "kind": "json",
+      "file": "shipping-policy.json",
+      "path": "scenarios.14.eligible",
+      "equals": true
+    },
+    {
+      "kind": "json",
+      "file": "shipping-policy.json",
+      "path": "scenarios.17.progressPct",
+      "equals": 100
+    },
+    {
+      "kind": "jsonLength",
+      "file": "shipping-policy.json",
+      "path": "scenarios",
+      "equals": 19
+    },
+    {
+      "kind": "liquidSchema",
+      "file": "trust-urgency-strip.liquid",
+      "path": "enabled_on.templates",
+      "equals": [
+        "cart",
+        "product"
+      ]
+    },
+    {
+      "kind": "liquidSchema",
+      "file": "trust-urgency-strip.liquid",
+      "path": "settings.5.default",
+      "equals": false
+    },
+    {
+      "kind": "contains",
+      "file": "trust-urgency-strip.liquid",
+      "equals": "cart.total_price"
+    },
+    {
+      "kind": "json",
+      "file": "shipping-policy.json",
+      "path": "scenarios.18.progressPct",
+      "equals": null
+    },
+    {
+      "kind": "contains",
+      "file": "trust-urgency-strip.liquid",
+      "equals": "localization.country.iso_code == 'US'"
+    }
+  ],
+  "summaryMetrics": [
+    {
+      "label": "Shipping threshold",
+      "file": "shipping-policy.json",
+      "path": "thresholdCents",
+      "format": "usdCents"
+    },
+    {
+      "label": "Remaining for free shipping",
+      "file": "shipping-policy.json",
+      "path": "cart.remainingCents",
+      "format": "usdCents"
+    },
+    {
+      "label": "Shipping progress",
+      "file": "shipping-policy.json",
+      "path": "cart.progressPct",
+      "format": "percent"
+    }
+  ],
+  "screenshot": {
+    "file": "preview.html",
+    "title": "Cart shipping and trust preview",
+    "viewports": [
+      {
+        "viewport": "desktop",
+        "width": 1280,
+        "height": 800
+      },
+      {
+        "viewport": "mobile",
+        "width": 390,
+        "height": 844
+      }
+    ],
+    "checks": [
+      {
+        "selector": "[data-clock]",
+        "action": "text",
+        "equals": "01:22:44"
+      },
+      {
+        "selector": "progress",
+        "action": "visible",
+        "equals": true
+      },
+      {
+        "selector": ".promises span",
+        "action": "count",
+        "equals": 3
+      },
+      {
+        "selector": ".payments span",
+        "action": "count",
+        "equals": 4
+      }
+    ]
+  }
+}

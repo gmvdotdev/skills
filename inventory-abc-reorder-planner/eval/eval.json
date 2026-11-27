@@ -1,0 +1,121 @@
+{
+  "slug": "inventory-abc-reorder-planner",
+  "archetype": "data-dashboard",
+  "sidekickSupported": true,
+  "input": {
+    "file": "assets/sample-inventory.csv",
+    "minimumRecords": 20
+  },
+  "outputFiles": [
+    "reorder-plan.csv",
+    "report.json",
+    "dashboard.html"
+  ],
+  "assertions": [
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "skuCount",
+      "equals": 24
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "bands",
+      "equals": {
+        "A": 7,
+        "B": 8,
+        "C": 9
+      }
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "stockoutRiskCount",
+      "equals": 4
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "reorderUnits",
+      "equals": 150
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "excessCapitalCents",
+      "equals": 466300
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "skus.0.stockoutDate",
+      "equals": "2026-10-29"
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "skus.0.reorderQty",
+      "equals": 43
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "skus.0.daysOfInventory",
+      "equals": 4
+    },
+    {
+      "kind": "delimitedRows",
+      "file": "reorder-plan.csv",
+      "equals": 24
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "reorder-plan.csv",
+      "row": 0,
+      "column": "abc",
+      "equals": "A"
+    }
+  ],
+  "summaryMetrics": [
+    {
+      "label": "SKUs planned",
+      "file": "report.json",
+      "path": "skuCount"
+    },
+    {
+      "label": "Stockout risks",
+      "file": "report.json",
+      "path": "stockoutRiskCount"
+    },
+    {
+      "label": "Excess capital",
+      "file": "report.json",
+      "path": "excessCapitalCents",
+      "format": "usdCents"
+    }
+  ],
+  "screenshot": {
+    "file": "dashboard.html",
+    "title": "Inventory and reorder dashboard",
+    "viewports": [
+      {
+        "viewport": "desktop",
+        "width": 1280,
+        "height": 800
+      }
+    ],
+    "checks": [
+      {
+        "selector": "h1",
+        "action": "text",
+        "equals": "Inventory & reorder plan"
+      },
+      {
+        "selector": ".metric",
+        "action": "count",
+        "equals": 4
+      }
+    ]
+  }
+}

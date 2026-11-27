@@ -1,0 +1,41 @@
+{
+  "slug": "wismo-returns-support-playbook",
+  "archetype": "ops-support-compliance",
+  "testedAt": "2026-11-27T15:25:21.332Z",
+  "runnerHost": "Local Node.js CLI",
+  "runnerRuntime": "Node.js v24.22.1 · Playwright 1.58.0 · Chromium 159.0.8154.6",
+  "durationMs": 130.13,
+  "dataSource": "assets/sample-tickets-returns.csv",
+  "assertionsPassed": 16,
+  "assertionsTotal": 16,
+  "sidekickSupported": true,
+  "summaryMetrics": [
+    {
+      "label": "Tickets reviewed",
+      "value": 30
+    },
+    {
+      "label": "Order-status contacts",
+      "value": 10
+    },
+    {
+      "label": "Median reply (hours)",
+      "value": 11
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "screenshot",
+      "title": "Support causes and macro preview",
+      "viewport": "desktop",
+      "src": "/proofs/wismo-returns-support-playbook/desktop.png",
+      "width": 1280,
+      "height": 800
+    }
+  ],
+  "outputFiles": [
+    "support-macros.json",
+    "report.json",
+    "report.html"
+  ]
+}

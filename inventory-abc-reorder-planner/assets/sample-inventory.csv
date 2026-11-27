@@ -1,0 +1,25 @@
+as_of,sku,title,location,on_hand,inbound,inbound_date,daily_30d,unit_price,unit_cost,lead_days
+2026-10-25,FW-PK22,Rolltop Daypack 22L,US West,33,80,2026-11-03,8.2,116,49,12
+2026-10-25,FW-BT60,Trail Bottle 600 mL,Rotterdam,118,120,2026-10-31,6.8,34,12,18
+2026-10-25,FW-TP01,Transit Tech Pouch,Toronto,9,44,2026-10-26,4.2,42,15,9
+2026-10-25,FW-RC22,Rolltop Rain Cover,US East,26,0,,2.9,22,8,14
+2026-10-25,FW-WC03,Weekender Packing Cubes,US West,40,50,2026-11-06,3.3,49,19,11
+2026-10-25,FW-SL07,Ridge Sling 7L,Rotterdam,91,0,,3.1,64,26,22
+2026-10-25,FW-DP30,Summit Duffle 30L,Toronto,42,24,2026-11-14,2.3,128,62,12
+2026-10-25,FW-MG35,Camp Mug 350 mL,US East,142,0,,1.7,26,9,18
+2026-10-25,FW-CB03,Trail Cable Kit,US West,30,0,,1.3,18,6,9
+2026-10-25,FW-AP15,Commuter 15L Pack,Rotterdam,53,38,2026-11-03,3.2,89,41,14
+2026-10-25,FW-SP02,Dry Sack 2L,Toronto,71,0,,0.6,20,7,11
+2026-10-25,FW-CP05,Canvas Cap,US East,19,0,,0.8,32,11,22
+2026-10-25,FW-TW04,Quick Dry Camp Towel,US West,6,0,,1.1,30,12,12
+2026-10-25,FW-GP01,Washable Gear Pouch,Rotterdam,81,0,,0.2,24,8,18
+2026-10-25,FW-CH09,Camp Utensil Set,Toronto,43,0,,0.5,28,12,9
+2026-10-25,FW-BG15,Summit Boot Bag,US East,89,0,,0.1,54,29,14
+2026-10-25,FW-ST02,Spare Sternum Strap,US West,27,0,,0,12,4,11
+2026-10-25,FW-VT09,Vintage Camp Tote,Rotterdam,67,0,,0.05,48,26,22
+2026-10-25,FW-SP08,Dry Sack 8L,Toronto,37,20,2026-11-02,0.8,32,9,12
+2026-10-25,FW-GT01,Field Repair Tape,US East,8,22,2026-10-25,1.8,14,3,18
+2026-10-25,FW-QZ02,Merino Quarter Zip,US West,26,0,,0.7,92,47,9
+2026-10-25,FW-SB06,Stowaway Belt,Rotterdam,36,0,,1.3,24,10,14
+2026-10-25,FW-WA30,Wool Watch Cap,Toronto,53,0,,1.1,36,13,11
+2026-10-25,FW-DP55,Expedition Duffle 55L,US East,13,0,,0.3,159,68,22

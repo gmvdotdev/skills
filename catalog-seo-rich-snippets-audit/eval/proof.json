@@ -1,0 +1,42 @@
+{
+  "slug": "catalog-seo-rich-snippets-audit",
+  "archetype": "seo-catalog-feed",
+  "testedAt": "2026-11-27T15:25:21.327Z",
+  "runnerHost": "Local Node.js CLI",
+  "runnerRuntime": "Node.js v24.22.1 · Playwright 1.58.0 · Chromium 159.0.8154.6",
+  "durationMs": 125.409,
+  "dataSource": "assets/sample-catalog.csv",
+  "assertionsPassed": 15,
+  "assertionsTotal": 15,
+  "sidekickSupported": true,
+  "summaryMetrics": [
+    {
+      "label": "Catalog health",
+      "value": "83.75%"
+    },
+    {
+      "label": "Field-level findings",
+      "value": 26
+    },
+    {
+      "label": "Schema-ready products",
+      "value": 13
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "screenshot",
+      "title": "Catalog SEO audit report",
+      "viewport": "desktop",
+      "src": "/proofs/catalog-seo-rich-snippets-audit/desktop.png",
+      "width": 1280,
+      "height": 800
+    }
+  ],
+  "outputFiles": [
+    "seo-fixes.csv",
+    "product-schema.jsonld",
+    "report.json",
+    "report.html"
+  ]
+}

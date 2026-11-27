@@ -1,0 +1,180 @@
+{
+  "brand": "Fieldwork Supply",
+  "accent": "#254936",
+  "currency": "USD",
+  "title": "Rolltop Daypack 22L",
+  "description": "Weather-ready ripstop, a padded laptop sleeve and a rolltop that expands for the long way home.",
+  "image": "fieldwork-kit.jpg",
+  "main": {
+    "sku": "FW-PK22",
+    "title": "Rolltop Daypack 22L",
+    "price": 116,
+    "color": "Forest Green",
+    "handle": "rolltop-daypack-22l"
+  },
+  "addOns": [
+    {
+      "sku": "FW-BT60",
+      "title": "Trail Bottle 600 mL",
+      "price": 34,
+      "color": "Moss",
+      "handle": "trail-bottle-600-ml"
+    },
+    {
+      "sku": "FW-TP01",
+      "title": "Transit Tech Pouch",
+      "price": 42,
+      "color": "Charcoal",
+      "handle": "transit-tech-pouch"
+    },
+    {
+      "sku": "FW-RC22",
+      "title": "Rolltop Rain Cover",
+      "price": 22,
+      "color": "Slate",
+      "handle": "rolltop-rain-cover"
+    }
+  ],
+  "tiers": [
+    {
+      "addOns": 1,
+      "discountPct": 5
+    },
+    {
+      "addOns": 2,
+      "discountPct": 12
+    },
+    {
+      "addOns": 3,
+      "discountPct": 15
+    }
+  ],
+  "catalog": [
+    {
+      "sku": "FW-PK22",
+      "title": "Rolltop Daypack 22L",
+      "price": 116,
+      "color": "Forest Green",
+      "handle": "rolltop-daypack-22l"
+    },
+    {
+      "sku": "FW-BT60",
+      "title": "Trail Bottle 600 mL",
+      "price": 34,
+      "color": "Moss",
+      "handle": "trail-bottle-600-ml"
+    },
+    {
+      "sku": "FW-TP01",
+      "title": "Transit Tech Pouch",
+      "price": 42,
+      "color": "Charcoal",
+      "handle": "transit-tech-pouch"
+    },
+    {
+      "sku": "FW-RC22",
+      "title": "Rolltop Rain Cover",
+      "price": 22,
+      "color": "Slate",
+      "handle": "rolltop-rain-cover"
+    },
+    {
+      "sku": "FW-WC03",
+      "title": "Weekender Packing Cubes",
+      "price": 49,
+      "color": "Stone",
+      "handle": "weekender-packing-cubes"
+    },
+    {
+      "sku": "FW-SL07",
+      "title": "Ridge Sling 7L",
+      "price": 64,
+      "color": "Rust",
+      "handle": "ridge-sling-7l"
+    },
+    {
+      "sku": "FW-DP30",
+      "title": "Summit Duffle 30L",
+      "price": 128,
+      "color": "Juniper",
+      "handle": "summit-duffle-30l"
+    },
+    {
+      "sku": "FW-MG35",
+      "title": "Camp Mug 350 mL",
+      "price": 26,
+      "color": "Cream",
+      "handle": "camp-mug-350-ml"
+    },
+    {
+      "sku": "FW-CB03",
+      "title": "Trail Cable Kit",
+      "price": 18,
+      "color": "Ink",
+      "handle": "trail-cable-kit"
+    },
+    {
+      "sku": "FW-AP15",
+      "title": "Commuter 15L Pack",
+      "price": 89,
+      "color": "Sand",
+      "handle": "commuter-15l-pack"
+    },
+    {
+      "sku": "FW-SP02",
+      "title": "Dry Sack 2L",
+      "price": 20,
+      "color": "Teal",
+      "handle": "dry-sack-2l"
+    },
+    {
+      "sku": "FW-CP05",
+      "title": "Canvas Cap",
+      "price": 32,
+      "color": "Ochre",
+      "handle": "canvas-cap"
+    },
+    {
+      "sku": "FW-TW04",
+      "title": "Quick Dry Camp Towel",
+      "price": 30,
+      "color": "Ocean",
+      "handle": "quick-dry-camp-towel"
+    },
+    {
+      "sku": "FW-GP01",
+      "title": "Washable Gear Pouch",
+      "price": 24,
+      "color": "Clay",
+      "handle": "washable-gear-pouch"
+    },
+    {
+      "sku": "FW-CH09",
+      "title": "Camp Utensil Set",
+      "price": 28,
+      "color": "Steel",
+      "handle": "camp-utensil-set"
+    },
+    {
+      "sku": "FW-BG15",
+      "title": "Summit Boot Bag",
+      "price": 54,
+      "color": "Slate",
+      "handle": "summit-boot-bag"
+    },
+    {
+      "sku": "FW-ST02",
+      "title": "Spare Sternum Strap",
+      "price": 12,
+      "color": "Black",
+      "handle": "spare-sternum-strap"
+    },
+    {
+      "sku": "FW-VT09",
+      "title": "Vintage Camp Tote",
+      "price": 48,
+      "color": "Tobacco",
+      "handle": "vintage-camp-tote"
+    }
+  ]
+}

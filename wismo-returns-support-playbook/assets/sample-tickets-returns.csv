@@ -1,0 +1,31 @@
+ticket_id,opened_at,order_id,sku,market,channel,tag,subject,fulfillment_status,ticket_status,response_hours
+T-9601,2026-10-01,FW-50010,FW-DP30,US,Email,,Where is my order? Tracking has stalled near customs.,shipped,open,1.2
+T-9602,2026-10-01,FW-50011,FW-PK22,CA,Chat,Delivery,Where is my order? Tracking has stalled near customs.,shipped,solved,3
+T-9603,2026-10-02,FW-50012,FW-SL07,GB,Marketplace,Fit,The shoulder straps do not fit. Can I exchange for another size?,delivered,pending,4.6
+T-9604,2026-10-02,FW-50013,FW-PK22,AU,Email,Damage,The zipper arrived damaged or broken.,delivered,open,11
+T-9605,2026-10-03,FW-50014,FW-PK22,DE,Chat,Delivery,Where is my order? Tracking has stalled near customs.,shipped,solved,20
+T-9606,2026-10-03,FW-50015,FW-WC03,NL,Marketplace,,My refund is delayed after the return was delivered.,return_received,pending,63
+T-9607,2026-10-04,FW-50016,FW-MG35,US,Email,Fit,The shoulder straps do not fit. Can I exchange for another size?,delivered,open,38
+T-9608,2026-10-04,FW-50017,FW-PK22,CA,Chat,Delivery,Where is my order? Tracking has stalled near customs.,shipped,solved,1.2
+T-9609,2026-10-05,FW-50018,FW-TP01,GB,Marketplace,Missing item,The pouch is missing from my package.,delivered,pending,3
+T-9610,2026-10-05,FW-50019,FW-PK22,AU,Email,Damage,The zipper arrived damaged or broken.,delivered,open,4.6
+T-9611,2026-10-06,FW-50020,FW-WC03,DE,Chat,,My refund is delayed after the return was delivered.,return_received,solved,11
+T-9612,2026-10-06,FW-50021,FW-PK22,NL,Marketplace,Delivery,Where is my order? Tracking has stalled near customs.,shipped,pending,20
+T-9613,2026-10-07,FW-50022,FW-MG35,US,Email,Fit,The shoulder straps do not fit. Can I exchange for another size?,delivered,open,63
+T-9614,2026-10-07,FW-50023,FW-PK22,CA,Chat,Delivery,Where is my order? Tracking has stalled near customs.,shipped,solved,38
+T-9615,2026-10-08,FW-50024,FW-TP01,GB,Marketplace,Customs,Will I be charged customs duty on this international order?,shipped,pending,1.2
+T-9616,2026-10-08,FW-50025,FW-DP30,AU,Email,,Where is my order? Tracking has stalled near customs.,shipped,open,3
+T-9617,2026-10-09,FW-50026,FW-TP01,DE,Chat,Missing item,The pouch is missing from my package.,delivered,solved,4.6
+T-9618,2026-10-09,FW-50027,FW-WC03,NL,Marketplace,Refund,My refund is delayed after the return was delivered.,return_received,pending,11
+T-9619,2026-10-10,FW-50028,FW-MG35,US,Email,Fit,The shoulder straps do not fit. Can I exchange for another size?,delivered,open,20
+T-9620,2026-10-10,FW-50029,FW-PK22,CA,Chat,Delivery,Where is my order? Tracking has stalled near customs.,shipped,solved,63
+T-9621,2026-10-11,FW-50030,FW-PK22,GB,Marketplace,,The zipper arrived damaged or broken.,delivered,pending,38
+T-9622,2026-10-11,FW-50031,FW-MG35,AU,Email,Fit,The shoulder straps do not fit. Can I exchange for another size?,delivered,open,1.2
+T-9623,2026-10-12,FW-50032,FW-AP15,DE,Chat,Other,Can I update my delivery address for a future order?,open,solved,3
+T-9624,2026-10-12,FW-50033,FW-WC03,NL,Marketplace,Refund,My refund is delayed after the return was delivered.,return_received,pending,4.6
+T-9625,2026-10-13,FW-50034,FW-DP30,US,Email,Delivery,Where is my order? Tracking has stalled near customs.,shipped,open,11
+T-9626,2026-10-13,FW-50035,FW-PK22,CA,Chat,,The zipper arrived damaged or broken.,delivered,solved,20
+T-9627,2026-10-14,FW-50036,FW-SL07,GB,Marketplace,Fit,The shoulder straps do not fit. Can I exchange for another size?,delivered,pending,63
+T-9628,2026-10-14,FW-50037,FW-WC03,AU,Email,Missing item,The pouch is missing from my package.,delivered,open,38
+T-9629,2026-10-15,FW-50038,FW-TP01,DE,Chat,Customs,Will I be charged customs duty on this international order?,shipped,solved,1.2
+T-9630,2026-10-15,FW-50039,FW-PK22,NL,Marketplace,Delivery,Where is my order? Tracking has stalled near customs.,shipped,pending,3

@@ -1,0 +1,40 @@
+{
+  "slug": "sales-profit-health-audit",
+  "archetype": "data-dashboard",
+  "testedAt": "2026-11-27T15:25:21.330Z",
+  "runnerHost": "Local Node.js CLI",
+  "runnerRuntime": "Node.js v24.22.1 · Playwright 1.58.0 · Chromium 159.0.8154.6",
+  "durationMs": 97.289,
+  "dataSource": "assets/sample-orders.csv",
+  "assertionsPassed": 20,
+  "assertionsTotal": 20,
+  "sidekickSupported": true,
+  "summaryMetrics": [
+    {
+      "label": "Net sales",
+      "value": "$906.00"
+    },
+    {
+      "label": "Gross margin",
+      "value": "42.27%"
+    },
+    {
+      "label": "Refund rate",
+      "value": "24.37%"
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "screenshot",
+      "title": "Sales and profit dashboard",
+      "viewport": "desktop",
+      "src": "/proofs/sales-profit-health-audit/desktop.png",
+      "width": 1280,
+      "height": 800
+    }
+  ],
+  "outputFiles": [
+    "report.json",
+    "dashboard.html"
+  ]
+}

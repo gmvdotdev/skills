@@ -1,0 +1,141 @@
+{
+  "slug": "chargeback-fraud-evidence-kit",
+  "archetype": "ops-support-compliance",
+  "sidekickSupported": false,
+  "input": {
+    "file": "assets/sample-dispute-case.json",
+    "minimumRecords": 15,
+    "records": "events"
+  },
+  "outputFiles": [
+    "evidence-checklist.json",
+    "dispute-dossier.html"
+  ],
+  "assertions": [
+    {
+      "kind": "json",
+      "file": "evidence-checklist.json",
+      "path": "caseId",
+      "equals": "DP-OO-10482"
+    },
+    {
+      "kind": "json",
+      "file": "evidence-checklist.json",
+      "path": "reasonCode",
+      "equals": "13.1"
+    },
+    {
+      "kind": "json",
+      "file": "evidence-checklist.json",
+      "path": "orderAmountCents",
+      "equals": 18400
+    },
+    {
+      "kind": "json",
+      "file": "evidence-checklist.json",
+      "path": "evidenceScore",
+      "equals": 90
+    },
+    {
+      "kind": "json",
+      "file": "evidence-checklist.json",
+      "path": "present",
+      "equals": 9
+    },
+    {
+      "kind": "json",
+      "file": "evidence-checklist.json",
+      "path": "required",
+      "equals": 10
+    },
+    {
+      "kind": "json",
+      "file": "evidence-checklist.json",
+      "path": "missingRequired",
+      "equals": 1
+    },
+    {
+      "kind": "json",
+      "file": "evidence-checklist.json",
+      "path": "daysLeft",
+      "equals": 5
+    },
+    {
+      "kind": "json",
+      "file": "evidence-checklist.json",
+      "path": "checks.9.id",
+      "equals": "carrier_notice"
+    },
+    {
+      "kind": "json",
+      "file": "evidence-checklist.json",
+      "path": "checks.9.status",
+      "equals": "missing"
+    },
+    {
+      "kind": "json",
+      "file": "evidence-checklist.json",
+      "path": "timeline.0.at",
+      "equals": "2026-10-12T13:41:00.000Z"
+    },
+    {
+      "kind": "jsonLength",
+      "file": "evidence-checklist.json",
+      "path": "timeline",
+      "equals": 18
+    },
+    {
+      "kind": "json",
+      "file": "evidence-checklist.json",
+      "path": "checks.10.status",
+      "equals": "present"
+    },
+    {
+      "kind": "json",
+      "file": "evidence-checklist.json",
+      "path": "checks.7.processorField",
+      "equals": "shipping_documentation / shipping_tracking_number"
+    }
+  ],
+  "summaryMetrics": [
+    {
+      "label": "Evidence coverage",
+      "file": "evidence-checklist.json",
+      "path": "evidenceScore",
+      "format": "percent"
+    },
+    {
+      "label": "Missing evidence",
+      "file": "evidence-checklist.json",
+      "path": "missingRequired"
+    },
+    {
+      "label": "Days to respond",
+      "file": "evidence-checklist.json",
+      "path": "daysLeft"
+    }
+  ],
+  "screenshot": {
+    "file": "dispute-dossier.html",
+    "title": "Chargeback evidence dossier",
+    "viewports": [
+      {
+        "viewport": "desktop",
+        "width": 1280,
+        "height": 800
+      }
+    ],
+    "checks": [
+      {
+        "selector": "h1",
+        "action": "text",
+        "equals": "Dispute evidence dossier"
+      },
+      {
+        "selector": "section:has(h2:text-is(\"Order and delivery timeline\")) .timeline li",
+        "action": "count",
+        "equals": 18
+      }
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "slug": "google-meta-shopping-feed-qa",
+  "archetype": "seo-catalog-feed",
+  "testedAt": "2026-11-27T15:25:21.328Z",
+  "runnerHost": "Local Node.js CLI",
+  "runnerRuntime": "Node.js v24.22.1 · Playwright 1.58.0 · Chromium 159.0.8154.6",
+  "durationMs": 65.405,
+  "dataSource": "assets/sample-shopping-feed.csv",
+  "assertionsPassed": 14,
+  "assertionsTotal": 14,
+  "sidekickSupported": false,
+  "summaryMetrics": [
+    {
+      "label": "Initial pass rate",
+      "value": "9.09%"
+    },
+    {
+      "label": "Cleaned offers",
+      "value": 12
+    },
+    {
+      "label": "Held offers",
+      "value": 10
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "screenshot",
+      "title": "Shopping feed QA report",
+      "viewport": "desktop",
+      "src": "/proofs/google-meta-shopping-feed-qa/desktop.png",
+      "width": 1280,
+      "height": 800
+    }
+  ],
+  "outputFiles": [
+    "cleaned-feed.tsv",
+    "cleaned-meta-feed.tsv",
+    "report.json",
+    "report.html"
+  ]
+}

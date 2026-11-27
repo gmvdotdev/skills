@@ -1,0 +1,40 @@
+{
+  "slug": "chargeback-fraud-evidence-kit",
+  "archetype": "ops-support-compliance",
+  "testedAt": "2026-11-27T15:25:21.327Z",
+  "runnerHost": "Local Node.js CLI",
+  "runnerRuntime": "Node.js v24.22.1 · Playwright 1.58.0 · Chromium 159.0.8154.6",
+  "durationMs": 73.762,
+  "dataSource": "assets/sample-dispute-case.json",
+  "assertionsPassed": 16,
+  "assertionsTotal": 16,
+  "sidekickSupported": false,
+  "summaryMetrics": [
+    {
+      "label": "Evidence coverage",
+      "value": "90%"
+    },
+    {
+      "label": "Missing evidence",
+      "value": 1
+    },
+    {
+      "label": "Days to respond",
+      "value": 5
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "screenshot",
+      "title": "Chargeback evidence dossier",
+      "viewport": "desktop",
+      "src": "/proofs/chargeback-fraud-evidence-kit/desktop.png",
+      "width": 1280,
+      "height": 800
+    }
+  ],
+  "outputFiles": [
+    "evidence-checklist.json",
+    "dispute-dossier.html"
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "slug": "catalog-seo-rich-snippets-audit",
+  "archetype": "seo-catalog-feed",
+  "sidekickSupported": true,
+  "input": {
+    "file": "assets/sample-catalog.csv",
+    "minimumRecords": 15
+  },
+  "outputFiles": [
+    "seo-fixes.csv",
+    "product-schema.jsonld",
+    "report.json",
+    "report.html"
+  ],
+  "assertions": [
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "productsAudited",
+      "equals": 20
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "checksPerProduct",
+      "equals": 8
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "score",
+      "equals": 83.75
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "totalFindings",
+      "equals": 26
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "schemaReady",
+      "equals": 13
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "checkCounts.image_alt",
+      "equals": 5
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "checkCounts.handle",
+      "equals": 2
+    },
+    {
+      "kind": "json",
+      "file": "product-schema.jsonld",
+      "path": "@context",
+      "equals": "https://schema.org"
+    },
+    {
+      "kind": "json",
+      "file": "product-schema.jsonld",
+      "path": "@graph.0.@type",
+      "equals": "Product"
+    },
+    {
+      "kind": "json",
+      "file": "product-schema.jsonld",
+      "path": "@graph.0.offers.price",
+      "equals": "116.00"
+    },
+    {
+      "kind": "json",
+      "file": "product-schema.jsonld",
+      "path": "@graph.0.offers.availability",
+      "equals": "https://schema.org/InStock"
+    },
+    {
+      "kind": "jsonLength",
+      "file": "product-schema.jsonld",
+      "path": "@graph",
+      "equals": 13
+    },
+    {
+      "kind": "delimitedRows",
+      "file": "seo-fixes.csv",
+      "equals": 26
+    }
+  ],
+  "summaryMetrics": [
+    {
+      "label": "Catalog health",
+      "file": "report.json",
+      "path": "score",
+      "format": "percent"
+    },
+    {
+      "label": "Field-level findings",
+      "file": "report.json",
+      "path": "totalFindings"
+    },
+    {
+      "label": "Schema-ready products",
+      "file": "report.json",
+      "path": "schemaReady"
+    }
+  ],
+  "screenshot": {
+    "file": "report.html",
+    "title": "Catalog SEO audit report",
+    "viewports": [
+      {
+        "viewport": "desktop",
+        "width": 1280,
+        "height": 800
+      }
+    ],
+    "checks": [
+      {
+        "selector": ".bar-row",
+        "action": "count",
+        "equals": 8
+      },
+      {
+        "selector": "pre",
+        "action": "visible",
+        "equals": true
+      }
+    ]
+  }
+}

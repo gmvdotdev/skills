@@ -1,0 +1,5 @@
+# Bundle configuration and theme setup
+
+The JSON supplies `brand, accent, currency, title, description, main, addOns, tiers`. Set a hex accent, ISO currency, one main product and two or three distinct add-ons. Product rows use `sku, title, color, price`. Order tiers by `addOns`, with `discountPct` increasing or flat. Each discount is applied to the selected kit subtotal, with savings rounded to a minor unit. Amounts use a two-decimal reporting basis in this Skill. Use `catalog` to carry the working product set. Optional `image` is a sibling JPEG, PNG or WebP used only for the preview.
+
+Copy the Liquid file into your Online Store 2.0 `sections/` in a draft theme. Add its Product template section, pick complementary products and verify the default available variants, localized prices, and real discount eligibility against your installed discount or bundle configuration. The preview calculates the selected kit, and the theme section links to each complement. In WooCommerce use the JSON prices and copy as the brief for a draft product component.

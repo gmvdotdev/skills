@@ -1,0 +1,123 @@
+{
+  "brand": "Fieldwork Supply",
+  "currency": "USD",
+  "countryCode": "US",
+  "market": "Contiguous United States",
+  "threshold": 150,
+  "cutoff": "15:00",
+  "timezone": "America/New_York",
+  "businessDays": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "closedDates": [
+    "2026-11-26",
+    "2026-12-25"
+  ],
+  "guarantee": "2-year gear warranty",
+  "returns": "30-day returns",
+  "delivery": "Ground shipping · 3–5 business days",
+  "payments": [
+    "Visa",
+    "Mastercard",
+    "PayPal",
+    "Shop Pay"
+  ],
+  "previewAt": "2026-10-26T17:37:16Z",
+  "previewFrozen": true,
+  "cart": [
+    {
+      "sku": "FW-PK22",
+      "name": "Rolltop Daypack 22L",
+      "price": 116,
+      "quantity": 1
+    },
+    {
+      "sku": "FW-RC22",
+      "name": "Rolltop Rain Cover",
+      "price": 22,
+      "quantity": 1
+    }
+  ],
+  "scenarios": [
+    {
+      "market": "Contiguous United States",
+      "cartSubtotal": 0
+    },
+    {
+      "market": "Contiguous United States",
+      "cartSubtotal": 12
+    },
+    {
+      "market": "Contiguous United States",
+      "cartSubtotal": 24
+    },
+    {
+      "market": "Contiguous United States",
+      "cartSubtotal": 38
+    },
+    {
+      "market": "Contiguous United States",
+      "cartSubtotal": 46
+    },
+    {
+      "market": "Contiguous United States",
+      "cartSubtotal": 63
+    },
+    {
+      "market": "Contiguous United States",
+      "cartSubtotal": 77
+    },
+    {
+      "market": "Contiguous United States",
+      "cartSubtotal": 88
+    },
+    {
+      "market": "Contiguous United States",
+      "cartSubtotal": 96
+    },
+    {
+      "market": "Contiguous United States",
+      "cartSubtotal": 106
+    },
+    {
+      "market": "Contiguous United States",
+      "cartSubtotal": 116
+    },
+    {
+      "market": "Contiguous United States",
+      "cartSubtotal": 128
+    },
+    {
+      "market": "Contiguous United States",
+      "cartSubtotal": 138
+    },
+    {
+      "market": "Contiguous United States",
+      "cartSubtotal": 149
+    },
+    {
+      "market": "Contiguous United States",
+      "cartSubtotal": 150
+    },
+    {
+      "market": "Contiguous United States",
+      "cartSubtotal": 151
+    },
+    {
+      "market": "Contiguous United States",
+      "cartSubtotal": 172
+    },
+    {
+      "market": "Contiguous United States",
+      "cartSubtotal": 190
+    },
+    {
+      "market": "Canada",
+      "cartSubtotal": 190
+    }
+  ]
+}

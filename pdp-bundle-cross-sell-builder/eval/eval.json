@@ -1,0 +1,157 @@
+{
+  "slug": "pdp-bundle-cross-sell-builder",
+  "archetype": "storefront-ui",
+  "sidekickSupported": true,
+  "input": {
+    "file": "assets/sample-bundle-config.json",
+    "minimumRecords": 15,
+    "records": "catalog"
+  },
+  "outputFiles": [
+    "bundle-cross-sell.liquid",
+    "bundle-pricing.json",
+    "preview.html"
+  ],
+  "assertions": [
+    {
+      "kind": "json",
+      "file": "bundle-pricing.json",
+      "path": "catalogProducts",
+      "equals": 18
+    },
+    {
+      "kind": "json",
+      "file": "bundle-pricing.json",
+      "path": "featured.subtotalCents",
+      "equals": 19200
+    },
+    {
+      "kind": "json",
+      "file": "bundle-pricing.json",
+      "path": "featured.totalCents",
+      "equals": 16896
+    },
+    {
+      "kind": "json",
+      "file": "bundle-pricing.json",
+      "path": "featured.savingsCents",
+      "equals": 2304
+    },
+    {
+      "kind": "json",
+      "file": "bundle-pricing.json",
+      "path": "packages.7.totalCents",
+      "equals": 18190
+    },
+    {
+      "kind": "json",
+      "file": "bundle-pricing.json",
+      "path": "packages.7.discountPct",
+      "equals": 15
+    },
+    {
+      "kind": "jsonLength",
+      "file": "bundle-pricing.json",
+      "path": "packages",
+      "equals": 8
+    },
+    {
+      "kind": "liquidSchema",
+      "file": "bundle-cross-sell.liquid",
+      "path": "enabled_on.templates",
+      "equals": [
+        "product"
+      ]
+    },
+    {
+      "kind": "liquidSchema",
+      "file": "bundle-cross-sell.liquid",
+      "path": "blocks.0.settings.0.type",
+      "equals": "product"
+    },
+    {
+      "kind": "liquidSchema",
+      "file": "bundle-cross-sell.liquid",
+      "path": "blocks.0.limit",
+      "equals": 3
+    },
+    {
+      "kind": "contains",
+      "file": "bundle-cross-sell.liquid",
+      "equals": "data-tiers"
+    }
+  ],
+  "summaryMetrics": [
+    {
+      "label": "Full kit discount",
+      "file": "bundle-pricing.json",
+      "path": "packages.7.discountPct",
+      "format": "percent"
+    },
+    {
+      "label": "Featured kit",
+      "file": "bundle-pricing.json",
+      "path": "featured.totalCents",
+      "format": "usdCents"
+    },
+    {
+      "label": "Featured savings",
+      "file": "bundle-pricing.json",
+      "path": "featured.savingsCents",
+      "format": "usdCents"
+    }
+  ],
+  "screenshot": {
+    "file": "preview.html",
+    "title": "Interactive product bundle preview",
+    "viewports": [
+      {
+        "viewport": "desktop",
+        "width": 1280,
+        "height": 800
+      },
+      {
+        "viewport": "mobile",
+        "width": 390,
+        "height": 844
+      }
+    ],
+    "checks": [
+      {
+        "selector": "h1",
+        "action": "text",
+        "equals": "Rolltop Daypack 22L"
+      },
+      {
+        "selector": "[data-total]",
+        "action": "text",
+        "equals": "$168.96"
+      },
+      {
+        "selector": ".product-image img",
+        "action": "visible",
+        "equals": true
+      },
+      {
+        "selector": "input[data-price=\"2200\"]",
+        "action": "check",
+        "equals": true
+      },
+      {
+        "selector": "[data-total]",
+        "action": "text",
+        "equals": "$181.90"
+      },
+      {
+        "selector": "input[data-price=\"3400\"]",
+        "action": "uncheck",
+        "equals": false
+      },
+      {
+        "selector": "[data-total]",
+        "action": "text",
+        "equals": "$158.40"
+      }
+    ]
+  }
+}

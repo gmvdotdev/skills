@@ -1,0 +1,49 @@
+{
+  "slug": "pdp-bundle-cross-sell-builder",
+  "archetype": "storefront-ui",
+  "testedAt": "2026-11-27T15:25:21.329Z",
+  "runnerHost": "Local Node.js CLI",
+  "runnerRuntime": "Node.js v24.22.1 · Playwright 1.58.0 · Chromium 159.0.8154.6",
+  "durationMs": 104.929,
+  "dataSource": "assets/sample-bundle-config.json",
+  "assertionsPassed": 25,
+  "assertionsTotal": 25,
+  "sidekickSupported": true,
+  "summaryMetrics": [
+    {
+      "label": "Full kit discount",
+      "value": "15%"
+    },
+    {
+      "label": "Featured kit",
+      "value": "$168.96"
+    },
+    {
+      "label": "Featured savings",
+      "value": "$23.04"
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "screenshot",
+      "title": "Interactive product bundle preview",
+      "viewport": "desktop",
+      "src": "/proofs/pdp-bundle-cross-sell-builder/desktop.png",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "kind": "screenshot",
+      "title": "Interactive product bundle preview",
+      "viewport": "mobile",
+      "src": "/proofs/pdp-bundle-cross-sell-builder/mobile.png",
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "outputFiles": [
+    "bundle-cross-sell.liquid",
+    "bundle-pricing.json",
+    "preview.html"
+  ]
+}
