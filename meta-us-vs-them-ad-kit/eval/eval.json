@@ -1,0 +1,27 @@
+{
+  "slug": "meta-us-vs-them-ad-kit",
+  "archetype": "visual-ad-creative",
+  "sidekickSupported": false,
+  "entrypoint": "scripts/create.mjs",
+  "visualNiches": ["home-living", "outdoor-sports", "food-drink"],
+  "adAngle": "us-vs-them",
+  "specBadges": ["multi-ratio", "tiktok-safe-zone", "label-fidelity", "zero-api-cost"],
+  "generatesWith": ["Local Agent", "Playwright"],
+  "demoProduct": "kinetic-bottle.png",
+  "coverFit": "cover",
+  "createArgs": ["--theme", "bold-dtc", "--accent", "#2F6F5E", "--ratios", "1:1,4:5,9:16"],
+  "layoutGuard": {
+    "enabled": true,
+    "autoFit": false
+  },
+  "ratios": [
+    { "ratio": "1:1", "label": "Meta Feed 1:1", "file": "index-1x1.html", "width": 1080, "height": 1080, "cover": true },
+    { "ratio": "4:5", "label": "Meta Portrait 4:5", "file": "index-4x5.html", "width": 1080, "height": 1350, "safeZone": "meta-4x5" },
+    { "ratio": "9:16", "label": "TikTok / Reels 9:16", "file": "index-9x16.html", "width": 1080, "height": 1920, "safeZone": "tiktok-9x16" }
+  ],
+  "summaryMetrics": [
+    { "label": "Ratios exported", "value": "3 (1:1 · 4:5 · 9:16)" },
+    { "label": "Layout guard", "value": "0 overflows · 0 collisions" },
+    { "label": "TikTok 9:16 safe zone", "value": "Cleared (bottom 18% · right 15%)" }
+  ]
+}

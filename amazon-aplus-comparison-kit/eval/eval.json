@@ -1,0 +1,26 @@
+{
+  "slug": "amazon-aplus-comparison-kit",
+  "archetype": "visual-listing-aplus",
+  "sidekickSupported": false,
+  "entrypoint": "scripts/create.mjs",
+  "visualNiches": ["food-drink", "home-living", "tech-gadgets"],
+  "adAngle": "us-vs-them",
+  "specBadges": ["amazon-aplus-spec", "multi-ratio", "label-fidelity", "zero-api-cost"],
+  "generatesWith": ["Local Agent", "Playwright"],
+  "demoProduct": "kova-espresso.png",
+  "coverFit": "cover",
+  "createArgs": ["--theme", "amazon-clean", "--accent", "#C99649", "--ratios", "970x600,1464x600"],
+  "layoutGuard": {
+    "enabled": true,
+    "autoFit": false
+  },
+  "ratios": [
+    { "ratio": "970x600", "label": "Amazon A+ Standard (970×600)", "file": "index-970x600.html", "width": 970, "height": 600, "safeZone": "amazon-aplus", "cover": true },
+    { "ratio": "1464x600", "label": "Amazon A+ Premium (1464×600)", "file": "index-1464x600.html", "width": 1464, "height": 600, "safeZone": "amazon-aplus" }
+  ],
+  "summaryMetrics": [
+    { "label": "A+ Modules", "value": "970×600 Standard · 1464×600 Premium" },
+    { "label": "Layout guard", "value": "0 overflows · 0 collisions" },
+    { "label": "Spec matrix", "value": "3 competitors × 5 hardware rows" }
+  ]
+}

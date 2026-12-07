@@ -1,0 +1,29 @@
+{
+  "coverSrc": "/api/skill-media/dark-obsidian-luxury-shot/cover.webp",
+  "coverWidth": 1200,
+  "coverHeight": 750,
+  "coverFit": "cover",
+  "beforeAfter": {
+    "beforeSrc": "/api/skill-media/dark-obsidian-luxury-shot/before.webp",
+    "afterSrc": "/api/skill-media/dark-obsidian-luxury-shot/after.webp",
+    "beforeLabel": "Original White-Background Photo",
+    "afterLabel": "Dark Obsidian Luxury Shot"
+  },
+  "variants": [
+    {
+      "ratio": "1:1",
+      "label": "Luxury Square 1:1 (1080×1080)",
+      "src": "/api/skill-media/dark-obsidian-luxury-shot/variant-1x1.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    {
+      "ratio": "4:5",
+      "label": "Campaign Portrait 4:5 (1080×1350)",
+      "src": "/api/skill-media/dark-obsidian-luxury-shot/variant-4x5.webp",
+      "width": 1080,
+      "height": 1350,
+      "safeZone": "meta-4x5"
+    }
+  ]
+}

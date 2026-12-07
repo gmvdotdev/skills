@@ -1,0 +1,82 @@
+{
+  "slug": "minimal-bathroom-skincare-shot",
+  "archetype": "visual-product-studio",
+  "entrypoint": "scripts/create.mjs",
+  "sidekickSupported": false,
+  "visualNiches": [
+    "beauty-skincare",
+    "home-living",
+    "supplements"
+  ],
+  "adAngle": "studio-staging",
+  "specBadges": [
+    "byok-image-api",
+    "label-fidelity",
+    "multi-ratio"
+  ],
+  "generatesWith": [
+    "Local Agent",
+    "Gemini Image API (BYOK)",
+    "OpenAI Image API (BYOK)",
+    "FAL Flux Kontext (BYOK)"
+  ],
+  "demoProduct": "vela-sunscreen.png",
+  "coverFit": "cover",
+  "createArgs": [
+    "--ratios",
+    "1:1,4:5",
+    "--cover",
+    "1200x750",
+    "--dry-run"
+  ],
+  "cover": {
+    "ratio": "16:10",
+    "file": "cover.html",
+    "width": 1200,
+    "height": 750,
+    "dpr": 1
+  },
+  "ratios": [
+    {
+      "ratio": "1:1",
+      "label": "Skincare Square 1:1 (1080×1080)",
+      "file": "index-1x1.html",
+      "width": 1080,
+      "height": 1080,
+      "dpr": 1,
+      "cover": true
+    },
+    {
+      "ratio": "4:5",
+      "label": "Editorial Portrait 4:5 (1080×1350)",
+      "file": "index-4x5.html",
+      "width": 1080,
+      "height": 1350,
+      "dpr": 1,
+      "safeZone": "meta-4x5"
+    }
+  ],
+  "beforeAfter": {
+    "beforeFile": "before.html",
+    "beforeLabel": "Original White-Background Photo",
+    "afterLabel": "Nordic Microcement Vanity Shot"
+  },
+  "layoutGuard": {
+    "enabled": true,
+    "autoFit": false
+  },
+  "summaryMetrics": [
+    {
+      "label": "Lighting system",
+      "value": "5400K diffused north-window softbox + fluted glass"
+    },
+    {
+      "label": "Surface",
+      "value": "Nordic microcement vanity + crystal water beads"
+    },
+    {
+      "label": "Execution",
+      "value": "BYOK (Gemini/OpenAI/FAL) + Offline Studio Preview"
+    }
+  ]
+}

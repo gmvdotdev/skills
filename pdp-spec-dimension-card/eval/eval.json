@@ -1,0 +1,26 @@
+{
+  "slug": "pdp-spec-dimension-card",
+  "archetype": "visual-listing-aplus",
+  "sidekickSupported": false,
+  "entrypoint": "scripts/create.mjs",
+  "visualNiches": ["pets", "home-living", "tech-gadgets"],
+  "adAngle": "feature-callout",
+  "specBadges": ["amazon-aplus-spec", "multi-ratio", "label-fidelity", "zero-api-cost"],
+  "generatesWith": ["Local Agent", "Playwright"],
+  "demoProduct": "pawlo-feeder.png",
+  "coverFit": "cover",
+  "createArgs": ["--theme", "amazon-clean", "--accent", "#3B7A69", "--ratios", "1:1,970x600"],
+  "layoutGuard": {
+    "enabled": true,
+    "autoFit": false
+  },
+  "ratios": [
+    { "ratio": "1:1", "label": "PDP Zoom Card (1:1 · 2x Retina)", "file": "index-1x1.html", "width": 1080, "height": 1080, "cover": true },
+    { "ratio": "970x600", "label": "Amazon A+ Spec Module (970×600)", "file": "index-970x600.html", "width": 970, "height": 600, "safeZone": "amazon-aplus" }
+  ],
+  "summaryMetrics": [
+    { "label": "Formats exported", "value": "1:1 (2160px @2x) · 970×600 A+" },
+    { "label": "Layout guard", "value": "0 overflows · 0 collisions" },
+    { "label": "Engineering blocks", "value": "H/W/D axes · 6 specs · 4 box items" }
+  ]
+}

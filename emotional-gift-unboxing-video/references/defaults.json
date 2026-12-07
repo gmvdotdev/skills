@@ -1,0 +1,19 @@
+{
+  "slug": "emotional-gift-unboxing-video",
+  "style": "emotional-unboxing",
+  "brand": "KAIRO",
+  "productName": "Eau de Parfum",
+  "hook": "Watch her face the second she unties the ribbon.",
+  "benefit": "Opening KAIRO with a handwritten note turned into happy tears.",
+  "cta": "Gift KAIRO to someone who deserves an unforgettable moment.",
+  "price": "$118",
+  "emotionArc": "quiet candlelit anticipation -> moved to tears of joy -> heartfelt gratitude",
+  "durationSec": 10,
+  "aspect": "9:16",
+  "resolution": "720p",
+  "fps": 24,
+  "coverTimeSec": 7.5,
+  "accent": "#B45309",
+  "defaultProvider": "laozhang",
+  "defaultModel": "gemini-omni-1.2-flash"
+}

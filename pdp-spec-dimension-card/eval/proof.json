@@ -1,0 +1,80 @@
+{
+  "slug": "pdp-spec-dimension-card",
+  "archetype": "visual-listing-aplus",
+  "testedAt": "2026-12-05T08:03:12.415Z",
+  "runnerHost": "Local Node.js CLI",
+  "runnerRuntime": "Node.js v24.22.1 · python-playwright",
+  "durationMs": 32.916,
+  "dataSource": "demo-products/pawlo-feeder.png",
+  "assertionsPassed": 7,
+  "assertionsTotal": 7,
+  "sidekickSupported": false,
+  "summaryMetrics": [
+    {
+      "label": "Formats exported",
+      "value": "1:1 (2160px @2x) · 970×600 A+"
+    },
+    {
+      "label": "Layout guard",
+      "value": "0 overflows · 0 collisions"
+    },
+    {
+      "label": "Engineering blocks",
+      "value": "H/W/D axes · 6 specs · 4 box items"
+    }
+  ],
+  "layoutGuard": {
+    "passed": true,
+    "checks": [
+      {
+        "ratio": "1:1",
+        "overflowCount": 0,
+        "collisionCount": 0,
+        "safeZoneViolationCount": 0,
+        "totalIssues": 0,
+        "autoFitCount": 0
+      },
+      {
+        "ratio": "970x600",
+        "overflowCount": 0,
+        "collisionCount": 0,
+        "safeZoneViolationCount": 0,
+        "totalIssues": 0,
+        "autoFitCount": 0
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "kind": "cover",
+      "title": "Cover preview",
+      "viewport": "1:1",
+      "src": "/api/skill-media/pdp-spec-dimension-card/cover.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    {
+      "kind": "variant",
+      "title": "PDP Zoom Card (1:1 · 2x Retina)",
+      "viewport": "1:1",
+      "src": "/api/skill-media/pdp-spec-dimension-card/variant-1x1.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    {
+      "kind": "variant",
+      "title": "Amazon A+ Spec Module (970×600)",
+      "viewport": "970x600",
+      "src": "/api/skill-media/pdp-spec-dimension-card/variant-970x600.webp",
+      "width": 970,
+      "height": 600
+    }
+  ],
+  "outputFiles": [
+    "assets",
+    "build-manifest.json",
+    "index-1x1.html",
+    "index-970x600.html",
+    "index.html"
+  ]
+}

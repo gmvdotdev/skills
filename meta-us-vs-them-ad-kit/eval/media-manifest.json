@@ -1,0 +1,31 @@
+{
+  "coverSrc": "/api/skill-media/meta-us-vs-them-ad-kit/cover.webp",
+  "coverWidth": 1080,
+  "coverHeight": 1080,
+  "coverFit": "cover",
+  "variants": [
+    {
+      "ratio": "1:1",
+      "label": "Meta Feed 1:1",
+      "src": "/api/skill-media/meta-us-vs-them-ad-kit/variant-1x1.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    {
+      "ratio": "4:5",
+      "label": "Meta Portrait 4:5",
+      "src": "/api/skill-media/meta-us-vs-them-ad-kit/variant-4x5.webp",
+      "width": 1080,
+      "height": 1350,
+      "safeZone": "meta-4x5"
+    },
+    {
+      "ratio": "9:16",
+      "label": "TikTok / Reels 9:16",
+      "src": "/api/skill-media/meta-us-vs-them-ad-kit/variant-9x16.webp",
+      "width": 1080,
+      "height": 1920,
+      "safeZone": "tiktok-9x16"
+    }
+  ]
+}

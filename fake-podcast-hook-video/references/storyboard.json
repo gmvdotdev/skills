@@ -1,0 +1,51 @@
+{
+  "style": "fake-podcast-hook",
+  "durationSec": 10,
+  "aspect": "9:16",
+  "shots": [
+    {
+      "id": "shot-1",
+      "role": "hook",
+      "startSec": 0,
+      "endSec": 2.5,
+      "camera": "Two-host podcast studio vertical 9:16 framing across a walnut desk, dynamic broadcast microphones in foreground",
+      "lighting": "Moody warm studio key lights with soft amber practical lamps against acoustic foam wall",
+      "emotion": "Animated insider curiosity",
+      "voiceover": "Wait — you actually ditched your $400 electric grinder for KOVA?",
+      "visual": "Male host in black crewneck and studio headphones leans toward his broadcast mic holding the matte-black and brushed-gold KOVA hand grinder while his co-host looks on intrigued."
+    },
+    {
+      "id": "shot-2",
+      "role": "emotion_peak",
+      "startSec": 2.5,
+      "endSec": 5.2,
+      "camera": "Conversational medium two-shot across the podcast desk as host points directly at the grinder body",
+      "lighting": "Warm cinematic tungsten key light catching brushed-brass grip ring and crisp white KOVA logo",
+      "emotion": "Candid conviction turning into genuine disbelief",
+      "voiceover": "Thirty seconds by hand and every pour-over tastes like a specialty bar.",
+      "visual": "Host turns the KOVA grinder toward the lens and points at its milled metal ring while explaining the flavor upgrade as his co-host leans in closely."
+    },
+    {
+      "id": "shot-3",
+      "role": "product_hero",
+      "startSec": 5.2,
+      "endSec": 7.8,
+      "camera": "Natural studio two-shot holding the KOVA grinder upright between both hosts in sharp center focus",
+      "lighting": "Focused overhead desk practical illuminating the matte-black cylinder and crisp KOVA typography",
+      "emotion": "Infectious unscripted laughter and authentic proof",
+      "voiceover": "Look at the build on KOVA — zero mess, portable, and only $89.",
+      "visual": "Both hosts burst into genuine laughter across the podcast mics as the male host holds the KOVA coffee grinder cleanly facing forward with the logo razor sharp."
+    },
+    {
+      "id": "shot-4",
+      "role": "cta",
+      "startSec": 7.8,
+      "endSec": 10,
+      "camera": "Warm energetic closing two-shot as co-host reaches to inspect the KOVA grinder",
+      "lighting": "Rich warm podcast studio lighting with soft lamp bokeh",
+      "emotion": "Must-try friend endorsement",
+      "voiceover": "Link is right below if you want the exact KOVA grinder on our desk.",
+      "visual": "Co-host laughs and reaches over to feel the brushed metal grip of the KOVA grinder while the front logo stays unobstructed in the TikTok safe zone."
+    }
+  ]
+}

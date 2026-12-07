@@ -1,0 +1,55 @@
+{
+  "slug": "emotional-gift-unboxing-video",
+  "archetype": "visual-promo-video",
+  "testedAt": "2026-12-05T15:10:21.610Z",
+  "runnerHost": "Local Node.js CLI",
+  "runnerRuntime": "Node.js v24.22.1",
+  "durationMs": 4015.582,
+  "dataSource": "demo-products/ember-candle.png",
+  "assertionsPassed": 8,
+  "assertionsTotal": 8,
+  "sidekickSupported": false,
+  "summaryMetrics": [
+    {
+      "label": "Video output",
+      "value": "10s vertical 9:16 MP4 with stereo room audio"
+    },
+    {
+      "label": "Label fidelity",
+      "value": "Real gift packaging anchored across all 4 story beats"
+    },
+    {
+      "label": "Video generation",
+      "value": "Your own LaoZhang, Gemini, or FAL key + built-in sample preview"
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "cover",
+      "title": "Cover preview",
+      "viewport": "16:10",
+      "src": "/api/skill-media/emotional-gift-unboxing-video/cover.webp",
+      "width": 1200,
+      "height": 750
+    },
+    {
+      "kind": "video",
+      "title": "Promo video",
+      "viewport": "720x1280",
+      "src": "/api/skill-media/emotional-gift-unboxing-video/hover.mp4",
+      "width": 720,
+      "height": 1280
+    }
+  ],
+  "outputFiles": [
+    "captions.srt",
+    "cover.webp",
+    "hover.mp4",
+    "master.mp4",
+    "poster.webp",
+    "prompt-pack.json",
+    "qa-strip.png",
+    "storyboard.json",
+    "video-receipt.json"
+  ]
+}

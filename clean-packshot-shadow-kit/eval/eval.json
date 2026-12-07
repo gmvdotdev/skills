@@ -1,0 +1,85 @@
+{
+  "slug": "clean-packshot-shadow-kit",
+  "archetype": "visual-product-studio",
+  "entrypoint": "scripts/create.mjs",
+  "sidekickSupported": false,
+  "visualNiches": [
+    "food-drink",
+    "beauty-skincare",
+    "tech-gadgets",
+    "home-living",
+    "supplements"
+  ],
+  "adAngle": "studio-staging",
+  "specBadges": [
+    "zero-api-cost",
+    "label-fidelity",
+    "multi-ratio"
+  ],
+  "generatesWith": [
+    "Local Agent",
+    "Playwright"
+  ],
+  "demoProduct": "kova-espresso.png",
+  "coverFit": "cover",
+  "createArgs": [
+    "--ratios",
+    "2000x2000,4:5",
+    "--cover",
+    "1200x750",
+    "--shadow",
+    "studio",
+    "--fill",
+    "85"
+  ],
+  "cover": {
+    "ratio": "16:10",
+    "file": "cover.html",
+    "width": 1200,
+    "height": 750,
+    "dpr": 1
+  },
+  "ratios": [
+    {
+      "ratio": "1:1",
+      "label": "Amazon Main 1:1 (2000×2000)",
+      "file": "index-2000x2000.html",
+      "width": 2000,
+      "height": 2000,
+      "dpr": 1,
+      "cover": true
+    },
+    {
+      "ratio": "4:5",
+      "label": "Shopify PDP 4:5 (1080×1350)",
+      "file": "index-4x5.html",
+      "width": 1080,
+      "height": 1350,
+      "dpr": 1,
+      "safeZone": "meta-4x5"
+    }
+  ],
+  "beforeAfter": {
+    "beforeFile": "before.html",
+    "beforeLabel": "Raw Cutout (No Shadow)",
+    "afterLabel": "Amazon #FFFFFF Studio Packshot"
+  },
+  "layoutGuard": {
+    "enabled": true,
+    "autoFit": false
+  },
+  "summaryMetrics": [
+    {
+      "label": "Background",
+      "value": "Pure #FFFFFF · Amazon Compliant"
+    },
+    {
+      "label": "Product fill",
+      "value": "85% centered · 3-layer contact shadow"
+    },
+    {
+      "label": "API cost",
+      "value": "$0 local · 100% label fidelity"
+    }
+  ]
+}

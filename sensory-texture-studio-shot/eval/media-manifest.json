@@ -1,0 +1,29 @@
+{
+  "coverSrc": "/api/skill-media/sensory-texture-studio-shot/cover.webp",
+  "coverWidth": 1200,
+  "coverHeight": 750,
+  "coverFit": "cover",
+  "beforeAfter": {
+    "beforeSrc": "/api/skill-media/sensory-texture-studio-shot/before.webp",
+    "afterSrc": "/api/skill-media/sensory-texture-studio-shot/after.webp",
+    "beforeLabel": "Original White-Background Photo",
+    "afterLabel": "Sensory Cream Texture Shot"
+  },
+  "variants": [
+    {
+      "ratio": "1:1",
+      "label": "Sensory Square 1:1 (1080×1080)",
+      "src": "/api/skill-media/sensory-texture-studio-shot/variant-1x1.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    {
+      "ratio": "4:5",
+      "label": "Paid Social Portrait 4:5 (1080×1350)",
+      "src": "/api/skill-media/sensory-texture-studio-shot/variant-4x5.webp",
+      "width": 1080,
+      "height": 1350,
+      "safeZone": "meta-4x5"
+    }
+  ]
+}

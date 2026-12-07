@@ -1,0 +1,29 @@
+{
+  "coverSrc": "/api/skill-media/clean-packshot-shadow-kit/cover.webp",
+  "coverWidth": 1200,
+  "coverHeight": 750,
+  "coverFit": "cover",
+  "beforeAfter": {
+    "beforeSrc": "/api/skill-media/clean-packshot-shadow-kit/before.webp",
+    "afterSrc": "/api/skill-media/clean-packshot-shadow-kit/after.webp",
+    "beforeLabel": "Raw Cutout (No Shadow)",
+    "afterLabel": "Amazon #FFFFFF Studio Packshot"
+  },
+  "variants": [
+    {
+      "ratio": "1:1",
+      "label": "Amazon Main 1:1 (2000×2000)",
+      "src": "/api/skill-media/clean-packshot-shadow-kit/variant-1x1.webp",
+      "width": 2000,
+      "height": 2000
+    },
+    {
+      "ratio": "4:5",
+      "label": "Shopify PDP 4:5 (1080×1350)",
+      "src": "/api/skill-media/clean-packshot-shadow-kit/variant-4x5.webp",
+      "width": 1080,
+      "height": 1350,
+      "safeZone": "meta-4x5"
+    }
+  ]
+}

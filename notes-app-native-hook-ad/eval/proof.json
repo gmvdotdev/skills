@@ -1,0 +1,97 @@
+{
+  "slug": "notes-app-native-hook-ad",
+  "archetype": "visual-ad-creative",
+  "testedAt": "2026-12-05T08:01:02.894Z",
+  "runnerHost": "Local Node.js CLI",
+  "runnerRuntime": "Node.js v24.22.1 · python-playwright",
+  "durationMs": 31.775,
+  "dataSource": "demo-products/nord-collagen.png",
+  "assertionsPassed": 10,
+  "assertionsTotal": 10,
+  "sidekickSupported": false,
+  "summaryMetrics": [
+    {
+      "label": "Ratios exported",
+      "value": "3 (1:1 · 4:5 · 9:16)"
+    },
+    {
+      "label": "Layout guard",
+      "value": "0 overflows · 0 collisions"
+    },
+    {
+      "label": "TikTok 9:16 safe zone",
+      "value": "Cleared (bottom 18% · right 15%)"
+    }
+  ],
+  "layoutGuard": {
+    "passed": true,
+    "checks": [
+      {
+        "ratio": "1:1",
+        "overflowCount": 0,
+        "collisionCount": 0,
+        "safeZoneViolationCount": 0,
+        "totalIssues": 0,
+        "autoFitCount": 0
+      },
+      {
+        "ratio": "4:5",
+        "overflowCount": 0,
+        "collisionCount": 0,
+        "safeZoneViolationCount": 0,
+        "totalIssues": 0,
+        "autoFitCount": 0
+      },
+      {
+        "ratio": "9:16",
+        "overflowCount": 0,
+        "collisionCount": 0,
+        "safeZoneViolationCount": 0,
+        "totalIssues": 0,
+        "autoFitCount": 0
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "kind": "cover",
+      "title": "Cover preview",
+      "viewport": "1:1",
+      "src": "/api/skill-media/notes-app-native-hook-ad/cover.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    {
+      "kind": "variant",
+      "title": "Meta Feed 1:1",
+      "viewport": "1:1",
+      "src": "/api/skill-media/notes-app-native-hook-ad/variant-1x1.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    {
+      "kind": "variant",
+      "title": "Meta Portrait 4:5",
+      "viewport": "4:5",
+      "src": "/api/skill-media/notes-app-native-hook-ad/variant-4x5.webp",
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "kind": "variant",
+      "title": "TikTok / Reels 9:16",
+      "viewport": "9:16",
+      "src": "/api/skill-media/notes-app-native-hook-ad/variant-9x16.webp",
+      "width": 1080,
+      "height": 1920
+    }
+  ],
+  "outputFiles": [
+    "assets",
+    "build-manifest.json",
+    "index-1x1.html",
+    "index-4x5.html",
+    "index-9x16.html",
+    "index.html"
+  ]
+}

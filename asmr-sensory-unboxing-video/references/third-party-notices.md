@@ -1,0 +1,6 @@
+# Third-Party Notices
+
+- **Skill package license**: MIT License (GMV Open Visual Skills).
+- **Runtime dependencies**: Pure Node.js ESM standard library and bundled `scripts/lib/` visual-skill-kit modules (MIT), including `scripts/lib/director-script.mjs`, `scripts/lib/byok-video.mjs`, and `scripts/lib/post-produce.mjs`.
+- **Optional user-supplied video providers**: Calls LaoZhang Video Gateway, Google Gemini Veo, FAL Kling, HeyGen, or OpenAI Sora strictly when the user supplies their own API key via local environment variables. No credentials are stored or transmitted to third parties outside the chosen provider.
+- **Showcase assets**: Built-in sample preview (`assets/sample-preview.mp4` featuring `ORRA Barrier Repair Cream`) and demo product (`vela-sunscreen.png`) were created specifically for GMV skill evaluation; 100% copyright-clean.

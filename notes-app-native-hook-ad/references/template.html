@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Notes App Native Hook Ad</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: var(--canvas-width, 1080px);
+      height: var(--canvas-height, 1080px);
+      overflow: hidden;
+      background: #F6F3E9;
+      color: #1C1B18;
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* Warm native Apple Notes paper sheet with subtle organic micro-dot paper grain */
+    .canvas {
+      position: relative;
+      width: var(--canvas-width, 1080px);
+      height: var(--canvas-height, 1080px);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 34px 40px 36px;
+      background:
+        radial-gradient(rgba(120, 104, 72, 0.055) 1px, transparent 1px) 0 0 / 16px 16px,
+        radial-gradient(780px 580px at 82% 84%, color-mix(in srgb, var(--accent-100) 65%, transparent), transparent 68%),
+        linear-gradient(180deg, #FDFBF5 0%, #F8F4E8 100%);
+    }
+
+    /* Native iOS Notes Sheet Frame */
+    .note-sheet {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: rgba(255, 254, 250, 0.92);
+      border: 1px solid #E8E1CF;
+      border-radius: 30px;
+      padding: 28px 36px 28px;
+      box-shadow:
+        0 24px 48px rgba(42, 34, 20, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      gap: 20px;
+    }
+
+    /* Top iOS Notes Bar */
+    .ios-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #EDE7D7;
+    }
+    .ios-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #D49400;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+    .ios-date {
+      display: block;
+      font-size: 15px;
+      font-weight: 500;
+      color: #8A8170;
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+    }
+    .ios-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      color: #D49400;
+    }
+
+    /* Hook Title */
+    .note-header {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .note-title {
+      display: block;
+      padding: 4px 0;
+      font-family: var(--font-display);
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: -0.03em;
+      color: #161513;
+    }
+
+    /* Checklist Rows */
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      list-style: none;
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 13px 16px;
+      border-radius: 16px;
+      background: rgba(250, 247, 238, 0.72);
+      border: 1px solid #EFE9D9;
+    }
+    .check-row.is-hero {
+      background: linear-gradient(90deg, rgba(254, 243, 199, 0.65) 0%, color-mix(in srgb, var(--accent-50) 92%, #FFFFFF) 100%);
+      border: 1.5px solid var(--accent-300);
+      box-shadow: 0 8px 20px rgba(30, 76, 122, 0.08);
+    }
+    .check-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .check-dot.done-muted {
+      background: #E5DFCF;
+      color: #7D7463;
+    }
+    .check-dot.done-amber {
+      background: #E0A100;
+      color: #FFFFFF;
+    }
+    .check-dot.done-brand {
+      background: var(--accent-500);
+      color: var(--on-accent);
+    }
+    .check-text {
+      display: block;
+      font-size: 21px;
+      font-weight: 500;
+      line-height: 1.3;
+      color: #2A2722;
+      letter-spacing: -0.01em;
+    }
+    .check-row.is-crossed .check-text {
+      color: #7D7567;
+      text-decoration: line-through;
+      text-decoration-color: rgba(125, 117, 103, 0.65);
+      text-decoration-thickness: 1.8px;
+    }
+    .check-row.is-hero .check-text {
+      font-weight: 700;
+      color: #0F172A;
+    }
+    .check-row.is-hero .vsk-highlight {
+      background: var(--accent-100);
+      color: var(--accent-700);
+      padding: 0 0.18em;
+      border-radius: 6px;
+    }
+
+    /* Bottom Split: Left P.S. + CTA, Right Real Product Overlay Card */
+    .bottom-zone {
+      display: grid;
+      grid-template-columns: 1fr 272px;
+      gap: 24px;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 1px dashed #E1D9C5;
+    }
+    .ps-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .ps-note {
+      display: block;
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: #463F34;
+    }
+    .rating-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #2B261E;
+      line-height: 1.2;
+    }
+    .rating-line .vsk-stars { color: #E0A100; }
+    .cta-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px 28px;
+      border-radius: 15px;
+      background: var(--accent-500);
+      color: var(--on-accent);
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      box-shadow: 0 12px 24px rgba(30, 76, 122, 0.24);
+    }
+    .cta-chip .vsk-strike {
+      margin: 0 8px;
+      font-size: 16px;
+      font-weight: 600;
+      opacity: 0.72;
+    }
+
+    /* Right Product Cutout Shelf */
+    .product-dock {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 14px 16px 14px;
+      border-radius: 22px;
+      background:
+        radial-gradient(220px 180px at 50% 60%, color-mix(in srgb, var(--accent-100) 80%, #FFFFFF), #F4F7FA 100%);
+      border: 1.5px solid var(--accent-border);
+      box-shadow: 0 14px 28px rgba(30, 76, 122, 0.12);
+    }
+    .sticker-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #FEF3C7;
+      border: 1px solid #F59E0B;
+      color: #78350F;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+    .canvas .vsk-product-stage.jar-stage {
+      width: 230px;
+      height: 220px;
+      overflow: hidden;
+      padding-bottom: 6px;
+    }
+    .canvas .vsk-product-stage.jar-stage img {
+      height: 112%;
+      width: auto;
+      max-width: none;
+      max-height: none;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 20px rgba(15, 23, 42, 0.22)) drop-shadow(0 5px 8px rgba(15, 23, 42, 0.14));
+    }
+    .canvas .vsk-product-stage.jar-stage::after {
+      bottom: 2%;
+      width: 72%;
+      height: 11%;
+    }
+    .canvas .vsk-product-stage.jar-stage::before {
+      bottom: 4%;
+      width: 50%;
+      height: 5%;
+    }
+
+    /* ================= 4:5 Portrait Layout (1080x1350) ================= */
+    body[data-ratio="4:5"] .canvas {
+      padding: 40px 42px 40px;
+    }
+    body[data-ratio="4:5"] .note-sheet {
+      padding: 32px 38px 32px;
+      gap: 24px;
+    }
+    body[data-ratio="4:5"] .note-title {
+      font-size: 46px;
+    }
+    body[data-ratio="4:5"] .checklist { gap: 16px; }
+    body[data-ratio="4:5"] .check-row { padding: 17px 18px; }
+    body[data-ratio="4:5"] .check-text { font-size: 23px; line-height: 1.32; }
+    body[data-ratio="4:5"] .bottom-zone {
+      grid-template-columns: 1fr 308px;
+      padding-top: 18px;
+    }
+    body[data-ratio="4:5"] .ps-note { font-size: 20px; }
+    body[data-ratio="4:5"] .canvas .vsk-product-stage.jar-stage {
+      width: 268px;
+      height: 274px;
+    }
+
+    /* ================= 9:16 Vertical TikTok Safe Zone (1080x1920) ================= */
+    /* Strictly clears bottom 18% (>= 346px) and right 15% (>= 162px) */
+    body[data-ratio="9:16"] .canvas {
+      padding: 110px 176px 368px 44px;
+    }
+    body[data-ratio="9:16"] .note-sheet {
+      padding: 28px 30px 28px;
+      gap: 20px;
+    }
+    body[data-ratio="9:16"] .ios-back { font-size: 18px; }
+    body[data-ratio="9:16"] .ios-date { font-size: 13.5px; }
+    body[data-ratio="9:16"] .note-title { font-size: 44px; line-height: 1.14; }
+    body[data-ratio="9:16"] .checklist { gap: 15px; }
+    body[data-ratio="9:16"] .check-row { padding: 16px 16px; gap: 14px; }
+    body[data-ratio="9:16"] .check-text { font-size: 20px; line-height: 1.32; }
+    body[data-ratio="9:16"] .bottom-zone {
+      grid-template-columns: 1fr 252px;
+      gap: 18px;
+      padding-top: 16px;
+    }
+    body[data-ratio="9:16"] .ps-note { font-size: 17.5px; }
+    body[data-ratio="9:16"] .rating-line { font-size: 15px; }
+    body[data-ratio="9:16"] .cta-chip { padding: 14px 20px; font-size: 18px; }
+    body[data-ratio="9:16"] .canvas .vsk-product-stage.jar-stage {
+      width: 218px;
+      height: 256px;
+    }
+  </style>
+</head>
+<body>
+  <main class="canvas" data-canvas="true">
+    <section class="note-sheet" data-guard-box="note-sheet">
+      <header class="ios-bar" data-guard-box="ios-bar">
+        <div class="ios-back">
+          <svg width="11" height="19" viewBox="0 0 11 19" fill="none" aria-hidden="true"><path d="M9.5 1.5L1.8 9.5L9.5 17.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-slot="folderLabel" style="display:inline-block;">Notes</span>
+        </div>
+        <div class="ios-date" data-slot="timestamp">Today at 8:14 AM · Morning Routine</div>
+        <div class="ios-actions" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0-12l-4 4m4-4l4 4M5 13v6a2 2 0 002 2h10a2 2 0 002-2v-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.8"/><circle cx="8.5" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="15.5" cy="12" r="1.2" fill="currentColor"/></svg>
+        </div>
+      </header>
+
+      <div class="note-header" data-guard-box="note-header">
+        <h1 class="note-title" data-slot="noteTitle" data-auto-fit-text="true">Things I stopped buying after turning 30:</h1>
+      </div>
+
+      <ul class="checklist" data-guard-box="checklist">
+        <li class="check-row is-crossed">
+          <div class="check-dot done-muted" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="check-text" data-slot="item1">Chalky collagen scoops that clump in iced coffee</div>
+        </li>
+        <li class="check-row is-crossed">
+          <div class="check-dot done-muted" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="check-text" data-slot="item2">$140 mystery glow serums full of silicone filler</div>
+        </li>
+        <li class="check-row is-crossed">
+          <div class="check-dot done-muted" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="check-text" data-slot="item3">Fishy marine powders I had to hide in smoothies</div>
+        </li>
+        <li class="check-row is-hero">
+          <div class="check-dot done-brand" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="check-text" data-slot="item4">Keeping: [[NORD Marine Collagen]] — dissolves invisible in 3 sec</div>
+        </li>
+        <li class="check-row">
+          <div class="check-dot done-amber" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="check-text" data-slot="item5">Actually finished jar #3 (glow + nails showed up week 3)</div>
+        </li>
+      </ul>
+
+      <footer class="bottom-zone">
+        <div class="ps-col" data-guard-box="ps-col">
+          <div class="ps-note" data-slot="psNote">P.S. 10,000mg &lt;2kDa Arctic peptides · 3rd-party COA purity tested.</div>
+          <div class="rating-line" data-slot="ratingText">{{stars:4.8}} 4.8 · 2,765 Reviews</div>
+          <div class="cta-chip" data-slot="ctaLabel">Try NORD · $54 ~~$68~~ →</div>
+        </div>
+
+        <aside class="product-dock" data-guard-box="product-dock">
+          <div class="sticker-badge" data-slot="productBadge">10,000 MG · &lt;2kDa</div>
+          <div class="vsk-product-stage jar-stage" data-fit="contain" data-shadow="studio" data-guard-box="media-product">
+            <img src="{{media.product}}" data-media="product" alt="Featured product jar" />
+          </div>
+        </aside>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>

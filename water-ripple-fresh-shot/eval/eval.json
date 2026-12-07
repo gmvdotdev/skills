@@ -1,0 +1,83 @@
+{
+  "slug": "water-ripple-fresh-shot",
+  "archetype": "visual-product-studio",
+  "entrypoint": "scripts/create.mjs",
+  "sidekickSupported": false,
+  "visualNiches": [
+    "food-drink",
+    "beauty-skincare",
+    "outdoor-sports",
+    "supplements"
+  ],
+  "adAngle": "studio-staging",
+  "specBadges": [
+    "byok-image-api",
+    "label-fidelity",
+    "multi-ratio"
+  ],
+  "generatesWith": [
+    "Local Agent",
+    "Gemini Image API (BYOK)",
+    "OpenAI Image API (BYOK)",
+    "FAL Flux Kontext (BYOK)"
+  ],
+  "demoProduct": "mora-drink.png",
+  "coverFit": "cover",
+  "createArgs": [
+    "--ratios",
+    "1:1,4:5",
+    "--cover",
+    "1200x750",
+    "--dry-run"
+  ],
+  "cover": {
+    "ratio": "16:10",
+    "file": "cover.html",
+    "width": 1200,
+    "height": 750,
+    "dpr": 1
+  },
+  "ratios": [
+    {
+      "ratio": "1:1",
+      "label": "Refreshment Square 1:1 (1080×1080)",
+      "file": "index-1x1.html",
+      "width": 1080,
+      "height": 1080,
+      "dpr": 1,
+      "cover": true
+    },
+    {
+      "ratio": "4:5",
+      "label": "Summer Social Portrait 4:5 (1080×1350)",
+      "file": "index-4x5.html",
+      "width": 1080,
+      "height": 1350,
+      "dpr": 1,
+      "safeZone": "meta-4x5"
+    }
+  ],
+  "beforeAfter": {
+    "beforeFile": "before.html",
+    "beforeLabel": "Original White-Background Photo",
+    "afterLabel": "Sunlit Water Ripple Shot"
+  },
+  "layoutGuard": {
+    "enabled": true,
+    "autoFit": false
+  },
+  "summaryMetrics": [
+    {
+      "label": "Lighting system",
+      "value": "5800K high-speed summer sun + underwater caustics"
+    },
+    {
+      "label": "Surface",
+      "value": "Crystal turquoise ripples + water meniscus + reflection"
+    },
+    {
+      "label": "Execution",
+      "value": "BYOK (Gemini/OpenAI/FAL) + Offline Studio Preview"
+    }
+  ]
+}

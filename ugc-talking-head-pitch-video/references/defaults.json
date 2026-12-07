@@ -1,0 +1,19 @@
+{
+  "slug": "ugc-talking-head-pitch-video",
+  "style": "talking-head-pitch",
+  "brand": "SOLA",
+  "productName": "15% Vitamin C Serum",
+  "hook": "Okay, I finally get why everyone keeps restocking SOLA Vitamin C.",
+  "benefit": "Two drops every morning and my dull winter skin looks awake again.",
+  "cta": "Tap below to grab SOLA before this batch sells out.",
+  "price": "$34",
+  "emotionArc": "candid curiosity -> genuine excitement -> warm friend-to-friend recommendation",
+  "durationSec": 10,
+  "aspect": "9:16",
+  "resolution": "720p",
+  "fps": 24,
+  "coverTimeSec": 2.5,
+  "accent": "#E11D48",
+  "defaultProvider": "laozhang",
+  "defaultModel": "gemini-omni-1.2-flash"
+}

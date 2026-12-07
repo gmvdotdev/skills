@@ -1,0 +1,23 @@
+{
+  "coverSrc": "/api/skill-media/pdp-spec-dimension-card/cover.webp",
+  "coverWidth": 1080,
+  "coverHeight": 1080,
+  "coverFit": "cover",
+  "variants": [
+    {
+      "ratio": "1:1",
+      "label": "PDP Zoom Card (1:1 · 2x Retina)",
+      "src": "/api/skill-media/pdp-spec-dimension-card/variant-1x1.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    {
+      "ratio": "970x600",
+      "label": "Amazon A+ Spec Module (970×600)",
+      "src": "/api/skill-media/pdp-spec-dimension-card/variant-970x600.webp",
+      "width": 970,
+      "height": 600,
+      "safeZone": "amazon-aplus"
+    }
+  ]
+}

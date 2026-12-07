@@ -1,0 +1,51 @@
+{
+  "style": "talking-head-pitch",
+  "durationSec": 10,
+  "aspect": "9:16",
+  "shots": [
+    {
+      "id": "shot-1",
+      "role": "hook",
+      "startSec": 0,
+      "endSec": 2.4,
+      "camera": "Close-up vertical handheld 9:16, eye-level direct-to-lens, authentic smartphone framing",
+      "lighting": "Soft morning bedroom window daylight with natural warm skin tones",
+      "emotion": "Candid urgency and relatable enthusiasm",
+      "voiceover": "Okay, I finally get why everyone keeps restocking SOLA Vitamin C.",
+      "visual": "Relatable creator in a cozy knit sweater leans naturally into the camera in a sunlit bedroom, holding the amber glass SOLA 15% Vitamin C Serum bottle near cheek height while speaking directly to the viewer."
+    },
+    {
+      "id": "shot-2",
+      "role": "emotion_peak",
+      "startSec": 2.4,
+      "endSec": 5.2,
+      "camera": "Steady intimate medium close-up with slight handheld breathing motion",
+      "lighting": "Warm north-facing window light catching natural skin glow and amber glass highlights",
+      "emotion": "Genuine delight and honest surprise",
+      "voiceover": "Two drops every morning and my dull winter skin looks awake again.",
+      "visual": "Creator tilts the SOLA serum bottle gently toward the lens so the crisp cream front label stays completely legible while smiling with genuine excitement."
+    },
+    {
+      "id": "shot-3",
+      "role": "product_hero",
+      "startSec": 5.2,
+      "endSec": 7.8,
+      "camera": "Closer focus on the bottle held comfortably beside the creator's face, soft living-room bokeh",
+      "lighting": "Clean angled daylight keeping every letter on the SOLA front label crisp and glare-free",
+      "emotion": "Confident everyday trust",
+      "voiceover": "Zero stickiness, clean citrus finish, and it is only $34 right now.",
+      "visual": "Creator lifts the SOLA dropper bottle cleanly into the upper-middle TikTok safe zone, fingers supporting the base so the front label remains unobstructed."
+    },
+    {
+      "id": "shot-4",
+      "role": "cta",
+      "startSec": 7.8,
+      "endSec": 10,
+      "camera": "Warm direct-to-lens close-up finishing on an unscripted bright smile",
+      "lighting": "Balanced natural daylight with soft warm bounce",
+      "emotion": "Friendly word-of-mouth endorsement",
+      "voiceover": "Tap below to grab SOLA before this batch sells out.",
+      "visual": "Creator laughs warmly and gives a quick confident nod while holding SOLA clearly in frame, leaving bottom and right zones clear for TikTok captions and icons."
+    }
+  ]
+}

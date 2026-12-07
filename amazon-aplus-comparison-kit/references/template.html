@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Amazon A+ Brand Comparison Module</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: var(--canvas-width, 970px);
+      height: var(--canvas-height, 600px);
+      overflow: hidden;
+      background: #FFFFFF;
+      color: #111827;
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* Amazon A+ Standard (970x600): Left Dark Hero Panel + Right Crisp Comparison Matrix */
+    .canvas {
+      position: relative;
+      width: var(--canvas-width, 970px);
+      height: var(--canvas-height, 600px);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 304px 1fr;
+      background: #FFFFFF;
+    }
+
+    /* Left Obsidian Product Hero Panel */
+    .hero-panel {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 22px 20px;
+      background:
+        radial-gradient(260px 260px at 50% 52%, color-mix(in srgb, var(--accent-500) 28%, transparent) 0%, transparent 72%),
+        linear-gradient(175deg, #16181E 0%, #0C0D11 100%);
+      color: #FFFFFF;
+      border-right: 3px solid var(--accent-500);
+    }
+    .hero-top {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 7px;
+    }
+    .brand-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(201, 150, 73, 0.16);
+      border: 1px solid rgba(201, 150, 73, 0.42);
+      color: #F3D08C;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+    .hero-title {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+    }
+    .canvas .vsk-product-stage.kova-stage {
+      width: 246px;
+      height: 382px;
+      overflow: hidden;
+      padding-bottom: 6px;
+    }
+    .canvas .vsk-product-stage.kova-stage img {
+      height: 106%;
+      width: auto;
+      max-width: none;
+      max-height: none;
+      object-fit: contain;
+      filter: drop-shadow(0 24px 24px rgba(0, 0, 0, 0.72)) drop-shadow(0 0 18px rgba(201, 150, 73, 0.16));
+    }
+    .canvas .vsk-product-stage.kova-stage::after {
+      bottom: 3%;
+      width: 56%;
+      height: 7%;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.25) 52%, rgba(0, 0, 0, 0) 76%);
+    }
+    .canvas .vsk-product-stage.kova-stage::before {
+      bottom: 4.5%;
+      width: 36%;
+      height: 3%;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 72%);
+    }
+    .hero-sub {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      width: 100%;
+      justify-content: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #CBD5E1;
+      line-height: 1.2;
+    }
+    .hero-sub .vsk-stars { color: #F59E0B; }
+
+    /* Center Engineering Pillars (shown only in 1464x600 Amazon A+ Premium) */
+    .pillars-panel {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 26px 22px;
+      background: #F8F6F1;
+      border-right: 1px solid #E5DFD3;
+      gap: 14px;
+    }
+    .pillar-card {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      border: 1px solid #E5DFD3;
+      box-shadow: 0 6px 16px rgba(17, 24, 39, 0.04);
+    }
+    .pillar-tag {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: var(--accent-50);
+      border: 1px solid var(--accent-200);
+      color: var(--accent-700);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+    .pillar-title {
+      display: block;
+      font-size: 16px;
+      font-weight: 800;
+      color: #111827;
+      letter-spacing: -0.015em;
+      line-height: 1.22;
+    }
+    .pillar-body {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: #4B5563;
+      line-height: 1.38;
+    }
+
+    /* Right Comparison Matrix Panel */
+    .matrix-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px 28px 22px;
+      background: #FFFFFF;
+      gap: 16px;
+    }
+    .matrix-header {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .matrix-eyebrow {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--accent-700);
+      line-height: 1.2;
+    }
+    .matrix-title {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #0F172A;
+      line-height: 1.18;
+    }
+
+    /* Structured Grid Table */
+    .matrix-table {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 144px 1.34fr 0.88fr 0.88fr;
+      grid-template-rows: auto repeat(5, 1fr);
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+    .cell {
+      display: flex;
+      align-items: center;
+      padding: 10px 12px;
+      border-bottom: 1px solid #E9EEF4;
+      border-right: 1px solid #E9EEF4;
+      font-size: 13px;
+      line-height: 1.25;
+    }
+    .cell:nth-child(4n) { border-right: none; }
+    .cell.row-last { border-bottom: none; }
+
+    .cell-head {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 3px;
+      padding: 12px 12px;
+      background: #F8FAFC;
+      border-bottom: 2px solid #DCE3EC;
+    }
+    .cell-head.is-us {
+      background: linear-gradient(180deg, #16181E 0%, #1F232C 100%);
+      border-bottom: 2px solid var(--accent-500);
+      color: #FFFFFF;
+    }
+    .us-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--accent-500);
+      color: #111111;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+    .col-name {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+    .cell-head.is-us .col-name { color: #FFFFFF; }
+    .col-price {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: #64748B;
+      line-height: 1.2;
+    }
+    .cell-head.is-us .col-price { color: #F3D08C; }
+
+    .cell-label {
+      font-weight: 700;
+      color: #334155;
+      background: #FAFBFD;
+      font-size: 12.5px;
+    }
+    .cell-us {
+      background: #FDF9F0;
+      font-weight: 700;
+      color: #111827;
+      gap: 7px;
+    }
+    .cell-alt {
+      color: #64748B;
+      font-weight: 500;
+      gap: 6px;
+    }
+    .dot-check {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #0F766E;
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .dot-muted {
+      width: 16px;
+      height: 16px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      color: #94A3B8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 10px;
+      font-weight: 800;
+    }
+    .cell-text {
+      display: block;
+      line-height: 1.22;
+    }
+
+    /* ================= 1464x600 Amazon A+ Premium Wide Layout ================= */
+    body[data-ratio="1464x600"] .canvas {
+      grid-template-columns: 332px 320px 1fr;
+    }
+    body[data-ratio="1464x600"] .pillars-panel {
+      display: flex;
+    }
+    body[data-ratio="1464x600"] .hero-panel {
+      padding: 26px 26px 22px;
+    }
+    body[data-ratio="1464x600"] .hero-title {
+      font-size: 26px;
+    }
+    body[data-ratio="1464x600"] .canvas .vsk-product-stage.kova-stage {
+      width: 268px;
+      height: 386px;
+    }
+    body[data-ratio="1464x600"] .matrix-panel {
+      padding: 26px 32px 24px;
+    }
+    body[data-ratio="1464x600"] .matrix-title {
+      font-size: 28px;
+    }
+    body[data-ratio="1464x600"] .matrix-table {
+      grid-template-columns: 176px 1.2fr 0.92fr 0.92fr;
+    }
+    body[data-ratio="1464x600"] .cell {
+      padding: 11px 16px;
+      font-size: 14px;
+    }
+    body[data-ratio="1464x600"] .col-name { font-size: 15px; }
+    body[data-ratio="1464x600"] .cell-label { font-size: 13.5px; }
+  </style>
+</head>
+<body>
+  <main class="canvas" data-canvas="true">
+    <aside class="hero-panel" data-guard-box="hero-panel">
+      <div class="hero-top">
+        <div class="brand-eyebrow" data-slot="brandEyebrow">KOVA · NOMAD BAR</div>
+        <h1 class="hero-title" data-slot="heroTitle" data-auto-fit-text="true">20-Bar Cafe Crema. Zero Outlets.</h1>
+      </div>
+
+      <div class="vsk-product-stage kova-stage" data-fit="contain" data-shadow="studio" data-guard-box="media-product">
+        <img src="{{media.product}}" data-media="product" alt="KOVA Nomad Bar Espresso Maker" />
+      </div>
+
+      <div class="hero-sub" data-slot="heroSub">{{stars:4.8}} 4.8 · 1,290 Verified Reviews</div>
+    </aside>
+
+    <section class="pillars-panel" data-guard-box="pillars-panel">
+      <article class="pillar-card">
+        <div class="pillar-tag" data-slot="pillar1Tag">01 · PRESSURE</div>
+        <div class="pillar-title" data-slot="pillar1Title">True 20-Bar CNC Extraction</div>
+        <div class="pillar-body" data-slot="pillar1Body">Precision stainless pump delivers thick tiger-stripe crema anywhere.</div>
+      </article>
+      <article class="pillar-card">
+        <div class="pillar-tag" data-slot="pillar2Tag">02 · THERMAL</div>
+        <div class="pillar-title" data-slot="pillar2Title">180s Self-Heating Core</div>
+        <div class="pillar-body" data-slot="pillar2Body">Heats room-temp water to 93°C internally — no kettle required.</div>
+      </article>
+      <article class="pillar-card">
+        <div class="pillar-tag" data-slot="pillar3Tag">03 · VERSATILE</div>
+        <div class="pillar-title" data-slot="pillar3Title">Fresh Grounds or NS Pods</div>
+        <div class="pillar-body" data-slot="pillar3Body">Switch effortlessly between specialty espresso grind and capsules.</div>
+      </article>
+    </section>
+
+    <section class="matrix-panel" data-guard-box="matrix-panel">
+      <header class="matrix-header">
+        <div class="matrix-eyebrow" data-slot="matrixEyebrow">SIDE-BY-SIDE SPECIFICATION MATRIX</div>
+        <h2 class="matrix-title" data-slot="matrixTitle" data-auto-fit-text="true">Engineered Beyond Ordinary Travel Brewers</h2>
+      </header>
+
+      <div class="matrix-table" data-guard-box="matrix-table">
+        <!-- Header Row -->
+        <div class="cell cell-head"><div class="col-name" style="color:#475569;">Specification</div></div>
+        <div class="cell cell-head is-us">
+          <div class="us-badge" data-slot="colUsBadge">THIS ITEM</div>
+          <div class="col-name" data-slot="colUsName">KOVA Nomad Bar</div>
+          <div class="col-price" data-slot="colUsPrice">$169</div>
+        </div>
+        <div class="cell cell-head">
+          <div class="col-name" data-slot="colAlt1Name">Hand-Pump Press</div>
+          <div class="col-price" data-slot="colAlt1Price">$79</div>
+        </div>
+        <div class="cell cell-head">
+          <div class="col-name" data-slot="colAlt2Name">Travel Pod Brewer</div>
+          <div class="col-price" data-slot="colAlt2Price">$129</div>
+        </div>
+
+        <!-- Row 1 -->
+        <div class="cell cell-label"><div class="cell-text" data-slot="row1Label">Extraction Pressure</div></div>
+        <div class="cell cell-us">
+          <span class="dot-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="cell-text" data-slot="row1Us">20-Bar CNC Pump</div>
+        </div>
+        <div class="cell cell-alt"><span class="dot-muted" aria-hidden="true">–</span><div class="cell-text" data-slot="row1Alt1">9-Bar Manual</div></div>
+        <div class="cell cell-alt"><span class="dot-muted" aria-hidden="true">–</span><div class="cell-text" data-slot="row1Alt2">15-Bar Plastic</div></div>
+
+        <!-- Row 2 -->
+        <div class="cell cell-label"><div class="cell-text" data-slot="row2Label">Self-Heating</div></div>
+        <div class="cell cell-us">
+          <span class="dot-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="cell-text" data-slot="row2Us">180s to 93°C</div>
+        </div>
+        <div class="cell cell-alt"><span class="dot-muted" aria-hidden="true">✕</span><div class="cell-text" data-slot="row2Alt1">Needs Kettle</div></div>
+        <div class="cell cell-alt"><span class="dot-muted" aria-hidden="true">✕</span><div class="cell-text" data-slot="row2Alt2">AC Outlet Only</div></div>
+
+        <!-- Row 3 -->
+        <div class="cell cell-label"><div class="cell-text" data-slot="row3Label">Coffee Input</div></div>
+        <div class="cell cell-us">
+          <span class="dot-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="cell-text" data-slot="row3Us">Grounds + NS Pods</div>
+        </div>
+        <div class="cell cell-alt"><span class="dot-muted" aria-hidden="true">–</span><div class="cell-text" data-slot="row3Alt1">Grounds Only</div></div>
+        <div class="cell cell-alt"><span class="dot-muted" aria-hidden="true">–</span><div class="cell-text" data-slot="row3Alt2">Proprietary Pods</div></div>
+
+        <!-- Row 4 -->
+        <div class="cell cell-label"><div class="cell-text" data-slot="row4Label">Battery Output</div></div>
+        <div class="cell cell-us">
+          <span class="dot-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="cell-text" data-slot="row4Us">5 Hot Shots · USB-C</div>
+        </div>
+        <div class="cell cell-alt"><span class="dot-muted" aria-hidden="true">✕</span><div class="cell-text" data-slot="row4Alt1">No Battery</div></div>
+        <div class="cell cell-alt"><span class="dot-muted" aria-hidden="true">✕</span><div class="cell-text" data-slot="row4Alt2">Corded Only</div></div>
+
+        <!-- Row 5 -->
+        <div class="cell cell-label row-last"><div class="cell-text" data-slot="row5Label">Chassis Build</div></div>
+        <div class="cell cell-us row-last">
+          <span class="dot-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="cell-text" data-slot="row5Us">Anodized Alloy</div>
+        </div>
+        <div class="cell cell-alt row-last"><span class="dot-muted" aria-hidden="true">–</span><div class="cell-text" data-slot="row5Alt1">ABS Plastic</div></div>
+        <div class="cell cell-alt row-last"><span class="dot-muted" aria-hidden="true">–</span><div class="cell-text" data-slot="row5Alt2">Polycarbonate</div></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

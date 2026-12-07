@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Five-Star Social Proof Ad</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: var(--canvas-width, 1080px);
+      height: var(--canvas-height, 1080px);
+      overflow: hidden;
+      background: #08090D;
+      color: #F8FAFC;
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .canvas {
+      position: relative;
+      width: var(--canvas-width, 1080px);
+      height: var(--canvas-height, 1080px);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 38px 44px 36px;
+      gap: 20px;
+      background:
+        radial-gradient(620px 520px at 74% 34%, color-mix(in srgb, var(--accent-500) 28%, transparent) 0%, rgba(8, 9, 13, 0) 70%),
+        radial-gradient(540px 440px at 20% 82%, color-mix(in srgb, var(--accent-700) 24%, transparent) 0%, rgba(8, 9, 13, 0) 72%),
+        linear-gradient(160deg, #0D1018 0%, #07080C 58%, #0B0D14 100%);
+    }
+
+    /* Subtle dark metallic frame */
+    .canvas::before {
+      content: "";
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 26px;
+      pointer-events: none;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #F8FAFC;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+    }
+    .rating-pill .vsk-stars { color: #FBBF24; }
+    .offer-capsule {
+      display: inline-flex;
+      align-items: center;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-500) 0%, var(--accent-400) 100%);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      line-height: 1.2;
+      box-shadow: 0 8px 24px color-mix(in srgb, var(--accent-500) 42%, transparent);
+    }
+
+    /* Main Stage (1:1 default: Left Quote Card + Right Spotlight Headphones) */
+    .main-stage {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    /* Left Social Proof Authority Card */
+    .quote-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 34px 32px 30px;
+      border-radius: 26px;
+      background: linear-gradient(165deg, rgba(24, 28, 40, 0.94) 0%, rgba(14, 17, 25, 0.96) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+      gap: 26px;
+    }
+    .quote-stars-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .quote-stars-row .stars-glyphs {
+      color: #FBBF24;
+      font-size: 22px;
+      letter-spacing: 3px;
+      line-height: 1;
+    }
+    .verified-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6EE7B7;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .quote-headline {
+      display: block;
+      padding: 4px 0;
+      font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", sans-serif;
+      font-size: 44px;
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+    }
+    .quote-headline .vsk-highlight {
+      background: linear-gradient(90deg, rgba(99, 102, 241, 0.42) 0%, rgba(129, 140, 248, 0.24) 100%);
+      color: #FFFFFF;
+      padding: 0.02em 0.18em;
+      border-radius: 8px;
+    }
+    .quote-body {
+      display: block;
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 1.5;
+      color: #CBD5E1;
+    }
+    .reviewer-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.10);
+    }
+    .avatar-dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-400) 0%, var(--accent-700) 100%);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .reviewer-name {
+      display: block;
+      font-size: 15px;
+      font-weight: 600;
+      color: #E2E8F0;
+      line-height: 1.25;
+    }
+
+    /* Spec Pills inside Quote Card */
+    .spec-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .spec-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      color: #E2E8F0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      line-height: 1.2;
+    }
+
+    /* Right Spotlight Product Stage */
+    .spotlight-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 26px;
+      background:
+        radial-gradient(280px 280px at 50% 45%, color-mix(in srgb, var(--accent-400) 36%, transparent) 0%, rgba(14, 17, 25, 0) 72%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.015) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      overflow: hidden;
+    }
+    .acoustic-rings {
+      position: absolute;
+      width: 390px;
+      height: 390px;
+      border-radius: 50%;
+      border: 1px solid rgba(165, 180, 252, 0.16);
+      pointer-events: none;
+    }
+    .acoustic-rings::before {
+      content: "";
+      position: absolute;
+      inset: 44px;
+      border-radius: 50%;
+      border: 1px dashed rgba(165, 180, 252, 0.22);
+    }
+    .acoustic-rings::after {
+      content: "";
+      position: absolute;
+      inset: 92px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.22) 0%, rgba(99, 102, 241, 0) 70%);
+    }
+    .canvas .vsk-product-stage.headphone-stage {
+      width: 410px;
+      height: 480px;
+      padding-bottom: 16px;
+    }
+    .canvas .vsk-product-stage.headphone-stage img {
+      width: 96%;
+      height: auto;
+      max-width: 96%;
+      max-height: 96%;
+      object-fit: contain;
+      filter: drop-shadow(0 28px 34px rgba(0, 0, 0, 0.72)) drop-shadow(0 0 28px rgba(99, 102, 241, 0.25));
+    }
+    .canvas .vsk-product-stage.headphone-stage::after {
+      bottom: 4%;
+      width: 68%;
+      height: 8%;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.28) 50%, rgba(0, 0, 0, 0) 76%);
+    }
+    .canvas .vsk-product-stage.headphone-stage::before {
+      bottom: 5.5%;
+      width: 44%;
+      height: 3.5%;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 72%);
+    }
+
+    /* Bottom Offer Bar */
+    .offer-bar {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 16px 20px 16px 28px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .offer-left {
+      display: flex;
+      align-items: baseline;
+      gap: 18px;
+    }
+    .product-name {
+      display: block;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #FFFFFF;
+      line-height: 1.2;
+    }
+    .price-text {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 800;
+      color: #A5B4FC;
+      line-height: 1.2;
+    }
+    .price-text .vsk-strike {
+      font-size: 16px;
+      color: #94A3B8;
+    }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 30px;
+      border-radius: 13px;
+      background: #FFFFFF;
+      color: #090A0F;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+
+    /* ================= 4:5 Portrait Layout (1080x1350) ================= */
+    body[data-ratio="4:5"] .canvas {
+      padding: 44px 46px 40px;
+      gap: 22px;
+    }
+    body[data-ratio="4:5"] .main-stage {
+      grid-template-columns: 1fr;
+      grid-template-rows: 476px 1fr;
+      gap: 22px;
+    }
+    body[data-ratio="4:5"] .spotlight-stage { order: -1; }
+    body[data-ratio="4:5"] .acoustic-rings { width: 410px; height: 410px; }
+    body[data-ratio="4:5"] .canvas .vsk-product-stage.headphone-stage {
+      width: 440px;
+      height: 440px;
+    }
+    body[data-ratio="4:5"] .quote-card {
+      padding: 32px 34px;
+      gap: 18px;
+    }
+    body[data-ratio="4:5"] .quote-headline { font-size: 46px; }
+    body[data-ratio="4:5"] .quote-body { font-size: 19.5px; }
+
+    /* ================= 9:16 Vertical TikTok Safe Zone (1080x1920) ================= */
+    /* Strictly clears bottom 18% (>= 346px) and right 15% (>= 162px) */
+    body[data-ratio="9:16"] .canvas {
+      padding: 112px 178px 368px 46px;
+      gap: 18px;
+    }
+    body[data-ratio="9:16"] .canvas::before {
+      inset: 86px 158px 344px 28px;
+    }
+    body[data-ratio="9:16"] .top-bar { gap: 10px; }
+    body[data-ratio="9:16"] .rating-pill { padding: 8px 14px; font-size: 13.5px; }
+    body[data-ratio="9:16"] .offer-capsule { padding: 8px 14px; font-size: 12px; }
+    body[data-ratio="9:16"] .main-stage {
+      grid-template-columns: 1fr;
+      grid-template-rows: 520px 1fr;
+      gap: 20px;
+    }
+    body[data-ratio="9:16"] .spotlight-stage { order: -1; }
+    body[data-ratio="9:16"] .acoustic-rings { width: 400px; height: 400px; }
+    body[data-ratio="9:16"] .canvas .vsk-product-stage.headphone-stage {
+      width: 430px;
+      height: 460px;
+    }
+    body[data-ratio="9:16"] .quote-card { padding: 28px 28px; gap: 16px; }
+    body[data-ratio="9:16"] .quote-headline { font-size: 42px; }
+    body[data-ratio="9:16"] .quote-body { font-size: 18px; line-height: 1.48; }
+    body[data-ratio="9:16"] .offer-bar { padding: 14px 16px 14px 22px; gap: 12px; }
+    body[data-ratio="9:16"] .product-name { font-size: 18px; }
+    body[data-ratio="9:16"] .price-text { font-size: 20px; }
+    body[data-ratio="9:16"] .cta-btn { padding: 12px 22px; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <main class="canvas" data-canvas="true">
+    <header class="top-bar" data-guard-box="top-bar">
+      <div class="rating-pill" data-slot="ratingBadge">{{stars:4.9}} 4.9 · 4,180 Verified Reviews</div>
+      <div class="offer-capsule" data-slot="offerCapsule">SAVE $80 · LIMITED DROP</div>
+    </header>
+
+    <section class="main-stage">
+      <article class="quote-card" data-guard-box="quote-card">
+        <div class="quote-stars-row">
+          <div class="stars-glyphs" aria-hidden="true">★★★★★</div>
+          <div class="verified-chip">✓ Verified Purchase</div>
+        </div>
+
+        <h1 class="quote-headline" data-slot="quoteHeadline" data-auto-fit-text="true">“Silenced a 12-hour Tokyo flight [[completely]].”</h1>
+
+        <p class="quote-body" data-slot="quoteBody">Zero ear fatigue over an entire transpacific flight. The 40mm beryllium drivers sound cleaner than studio monitors twice the price — and I still landed with 44 hours left.</p>
+
+        <div class="spec-pills">
+          <div class="spec-pill" data-slot="spec1">48dB Adaptive ANC</div>
+          <div class="spec-pill" data-slot="spec2">60H Battery Life</div>
+          <div class="spec-pill" data-slot="spec3">40mm Beryllium</div>
+        </div>
+
+        <div class="reviewer-row">
+          <div class="avatar-dot" aria-hidden="true">MT</div>
+          <div class="reviewer-name" data-slot="reviewerName">Marcus T. · Verified Buyer · Studio One ANC</div>
+        </div>
+      </article>
+
+      <aside class="spotlight-stage" data-guard-box="spotlight-stage">
+        <div class="acoustic-rings" aria-hidden="true"></div>
+        <div class="vsk-product-stage headphone-stage" data-fit="contain" data-shadow="studio" data-guard-box="media-product">
+          <img src="{{media.product}}" data-media="product" alt="Featured headphones under spotlight" />
+        </div>
+      </aside>
+    </section>
+
+    <footer class="offer-bar" data-guard-box="offer-bar">
+      <div class="offer-left">
+        <div class="product-name" data-slot="productName">AURA Studio One ANC</div>
+        <div class="price-text" data-slot="priceText">$349 ~~$429~~</div>
+      </div>
+      <div class="cta-btn" data-slot="ctaLabel">Claim $80 Off →</div>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "coverSrc": "/api/skill-media/water-ripple-fresh-shot/cover.webp",
+  "coverWidth": 1200,
+  "coverHeight": 750,
+  "coverFit": "cover",
+  "beforeAfter": {
+    "beforeSrc": "/api/skill-media/water-ripple-fresh-shot/before.webp",
+    "afterSrc": "/api/skill-media/water-ripple-fresh-shot/after.webp",
+    "beforeLabel": "Original White-Background Photo",
+    "afterLabel": "Sunlit Water Ripple Shot"
+  },
+  "variants": [
+    {
+      "ratio": "1:1",
+      "label": "Refreshment Square 1:1 (1080×1080)",
+      "src": "/api/skill-media/water-ripple-fresh-shot/variant-1x1.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    {
+      "ratio": "4:5",
+      "label": "Summer Social Portrait 4:5 (1080×1350)",
+      "src": "/api/skill-media/water-ripple-fresh-shot/variant-4x5.webp",
+      "width": 1080,
+      "height": 1350,
+      "safeZone": "meta-4x5"
+    }
+  ]
+}

@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Product Anatomy Callout Ad</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: var(--canvas-width, 1080px);
+      height: var(--canvas-height, 1080px);
+      overflow: hidden;
+      background: #FAF7F2;
+      color: #1A1613;
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .canvas {
+      position: relative;
+      width: var(--canvas-width, 1080px);
+      height: var(--canvas-height, 1080px);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 40px 44px 36px;
+      gap: 20px;
+      background:
+        radial-gradient(560px 560px at 50% 52%, color-mix(in srgb, var(--accent-200) 44%, #FFF7EA) 0%, rgba(250, 247, 242, 0) 70%),
+        linear-gradient(180deg, #FCFBF8 0%, #F6F1E9 100%);
+    }
+
+    /* Subtle architectural grid lines */
+    .canvas::before {
+      content: "";
+      position: absolute;
+      inset: 22px;
+      border: 1px solid rgba(154, 109, 54, 0.16);
+      border-radius: 26px;
+      pointer-events: none;
+    }
+
+    /* Header */
+    .header {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid var(--accent-border);
+      color: var(--accent-700);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      line-height: 1.2;
+      box-shadow: 0 4px 12px rgba(120, 74, 24, 0.06);
+    }
+    .headline {
+      display: block;
+      width: 100%;
+      padding: 4px 0;
+      font-family: "Iowan Old Style", "Didot", "Palatino Linotype", Georgia, serif;
+      font-size: 54px;
+      font-weight: 700;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      color: #1C1612;
+    }
+    .headline .vsk-highlight {
+      background: linear-gradient(180deg, transparent 58%, color-mix(in srgb, var(--accent-200) 76%, transparent) 58%);
+      color: var(--accent-700);
+      padding: 0 0.12em;
+      border-radius: 0;
+    }
+
+    /* Main Anatomy Diagram Area */
+    .anatomy-stage {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 312px 1fr 312px;
+      grid-template-rows: 1fr 1fr;
+      column-gap: 24px;
+      row-gap: 36px;
+      align-items: center;
+    }
+
+    /* Decorative SVG pointer lines layer (1:1 & 4:5) */
+    .pointer-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 4;
+    }
+    .pointer-svg-9x16 {
+      display: none;
+    }
+
+    /* Center Hero Bottle Plinth */
+    .product-center {
+      grid-column: 2;
+      grid-row: 1 / 3;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+    }
+    .halo-ring {
+      position: absolute;
+      width: 318px;
+      height: 318px;
+      border-radius: 50%;
+      border: 1px dashed rgba(181, 107, 30, 0.34);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(255, 245, 230, 0.38) 62%, rgba(255, 255, 255, 0) 76%);
+      pointer-events: none;
+    }
+    .halo-ring::after {
+      content: "";
+      position: absolute;
+      inset: 22px;
+      border-radius: 50%;
+      border: 1px solid rgba(181, 107, 30, 0.18);
+    }
+    .canvas .vsk-product-stage.bottle-stage {
+      width: 310px;
+      height: 540px;
+      overflow: hidden;
+      padding-bottom: 10px;
+    }
+    .canvas .vsk-product-stage.bottle-stage img {
+      height: 106%;
+      width: auto;
+      max-width: none;
+      max-height: none;
+      object-fit: contain;
+      filter: drop-shadow(0 28px 30px rgba(72, 41, 12, 0.24)) drop-shadow(0 8px 12px rgba(72, 41, 12, 0.14));
+    }
+    .canvas .vsk-product-stage.bottle-stage::after {
+      bottom: 3.5%;
+      width: 64%;
+      height: 7%;
+      background: radial-gradient(ellipse at center, rgba(60, 34, 10, 0.30) 0%, rgba(60, 34, 10, 0.10) 48%, rgba(60, 34, 10, 0) 74%);
+    }
+    .canvas .vsk-product-stage.bottle-stage::before {
+      bottom: 5.5%;
+      width: 42%;
+      height: 3%;
+      background: radial-gradient(ellipse at center, rgba(50, 26, 8, 0.36) 0%, rgba(50, 26, 8, 0) 72%);
+    }
+
+    /* Callout Cards */
+    .callout-card {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(181, 107, 30, 0.24);
+      box-shadow: 0 14px 30px rgba(45, 28, 12, 0.07);
+    }
+    .callout-tl { grid-column: 1; grid-row: 1; align-self: start; margin-top: 22px; }
+    .callout-bl { grid-column: 1; grid-row: 2; align-self: end; margin-bottom: 24px; }
+    .callout-tr { grid-column: 3; grid-row: 1; align-self: start; margin-top: 22px; }
+    .callout-br { grid-column: 3; grid-row: 2; align-self: end; margin-bottom: 24px; }
+
+    .callout-tag {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--accent-50);
+      border: 1px solid var(--accent-200);
+      color: var(--accent-700);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+    .callout-title {
+      display: block;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #1A1512;
+      line-height: 1.22;
+    }
+    .callout-body {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: #574B41;
+      line-height: 1.38;
+    }
+
+    /* Footer Clinical Proof Bar */
+    .footer-bar {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 18px 14px 24px;
+      border-radius: 20px;
+      background: #1C1612;
+      color: #FAF7F2;
+      box-shadow: 0 16px 32px rgba(28, 22, 18, 0.18);
+    }
+    .stats-row {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex: 1;
+    }
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding-right: 22px;
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .stat-item:last-child { border-right: none; padding-right: 0; }
+    .stat-val {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent-300);
+      line-height: 1.15;
+    }
+    .stat-lbl {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: rgba(250, 247, 242, 0.78);
+      line-height: 1.2;
+    }
+    .cta-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 24px;
+      border-radius: 13px;
+      background: var(--accent-500);
+      color: var(--on-accent);
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+
+    /* ================= 4:5 Portrait Layout (1080x1350) ================= */
+    body[data-ratio="4:5"] .canvas {
+      padding: 52px 46px 44px;
+      gap: 28px;
+    }
+    body[data-ratio="4:5"] .headline { font-size: 58px; }
+    body[data-ratio="4:5"] .anatomy-stage {
+      grid-template-columns: 318px 1fr 318px;
+      column-gap: 22px;
+      row-gap: 44px;
+    }
+    body[data-ratio="4:5"] .halo-ring { width: 356px; height: 356px; }
+    body[data-ratio="4:5"] .canvas .vsk-product-stage.bottle-stage {
+      width: 320px;
+      height: 670px;
+    }
+    body[data-ratio="4:5"] .callout-tl,
+    body[data-ratio="4:5"] .callout-tr { margin-top: 56px; }
+    body[data-ratio="4:5"] .callout-bl,
+    body[data-ratio="4:5"] .callout-br { margin-bottom: 56px; }
+    body[data-ratio="4:5"] .callout-card { padding: 22px 22px; gap: 9px; }
+    body[data-ratio="4:5"] .callout-title { font-size: 20.5px; }
+    body[data-ratio="4:5"] .callout-body { font-size: 15.5px; }
+
+    /* ================= 9:16 Vertical TikTok Safe Zone (1080x1920) ================= */
+    /* Strictly clears bottom 18% (>= 346px) and right 15% (>= 162px) */
+    body[data-ratio="9:16"] .canvas {
+      padding: 112px 178px 368px 46px;
+      gap: 18px;
+    }
+    body[data-ratio="9:16"] .canvas::before {
+      inset: 84px 158px 344px 28px;
+    }
+    body[data-ratio="9:16"] .header {
+      align-items: flex-start;
+      text-align: left;
+      gap: 8px;
+    }
+    body[data-ratio="9:16"] .headline {
+      font-size: 46px;
+      text-align: left;
+    }
+    body[data-ratio="9:16"] .pointer-svg-wide { display: none; }
+    body[data-ratio="9:16"] .pointer-svg-9x16 { display: block; }
+    body[data-ratio="9:16"] .anatomy-stage {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr auto auto;
+      column-gap: 18px;
+      row-gap: 18px;
+      align-items: center;
+    }
+    body[data-ratio="9:16"] .product-center {
+      grid-column: 1 / 3;
+      grid-row: 1;
+      height: 100%;
+    }
+    body[data-ratio="9:16"] .halo-ring { width: 430px; height: 430px; }
+    body[data-ratio="9:16"] .canvas .vsk-product-stage.bottle-stage {
+      width: 390px;
+      height: 580px;
+    }
+    body[data-ratio="9:16"] .callout-tl { grid-column: 1; grid-row: 2; margin: 0; align-self: stretch; }
+    body[data-ratio="9:16"] .callout-tr { grid-column: 2; grid-row: 2; margin: 0; align-self: stretch; }
+    body[data-ratio="9:16"] .callout-bl { grid-column: 1; grid-row: 3; margin: 0; align-self: stretch; }
+    body[data-ratio="9:16"] .callout-br { grid-column: 2; grid-row: 3; margin: 0; align-self: stretch; }
+    body[data-ratio="9:16"] .callout-card { padding: 20px 20px; gap: 8px; }
+    body[data-ratio="9:16"] .callout-title { font-size: 19px; }
+    body[data-ratio="9:16"] .callout-body { font-size: 15px; line-height: 1.4; }
+    body[data-ratio="9:16"] .footer-bar { padding: 14px 16px 14px 20px; gap: 12px; }
+    body[data-ratio="9:16"] .stats-row { gap: 14px; }
+    body[data-ratio="9:16"] .stat-item { padding-right: 14px; }
+    body[data-ratio="9:16"] .stat-val { font-size: 17px; }
+    body[data-ratio="9:16"] .stat-lbl { font-size: 11.5px; }
+    body[data-ratio="9:16"] .cta-pill { padding: 11px 18px; font-size: 15px; }
+  </style>
+</head>
+<body>
+  <main class="canvas" data-canvas="true">
+    <header class="header" data-guard-box="header">
+      <div class="eyebrow" data-slot="eyebrow">CLINICAL FORMULATION · DERM TESTED</div>
+      <h1 class="headline" data-slot="headline" data-auto-fit-text="true">Anatomy of [[14-Day Glass Skin]]</h1>
+    </header>
+
+    <section class="anatomy-stage">
+      <!-- 4 crisp architectural SVG leader lines for 1:1 and 4:5 -->
+      <svg class="pointer-svg pointer-svg-wide" viewBox="0 0 992 660" preserveAspectRatio="none" aria-hidden="true">
+        <!-- Top-Left callout -> Dropper collar -->
+        <polyline points="312,115 390,115 470,152" fill="none" stroke="#B56B1E" stroke-width="2" stroke-dasharray="4 3" />
+        <circle cx="470" cy="152" r="9" fill="#FFFFFF" fill-opacity="0.72" stroke="#B56B1E" stroke-width="1.5" />
+        <circle cx="470" cy="152" r="4" fill="#B56B1E" />
+
+        <!-- Top-Right callout -> Upper serum amber shoulder -->
+        <polyline points="680,115 604,115 548,256" fill="none" stroke="#B56B1E" stroke-width="2" stroke-dasharray="4 3" />
+        <circle cx="548" cy="256" r="9" fill="#FFFFFF" fill-opacity="0.72" stroke="#B56B1E" stroke-width="1.5" />
+        <circle cx="548" cy="256" r="4" fill="#B56B1E" />
+
+        <!-- Bottom-Left callout -> Label pH 3.4 zone -->
+        <polyline points="312,515 384,515 436,442" fill="none" stroke="#B56B1E" stroke-width="2" stroke-dasharray="4 3" />
+        <circle cx="436" cy="442" r="9" fill="#FFFFFF" fill-opacity="0.72" stroke="#B56B1E" stroke-width="1.5" />
+        <circle cx="436" cy="442" r="4" fill="#B56B1E" />
+
+        <!-- Bottom-Right callout -> Amber UV Glass base -->
+        <polyline points="680,515 608,515 562,515" fill="none" stroke="#B56B1E" stroke-width="2" stroke-dasharray="4 3" />
+        <circle cx="562" cy="515" r="9" fill="#FFFFFF" fill-opacity="0.72" stroke="#B56B1E" stroke-width="1.5" />
+        <circle cx="562" cy="515" r="4" fill="#B56B1E" />
+      </svg>
+
+      <!-- Architectural leader lines for 9:16 stacked grid -->
+      <svg class="pointer-svg pointer-svg-9x16" viewBox="0 0 856 1080" preserveAspectRatio="none" aria-hidden="true">
+        <polyline points="208,724 208,608 358,510" fill="none" stroke="#B56B1E" stroke-width="2" stroke-dasharray="4 3" />
+        <circle cx="358" cy="510" r="9" fill="#FFFFFF" fill-opacity="0.78" stroke="#B56B1E" stroke-width="1.5" />
+        <circle cx="358" cy="510" r="4" fill="#B56B1E" />
+
+        <polyline points="648,724 648,608 498,510" fill="none" stroke="#B56B1E" stroke-width="2" stroke-dasharray="4 3" />
+        <circle cx="498" cy="510" r="9" fill="#FFFFFF" fill-opacity="0.78" stroke="#B56B1E" stroke-width="1.5" />
+        <circle cx="498" cy="510" r="4" fill="#B56B1E" />
+      </svg>
+
+      <article class="callout-card callout-tl" data-guard-box="callout-1">
+        <div class="callout-tag" data-slot="callout1Tag">01 · DOSAGE</div>
+        <div class="callout-title" data-slot="callout1Title">Air-Lock Pipette</div>
+        <div class="callout-body" data-slot="callout1Body">Sealed matte dropper protects potency and dispenses exact 4-drop doses.</div>
+      </article>
+
+      <article class="callout-card callout-tr" data-guard-box="callout-2">
+        <div class="callout-tag" data-slot="callout2Tag">02 · ACTIVE</div>
+        <div class="callout-title" data-slot="callout2Title">15% L-Ascorbic + Ferulic</div>
+        <div class="callout-body" data-slot="callout2Body">Stabilized clinical vitamin C complex boosts radiance without sting.</div>
+      </article>
+
+      <div class="product-center">
+        <div class="halo-ring" aria-hidden="true"></div>
+        <div class="vsk-product-stage bottle-stage" data-fit="contain" data-shadow="studio" data-guard-box="media-product">
+          <img src="{{media.product}}" data-media="product" alt="Product anatomy showcase" />
+        </div>
+      </div>
+
+      <article class="callout-card callout-bl" data-guard-box="callout-3">
+        <div class="callout-tag" data-slot="callout3Tag">03 · pH 3.4</div>
+        <div class="callout-title" data-slot="callout3Title">Optimal Absorption pH</div>
+        <div class="callout-body" data-slot="callout3Body">Dermatologist-calibrated acidity for deep dermal bioavailability.</div>
+      </article>
+
+      <article class="callout-card callout-br" data-guard-box="callout-4">
+        <div class="callout-tag" data-slot="callout4Tag">04 · SHIELD</div>
+        <div class="callout-title" data-slot="callout4Title">UV-Block Amber Glass</div>
+        <div class="callout-body" data-slot="callout4Body">Cold-pressed apothecary bottle blocks oxidation from first drop to last.</div>
+      </article>
+    </section>
+
+    <footer class="footer-bar" data-guard-box="footer-bar">
+      <div class="stats-row">
+        <div class="stat-item">
+          <div class="stat-val" data-slot="stat1Value">94%</div>
+          <div class="stat-lbl" data-slot="stat1Label">Brighter tone in 14d</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val" data-slot="stat2Value">pH 3.4</div>
+          <div class="stat-lbl" data-slot="stat2Label">Zero-sting clinical pH</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val" data-slot="stat3Value">4.9★</div>
+          <div class="stat-lbl" data-slot="stat3Label">2,418 Verified Reviews</div>
+        </div>
+      </div>
+      <div class="cta-pill" data-slot="ctaLabel">Shop SOLA · $68 →</div>
+    </footer>
+  </main>
+</body>
+</html>

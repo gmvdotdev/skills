@@ -1,0 +1,51 @@
+{
+  "style": "emotional-unboxing",
+  "durationSec": 10,
+  "aspect": "9:16",
+  "shots": [
+    {
+      "id": "shot-1",
+      "role": "hook",
+      "startSec": 0,
+      "endSec": 2.6,
+      "camera": "Intimate handheld 9:16 medium close-up at a warm rustic wooden table, soft holiday tree lights glowing behind",
+      "lighting": "Warm golden candlelight and cozy twinkling Christmas tree bokeh, natural organic film grain",
+      "emotion": "Quiet tender anticipation",
+      "voiceover": "Watch her face the second she unties the ribbon.",
+      "visual": "A graceful silver-haired mother sits beside flickering candles at a wooden table, gently untying the dark satin ribbon on a matte black gift box."
+    },
+    {
+      "id": "shot-2",
+      "role": "emotion_peak",
+      "startSec": 2.6,
+      "endSec": 5.8,
+      "camera": "Gentle push-in as tissue paper parts and she reads the handwritten note card inside",
+      "lighting": "Warm directional candlelight catching glistening eyes and soft smile lines",
+      "emotion": "Soft gasp turning into overwhelmed joy",
+      "voiceover": "Opening KAIRO with a handwritten note turned into happy tears.",
+      "visual": "She parts the black tissue paper, spots the glass KAIRO Eau de Parfum bottle nestled beside a cream note card, and her eyes well up with genuine emotion."
+    },
+    {
+      "id": "shot-3",
+      "role": "product_hero",
+      "startSec": 5.8,
+      "endSec": 8.4,
+      "camera": "Tight intimate emotional close-up with KAIRO glass perfume bottle held sharply in foreground",
+      "lighting": "Warm amber glow illuminating the crisp ivory paper label reading KAIRO EAU DE PARFUM",
+      "emotion": "Overwhelming heartfelt gratitude, hand covering trembling smile",
+      "voiceover": "Every detail of KAIRO feels like a keepsake worth keeping forever.",
+      "visual": "With tears of joy rolling down her cheeks and one hand softly over her mouth, she lifts the crystal-clear KAIRO bottle cleanly facing the camera above the open gift box."
+    },
+    {
+      "id": "shot-4",
+      "role": "cta",
+      "startSec": 8.4,
+      "endSec": 10,
+      "camera": "Warm documentary linger holding both her moved smile and the sharply focused KAIRO bottle",
+      "lighting": "Soft golden evening halo with glowing tree bokeh",
+      "emotion": "Sincere shareable warmth",
+      "voiceover": "Gift KAIRO to someone who deserves an unforgettable moment.",
+      "visual": "She gently wipes a happy tear while cradling the KAIRO perfume bottle upright in the safe upper-center frame, keeping bottom and right zones unobstructed."
+    }
+  ]
+}

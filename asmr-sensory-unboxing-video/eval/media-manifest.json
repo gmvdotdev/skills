@@ -1,0 +1,19 @@
+{
+  "coverSrc": "/api/skill-media/asmr-sensory-unboxing-video/cover.webp",
+  "coverWidth": 1200,
+  "coverHeight": 750,
+  "coverFit": "cover",
+  "hoverVideoSrc": "/api/skill-media/asmr-sensory-unboxing-video/hover.mp4",
+  "hoverVideoPoster": "/api/skill-media/asmr-sensory-unboxing-video/poster.webp",
+  "durationSec": 10,
+  "variants": [
+    {
+      "ratio": "9:16",
+      "label": "Vertical 9:16 · 10s MP4 (TikTok / Reels)",
+      "src": "/api/skill-media/asmr-sensory-unboxing-video/hover.mp4",
+      "width": 720,
+      "height": 1280,
+      "safeZone": "tiktok-9x16"
+    }
+  ]
+}

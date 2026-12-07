@@ -1,0 +1,83 @@
+{
+  "slug": "sensory-texture-studio-shot",
+  "archetype": "visual-product-studio",
+  "entrypoint": "scripts/create.mjs",
+  "sidekickSupported": false,
+  "visualNiches": [
+    "beauty-skincare",
+    "food-drink",
+    "supplements",
+    "home-living"
+  ],
+  "adAngle": "studio-staging",
+  "specBadges": [
+    "byok-image-api",
+    "label-fidelity",
+    "multi-ratio"
+  ],
+  "generatesWith": [
+    "Standard SKILL.md",
+    "Gemini Image API",
+    "OpenAI Image API",
+    "FAL Flux Kontext"
+  ],
+  "demoProduct": "vela-sunscreen.png",
+  "coverFit": "cover",
+  "createArgs": [
+    "--ratios",
+    "1:1,4:5",
+    "--cover",
+    "1200x750",
+    "--dry-run"
+  ],
+  "cover": {
+    "ratio": "16:10",
+    "file": "cover.html",
+    "width": 1200,
+    "height": 750,
+    "dpr": 1
+  },
+  "ratios": [
+    {
+      "ratio": "1:1",
+      "label": "Sensory Square 1:1 (1080×1080)",
+      "file": "index-1x1.html",
+      "width": 1080,
+      "height": 1080,
+      "dpr": 1,
+      "cover": true
+    },
+    {
+      "ratio": "4:5",
+      "label": "Paid Social Portrait 4:5 (1080×1350)",
+      "file": "index-4x5.html",
+      "width": 1080,
+      "height": 1350,
+      "dpr": 1,
+      "safeZone": "meta-4x5"
+    }
+  ],
+  "beforeAfter": {
+    "beforeFile": "before.html",
+    "beforeLabel": "Original White-Background Photo",
+    "afterLabel": "Sensory Cream Texture Shot"
+  },
+  "layoutGuard": {
+    "enabled": true,
+    "autoFit": false
+  },
+  "summaryMetrics": [
+    {
+      "label": "Lighting system",
+      "value": "4200K warm morning studio sun + soft cream bounce"
+    },
+    {
+      "label": "Surface & texture",
+      "value": "Glossy whipped cream swirl on honed travertine stone"
+    },
+    {
+      "label": "Image generation",
+      "value": "Your own Gemini, OpenAI, or FAL key + built-in sample preview"
+    }
+  ]
+}

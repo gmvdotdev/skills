@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PDP Spec & Dimension Card</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: var(--canvas-width, 1080px);
+      height: var(--canvas-height, 1080px);
+      overflow: hidden;
+      background: #F6F5F0;
+      color: #171A1D;
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* Apple x Muji industrial architectural spec sheet */
+    .canvas {
+      position: relative;
+      width: var(--canvas-width, 1080px);
+      height: var(--canvas-height, 1080px);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 36px 40px 34px;
+      gap: 22px;
+      background:
+        radial-gradient(rgba(23, 26, 29, 0.055) 1px, transparent 1px) 0 0 / 20px 20px,
+        linear-gradient(180deg, #F8F7F3 0%, #F1EFE9 100%);
+    }
+
+    /* Top Engineering Header */
+    .header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1.5px solid #DFDDD5;
+    }
+    .header-left {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .model-eyebrow {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-700);
+      line-height: 1.2;
+    }
+    .headline {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #14171A;
+      line-height: 1.12;
+    }
+    .cert-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid #D8D5CC;
+      color: #2D3539;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+
+    /* Main Split Stage (1:1 default: Left Blueprint Dimension Stage + Right 2x3 Spec Grid) */
+    .main-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    /* Left Blueprint Dimension Card */
+    .blueprint-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 108px 1fr;
+      grid-template-rows: auto 1fr auto;
+      padding: 20px 22px 20px 18px;
+      border-radius: 24px;
+      background: #FFFFFF;
+      border: 1px solid #E1DFD7;
+      box-shadow: 0 14px 32px rgba(23, 26, 29, 0.05);
+      gap: 8px;
+    }
+    .depth-row {
+      grid-column: 1 / 3;
+      grid-row: 1;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .depth-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--accent-50);
+      border: 1px solid var(--accent-200);
+      color: var(--accent-700);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    /* Left Vertical Height Dimension Axis */
+    .height-axis {
+      grid-column: 1;
+      grid-row: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 0 32px;
+      position: relative;
+    }
+    .height-axis::before {
+      content: "";
+      position: absolute;
+      top: 28px;
+      bottom: 32px;
+      left: 50%;
+      width: 1.5px;
+      background: var(--accent-500);
+      transform: translateX(-50%);
+    }
+    .axis-tick-h {
+      width: 18px;
+      height: 1.5px;
+      background: var(--accent-500);
+      position: relative;
+      z-index: 2;
+    }
+    .dim-pill-v {
+      position: relative;
+      z-index: 3;
+      display: block;
+      padding: 7px 9px;
+      border-radius: 8px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--accent-500);
+      color: #14171A;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    /* Center Product Blueprint Stage */
+    .product-viewport {
+      grid-column: 2;
+      grid-row: 2;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 16px;
+      background:
+        linear-gradient(90deg, rgba(46, 107, 91, 0.045) 1px, transparent 1px) 0 0 / 28px 28px,
+        linear-gradient(0deg, rgba(46, 107, 91, 0.045) 1px, transparent 1px) 0 0 / 28px 28px,
+        #FAF9F5;
+      border: 1px dashed #DCD9CF;
+    }
+    .canvas .vsk-product-stage.feeder-stage {
+      width: 392px;
+      height: 556px;
+      overflow: hidden;
+      padding-bottom: 10px;
+    }
+    .canvas .vsk-product-stage.feeder-stage img {
+      width: 96%;
+      height: 96%;
+      max-width: 96%;
+      max-height: 96%;
+      object-fit: contain;
+      filter: drop-shadow(0 20px 22px rgba(23, 26, 29, 0.16)) drop-shadow(0 4px 8px rgba(23, 26, 29, 0.08));
+    }
+    .canvas .vsk-product-stage.feeder-stage::after {
+      bottom: 3%;
+      width: 68%;
+      height: 6.5%;
+    }
+    .canvas .vsk-product-stage.feeder-stage::before {
+      bottom: 4.5%;
+      width: 46%;
+      height: 2.8%;
+    }
+
+    /* Bottom Horizontal Width Dimension Axis */
+    .width-axis {
+      grid-column: 2;
+      grid-row: 3;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 52px 2px;
+    }
+    .width-axis::before {
+      content: "";
+      position: absolute;
+      left: 52px;
+      right: 52px;
+      top: 50%;
+      height: 1.5px;
+      background: var(--accent-500);
+      transform: translateY(-50%);
+    }
+    .axis-tick-v {
+      width: 1.5px;
+      height: 16px;
+      background: var(--accent-500);
+      position: relative;
+      z-index: 2;
+    }
+    .dim-pill-h {
+      position: relative;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 14px;
+      border-radius: 8px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--accent-500);
+      color: #14171A;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    /* Right 2x3 Core Spec Cards */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .spec-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 18px;
+      border-radius: 20px;
+      background: #FFFFFF;
+      border: 1px solid #E1DFD7;
+      box-shadow: 0 8px 20px rgba(23, 26, 29, 0.04);
+      gap: 8px;
+    }
+    .spec-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #6B7280;
+      line-height: 1.2;
+    }
+    .spec-val {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #14171A;
+      line-height: 1.12;
+    }
+    .spec-note {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--accent-700);
+      line-height: 1.3;
+    }
+
+    /* Bottom In-the-Box Strip */
+    .box-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 22px;
+      border-radius: 18px;
+      background: #1C2023;
+      color: #F8FAFC;
+    }
+    .box-title {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--accent-500);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+    .box-items {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .box-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+    }
+    .box-check {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: rgba(110, 231, 183, 0.2);
+      color: #6EE7B7;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .box-text {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #F1F5F9;
+      line-height: 1.22;
+    }
+
+    /* ================= 970x600 Amazon A+ Technical Module ================= */
+    body[data-ratio="970x600"] .canvas {
+      padding: 20px 24px 18px;
+      gap: 14px;
+    }
+    body[data-ratio="970x600"] .header {
+      padding-bottom: 10px;
+    }
+    body[data-ratio="970x600"] .model-eyebrow { font-size: 10.5px; }
+    body[data-ratio="970x600"] .headline { font-size: 25px; }
+    body[data-ratio="970x600"] .cert-badge { padding: 6px 12px; font-size: 10.5px; }
+    body[data-ratio="970x600"] .main-grid {
+      grid-template-columns: 382px 1fr;
+      gap: 16px;
+    }
+    body[data-ratio="970x600"] .blueprint-card {
+      grid-template-columns: 88px 1fr;
+      padding: 12px 14px 12px 10px;
+      border-radius: 18px;
+      gap: 6px;
+    }
+    body[data-ratio="970x600"] .depth-pill { padding: 4px 9px; font-size: 10.5px; }
+    body[data-ratio="970x600"] .height-axis { padding: 14px 0 18px; }
+    body[data-ratio="970x600"] .height-axis::before { top: 14px; bottom: 18px; }
+    body[data-ratio="970x600"] .dim-pill-v { font-size: 10px; padding: 5px 6px; }
+    body[data-ratio="970x600"] .canvas .vsk-product-stage.feeder-stage {
+      width: 248px;
+      height: 302px;
+    }
+    body[data-ratio="970x600"] .canvas .vsk-product-stage.feeder-stage img {
+      width: 96%;
+      height: 96%;
+      max-width: 96%;
+      max-height: 96%;
+    }
+    body[data-ratio="970x600"] .width-axis { padding: 4px 24px 0; }
+    body[data-ratio="970x600"] .width-axis::before { left: 24px; right: 24px; }
+    body[data-ratio="970x600"] .dim-pill-h { font-size: 10.5px; padding: 4px 10px; }
+    body[data-ratio="970x600"] .spec-grid {
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 10px;
+    }
+    body[data-ratio="970x600"] .spec-card {
+      padding: 14px 14px;
+      border-radius: 14px;
+      gap: 5px;
+    }
+    body[data-ratio="970x600"] .spec-label { font-size: 9.5px; }
+    body[data-ratio="970x600"] .spec-val { font-size: 22px; }
+    body[data-ratio="970x600"] .spec-note { font-size: 11.5px; }
+    body[data-ratio="970x600"] .box-strip {
+      padding: 11px 14px;
+      border-radius: 14px;
+      gap: 12px;
+    }
+    body[data-ratio="970x600"] .box-title { font-size: 10px; padding: 5px 10px; }
+    body[data-ratio="970x600"] .box-items { gap: 8px; }
+    body[data-ratio="970x600"] .box-item { padding: 7px 10px; gap: 6px; }
+    body[data-ratio="970x600"] .box-text { font-size: 11.5px; }
+  </style>
+</head>
+<body>
+  <main class="canvas" data-canvas="true">
+    <header class="header" data-guard-box="header">
+      <div class="header-left">
+        <div class="model-eyebrow" data-slot="modelEyebrow">PAWLO · MODEL PF-04 PRO</div>
+        <h1 class="headline" data-slot="headline" data-auto-fit-text="true">Dimensions &amp; Hardware Specs</h1>
+      </div>
+      <div class="cert-badge" data-slot="certBadge">BPA-FREE · 304 STEEL</div>
+    </header>
+
+    <section class="main-grid">
+      <aside class="blueprint-card" data-guard-box="blueprint-card">
+        <div class="depth-row">
+          <div class="depth-pill" data-slot="dimDepth">Depth: 210 mm (8.3")</div>
+        </div>
+
+        <div class="height-axis" data-guard-box="height-axis">
+          <div class="axis-tick-h" aria-hidden="true"></div>
+          <div class="dim-pill-v" data-slot="dimHeight">318 mm (12.5")</div>
+          <div class="axis-tick-h" aria-hidden="true"></div>
+        </div>
+
+        <div class="product-viewport">
+          <div class="vsk-product-stage feeder-stage" data-fit="contain" data-shadow="studio" data-guard-box="media-product">
+            <img src="{{media.product}}" data-media="product" alt="PAWLO Smart Pet Feeder engineering view" />
+          </div>
+        </div>
+
+        <div class="width-axis" data-guard-box="width-axis">
+          <div class="axis-tick-v" aria-hidden="true"></div>
+          <div class="dim-pill-h" data-slot="dimWidth">192 mm (7.6")</div>
+          <div class="axis-tick-v" aria-hidden="true"></div>
+        </div>
+      </aside>
+
+      <div class="spec-grid" data-guard-box="spec-grid">
+        <article class="spec-card">
+          <div class="spec-label" data-slot="spec1Label">HOPPER CAPACITY</div>
+          <div class="spec-val" data-slot="spec1Value">4.0 L</div>
+          <div class="spec-note" data-slot="spec1Note">~17 cups dry kibble</div>
+        </article>
+        <article class="spec-card">
+          <div class="spec-label" data-slot="spec2Label">PORTION PRECISION</div>
+          <div class="spec-val" data-slot="spec2Value">±5 g</div>
+          <div class="spec-note" data-slot="spec2Note">Anti-jam silicone rotor</div>
+        </article>
+        <article class="spec-card">
+          <div class="spec-label" data-slot="spec3Label">MEAL SCHEDULER</div>
+          <div class="spec-val" data-slot="spec3Value">10 / day</div>
+          <div class="spec-note" data-slot="spec3Note">App + OLED rotary dial</div>
+        </article>
+        <article class="spec-card">
+          <div class="spec-label" data-slot="spec4Label">BOWL MATERIAL</div>
+          <div class="spec-val" data-slot="spec4Value">304 Steel</div>
+          <div class="spec-note" data-slot="spec4Note">Dishwasher-safe tray</div>
+        </article>
+        <article class="spec-card">
+          <div class="spec-label" data-slot="spec5Label">DUAL POWER</div>
+          <div class="spec-val" data-slot="spec5Value">USB-C</div>
+          <div class="spec-note" data-slot="spec5Note">30-day battery backup</div>
+        </article>
+        <article class="spec-card">
+          <div class="spec-label" data-slot="spec6Label">NET WEIGHT</div>
+          <div class="spec-val" data-slot="spec6Value">1.85 kg</div>
+          <div class="spec-note" data-slot="spec6Note">Weighted anti-tip base</div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="box-strip" data-guard-box="box-strip">
+      <div class="box-title" data-slot="boxTitle">IN THE BOX</div>
+      <div class="box-items">
+        <div class="box-item">
+          <span class="box-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="box-text" data-slot="box1">Smart Feeder Pro Unit</div>
+        </div>
+        <div class="box-item">
+          <span class="box-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="box-text" data-slot="box2">304 Stainless Bowl</div>
+        </div>
+        <div class="box-item">
+          <span class="box-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="box-text" data-slot="box3">2m Braided USB-C Cable</div>
+        </div>
+        <div class="box-item">
+          <span class="box-check" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="box-text" data-slot="box4">Desiccant Pack × 2</div>
+        </div>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

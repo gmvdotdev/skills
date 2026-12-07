@@ -1,0 +1,19 @@
+{
+  "slug": "fake-podcast-hook-video",
+  "style": "fake-podcast-hook",
+  "brand": "KOVA",
+  "productName": "Precision Hand Coffee Grinder",
+  "hook": "Wait — you actually ditched your $400 electric grinder for KOVA?",
+  "benefit": "Thirty seconds by hand and every pour-over tastes like a specialty bar.",
+  "cta": "Link is right below if you want the exact KOVA grinder on our desk.",
+  "price": "$89",
+  "emotionArc": "skeptical studio banter -> surprised laughter -> convinced insider recommendation",
+  "durationSec": 10,
+  "aspect": "9:16",
+  "resolution": "720p",
+  "fps": 24,
+  "coverTimeSec": 5.5,
+  "accent": "#D97706",
+  "defaultProvider": "laozhang",
+  "defaultModel": "gemini-omni-1.2-flash"
+}

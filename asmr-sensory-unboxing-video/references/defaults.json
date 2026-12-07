@@ -1,0 +1,19 @@
+{
+  "slug": "asmr-sensory-unboxing-video",
+  "style": "asmr-unboxing",
+  "brand": "ORRA",
+  "productName": "Barrier Repair Cream",
+  "hook": "Listen to the quiet ritual of opening ORRA.",
+  "benefit": "Velvety whipped ceramide cushion that melts on contact.",
+  "cta": "Tap to experience ORRA Barrier Repair Cream.",
+  "price": "$48",
+  "emotionArc": "crisp tactile intrigue -> slow meditative calm -> glossy sensory satisfaction",
+  "durationSec": 10,
+  "aspect": "9:16",
+  "resolution": "720p",
+  "fps": 24,
+  "coverTimeSec": 8.5,
+  "accent": "#9A6B4C",
+  "defaultProvider": "laozhang",
+  "defaultModel": "gemini-omni-1.2-flash"
+}

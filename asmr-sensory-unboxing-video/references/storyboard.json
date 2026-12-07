@@ -1,0 +1,51 @@
+{
+  "style": "asmr-unboxing",
+  "durationSec": 10,
+  "aspect": "9:16",
+  "shots": [
+    {
+      "id": "shot-1",
+      "role": "hook",
+      "startSec": 0,
+      "endSec": 2.6,
+      "camera": "Locked tabletop macro close-up 9:16 on honed travertine stone, razor-sharp focus plane on matte jar",
+      "lighting": "Warm morning window sunlight with soft diffused shadow across travertine grain",
+      "emotion": "Crisp sensory intrigue",
+      "voiceover": "Listen to the quiet ritual of opening ORRA.",
+      "visual": "Manicured fingertips rest delicately on the warm taupe lid of the matte cream ORRA Barrier Repair Cream 50 ML jar resting on sunlit honed travertine stone."
+    },
+    {
+      "id": "shot-2",
+      "role": "emotion_peak",
+      "startSec": 2.6,
+      "endSec": 5.4,
+      "camera": "Ultra-close macro angle tracking the slow deliberate twist and lift of the matte jar lid",
+      "lighting": "Silky grazing daylight illuminating fine stone pores and sharp dark ORRA typography",
+      "emotion": "Deep meditative tactile calm",
+      "voiceover": "Velvety whipped ceramide cushion that melts on contact.",
+      "visual": "Fingers slowly unscrew the matte taupe cap with crisp ASMR twist sound, setting the lid down softly behind the jar to reveal a sculpted peak of glossy ivory barrier cream."
+    },
+    {
+      "id": "shot-3",
+      "role": "product_hero",
+      "startSec": 5.4,
+      "endSec": 8.2,
+      "camera": "Macro hero push-in focusing on fingertips gliding above and dipping gently into the whipped cream peak",
+      "lighting": "Warm studio daylight catching silky specular highlights across the glossy cream swirl",
+      "emotion": "Hypnotic formula richness",
+      "voiceover": "ORRA Barrier Repair Cream — pure everyday skincare luxury for $48.",
+      "visual": "Clean fingertips hover briefly and dip slowly into the silky white cream inside the open ORRA jar while the front label stays spotless and sharply legible."
+    },
+    {
+      "id": "shot-4",
+      "role": "cta",
+      "startSec": 8.2,
+      "endSec": 10,
+      "camera": "Calm macro hero hold as a glossy pearl of whipped cream lifts cleanly on the fingertip",
+      "lighting": "Luminous sunlit editorial warmth with soft cream bounce",
+      "emotion": "Satisfied quiet-luxury delight",
+      "voiceover": "Tap to experience ORRA Barrier Repair Cream.",
+      "visual": "A glossy pearl of rich barrier cream pulls away in a silky ribbon on the fingertip directly above the open ORRA jar, centered cleanly inside the TikTok safe zone."
+    }
+  ]
+}

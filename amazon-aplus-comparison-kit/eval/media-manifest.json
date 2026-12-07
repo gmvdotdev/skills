@@ -1,0 +1,24 @@
+{
+  "coverSrc": "/api/skill-media/amazon-aplus-comparison-kit/cover.webp",
+  "coverWidth": 970,
+  "coverHeight": 600,
+  "coverFit": "cover",
+  "variants": [
+    {
+      "ratio": "970x600",
+      "label": "Amazon A+ Standard (970×600)",
+      "src": "/api/skill-media/amazon-aplus-comparison-kit/variant-970x600.webp",
+      "width": 970,
+      "height": 600,
+      "safeZone": "amazon-aplus"
+    },
+    {
+      "ratio": "1464x600",
+      "label": "Amazon A+ Premium (1464×600)",
+      "src": "/api/skill-media/amazon-aplus-comparison-kit/variant-1464x600.webp",
+      "width": 1464,
+      "height": 600,
+      "safeZone": "amazon-aplus"
+    }
+  ]
+}
