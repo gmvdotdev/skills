@@ -1,0 +1,33 @@
+date,channel,campaign_id,campaign_name,ad_set_name,creative_name,funnel_stage,impressions,reach,clicks,spend,conversions,revenue,frequency
+2026-11-29,Meta Ads,META-101,Prospecting Broad - Vitamin C,Broad US Women 25-54,Clinical 3-Reasons Carousel v2,prospecting,148200,70570,3482,1920.00,108,7344.00,2.10
+2026-11-29,Meta Ads,META-102,Advantage+ Shopping - Core Line,ASC Hero Bundles,Founder Routine UGC 28s,prospecting,164500,86580,3158,2180.00,104,7072.00,1.90
+2026-11-29,Meta Ads,META-103,Retargeting 30d DPA - Catalog,Site Visitors 30d Excl Buyers,Vitamin C Serum DPA Card,retargeting,74800,28770,1608,980.00,66,4554.00,2.60
+2026-11-29,Meta Ads,META-104,Lookalike 2pct - High LTV,LAL 2pct Repeat Buyers,Derm Proof Ingredient Static,prospecting,112400,51090,1956,1340.00,58,3944.00,2.20
+2026-11-29,Meta Ads,META-105,Prospecting Broad - Reviews,Broad US Skincare,5-Star Review Mashup Carousel,prospecting,88600,36920,1418,1050.00,34,2278.00,2.40
+2026-11-29,Meta Ads,META-106,Retargeting Cart Abandoners,ATC 14d Excl Purchasers,Free Shipping Reminder Static,retargeting,46200,16500,795,620.00,22,1452.00,2.80
+2026-11-29,Meta Ads,META-107,Retargeting 7d - Promo Video,Hot Visitors 7d,Q3 Summer Glow Promo Video v1,retargeting,94500,17500,586,890.00,18,1224.00,5.40
+2026-11-29,Meta Ads,META-108,Prospecting Interest - Clean Beauty,Interest Clean Skincare,Before After Split Static v1,prospecting,118000,25650,920,1120.00,24,1632.00,4.60
+2026-11-29,Meta Ads,META-109,Prospecting Broad - Creator Cuts,Broad US 22-45,Influencer Unboxing Cut v2,prospecting,102300,26230,962,940.00,25,1700.00,3.90
+2026-11-29,Meta Ads,META-110,Retargeting IG Engagers,IG 30d Engagers,Legacy Banner Static v4,retargeting,68400,16680,581,640.00,16,1120.00,4.10
+2026-11-29,Meta Ads,META-111,Prospecting Broad - Lifestyle,Broad US Cold,Generic Lifestyle Reel v3,prospecting,42100,22160,269,485.00,0,0.00,1.90
+2026-11-29,Meta Ads,META-112,Lookalike 5pct - Cold Test,LAL 5pct All Buyers,Studio Flatlay No-Hook Static,prospecting,29800,14900,184,340.50,0,0.00,2.00
+2026-11-29,Meta Ads,META-113,Interest Skincare - Story Test,Interest Luxury Beauty,Long-Form Story Ad v1,prospecting,19600,8910,121,228.00,0,0.00,2.20
+2026-11-29,Meta Ads,META-114,Retention VIP Restock,Past Buyers 60-90d,Refill Duo Loyalty Card,retention,31400,13650,628,310.00,24,1680.00,2.30
+2026-11-29,Google Ads,GOOG-201,Search Brand Exact - Solis,Brand Exact Core,Solis Botanics RSA Headline A,brand_search,28400,0,3180,860.00,86,5848.00,0.00
+2026-11-29,Google Ads,GOOG-202,Standard Shopping - Hero SKUs,Vitamin C + SPF High Margin,Hero SKU Shopping Feed,shopping,136000,0,2516,1840.00,92,6348.00,0.00
+2026-11-29,Google Ads,GOOG-203,PMax - High-Margin Bundles,Bundle Asset Group,New Year Glow Kit Assets,shopping,152000,0,2462,1960.00,88,6160.00,0.00
+2026-11-29,Google Ads,GOOG-204,Search Non-Brand - Vitamin C,Exact Phrase Clinical Serum,15pct Vitamin C RSA,prospecting,44600,0,1962,1420.00,59,4047.00,0.00
+2026-11-29,Google Ads,GOOG-205,Standard Shopping - Travel Minis,Discovery Kits,Mini Trial Shopping Listing,shopping,52400,0,786,580.00,18,1188.00,0.00
+2026-11-29,Google Ads,GOOG-206,PMax - All Products Catch-All,Unsegmented Catalog,Auto Feed Catch-All Assets,shopping,118500,0,1244,1280.00,25,1725.00,0.00
+2026-11-29,Google Ads,GOOG-207,Search Non-Brand - Clean Gifts,Broad Match Gift Ideas,Clean Beauty Gift RSA,prospecting,36200,0,507,690.00,14,980.00,0.00
+2026-11-29,Google Ads,GOOG-208,Search Broad - Skincare Tips,Broad Informational Queries,Blog Guide RSA Test,prospecting,38900,0,350,412.00,0,0.00,0.00
+2026-11-29,Google Ads,GOOG-209,Display Remarketing - Auto,GDN Site Visitors 30d,Auto-Generated Responsive Banner,retargeting,96400,23510,270,265.40,0,0.00,4.10
+2026-11-29,Google Ads,GOOG-210,YouTube In-Stream - Awareness,Cold Skincare Interest,Brand Manifesto Film 60s,prospecting,61200,38250,147,198.00,0,0.00,1.60
+2026-11-29,TikTok Ads,TT-301,TikTok Shop GMV Max - Starter,GMV Max Glow Kit,Creator Demo + Live Clip #09,shopping,172000,86000,4558,1540.00,82,5544.00,2.00
+2026-11-29,TikTok Ads,TT-302,Spark Ads - Morning Routine,Broad US Beauty 18-44,Creator Morning Routine #14,prospecting,158400,88000,3833,1420.00,70,4760.00,1.80
+2026-11-29,TikTok Ads,TT-303,Retargeting Video Viewers,75pct Video Viewers 14d,3-Step Routine Bundle Cut,retargeting,64200,23780,1091,680.00,22,1496.00,2.70
+2026-11-29,TikTok Ads,TT-304,In-Feed - Texture Macro,Broad Skincare ASMR,Serum Dropper ASMR 15s,prospecting,82500,35870,1279,760.00,22,1482.00,2.30
+2026-11-29,TikTok Ads,TT-305,In-Feed - Plot Twist Hook,Broad US Women 20-45,1-Star Plot Twist Hook v1,prospecting,134000,27920,992,980.00,21,1449.00,4.80
+2026-11-29,TikTok Ads,TT-306,Spark Ads - Derm Reacts,Interest Dermatology,Derm Reacts Cut v2,prospecting,96800,26160,929,820.00,23,1558.00,3.70
+2026-11-29,TikTok Ads,TT-307,In-Feed - Studio Slideshow,Broad Cold US,Packshot Slideshow No-Voice,prospecting,54600,26000,300,390.00,0,0.00,2.10
+2026-11-29,TikTok Ads,TT-308,Broad - Trend Sound Test,Broad US 18-34,Trend Sound Overlay Cut,prospecting,31200,15600,178,215.20,0,0.00,2.00

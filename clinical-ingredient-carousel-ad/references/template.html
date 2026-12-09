@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Clinical Ingredient &amp; 3-Reasons-Why Ad</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: var(--canvas-width, 1080px);
+      height: var(--canvas-height, 1080px);
+      overflow: hidden;
+      background: var(--bg, #FFFFFF);
+      color: var(--ink, #0F172A);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .canvas {
+      position: relative;
+      width: var(--canvas-width, 1080px);
+      height: var(--canvas-height, 1080px);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 38px 42px 34px;
+      gap: 18px;
+      background:
+        radial-gradient(760px 560px at 16% 52%, color-mix(in srgb, var(--accent-100) 52%, transparent), transparent 70%),
+        radial-gradient(640px 420px at 90% 10%, color-mix(in srgb, var(--accent-50) 64%, transparent), transparent 66%),
+        color-mix(in srgb, var(--surface-alt, #EEF2F6) 55%, var(--bg, #FFFFFF));
+    }
+
+    /* Subtle precision lab dot grid (decorative only) */
+    .canvas::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(color-mix(in srgb, var(--ink) 7%, transparent) 1px, transparent 1px);
+      background-size: 24px 24px;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    /* Top Laboratory Spec Bar */
+    .top-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1.5px solid var(--border, #DCE3EC);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--muted, #475569);
+      line-height: 1.28;
+    }
+
+    .active-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--badge-bg, #CCFBF1);
+      color: var(--badge-fg, #115E59);
+      border: 1px solid var(--accent-border, #99F6E4);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.25;
+      flex-shrink: 0;
+    }
+
+    /* Headline Block */
+    .headline-wrap {
+      position: relative;
+      z-index: 2;
+    }
+
+    .headline {
+      display: block;
+      width: 100%;
+      padding: 3px 0 4px;
+      font-family: var(--font-display);
+      font-size: 39px;
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      color: var(--ink, #0F172A);
+      text-wrap: balance;
+    }
+
+    .headline .vsk-highlight {
+      background: var(--badge-bg, #CCFBF1);
+      color: var(--badge-fg, #115E59);
+      padding: 0 0.2em;
+      border-radius: 0.16em;
+    }
+
+    /* Main Stage (1:1 Default: Left Product Apothecary Plinth + Right 3 Numbered Proof Cards) */
+    .stage {
+      position: relative;
+      z-index: 2;
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 336px 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    /* Left Product Hero Showcase */
+    .hero-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 20px 20px;
+      border-radius: 22px;
+      background:
+        radial-gradient(290px 310px at 50% 42%, color-mix(in srgb, var(--accent-200) 38%, transparent), transparent 72%),
+        color-mix(in srgb, var(--bg, #FFFFFF) 76%, var(--surface, #F6F8FA));
+      border: 1.5px solid var(--border, #DCE3EC);
+      box-shadow: 0 18px 36px var(--shadow-color, rgba(15, 23, 42, 0.08));
+      min-width: 0;
+    }
+
+    .canvas .vsk-product-stage.hero-product-wrap {
+      width: 300px;
+      height: 416px;
+      margin: 0 auto;
+      overflow: hidden;
+      align-items: center;
+      padding-bottom: 0;
+    }
+
+    .canvas .vsk-product-stage.hero-product-wrap img {
+      height: 104%;
+      width: auto;
+      max-width: 104%;
+      max-height: 104%;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 22px rgba(15, 23, 42, 0.2)) drop-shadow(0 4px 8px rgba(15, 23, 42, 0.14));
+    }
+
+    .canvas .vsk-product-stage.hero-product-wrap::after {
+      bottom: 8.5%;
+      width: 56%;
+      height: 6%;
+    }
+
+    .canvas .vsk-product-stage.hero-product-wrap::before {
+      bottom: 9.5%;
+      width: 36%;
+      height: 2.8%;
+    }
+
+    .hero-meta {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border, #DCE3EC);
+    }
+
+    .product-name {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--surface-ink, var(--ink));
+      line-height: 1.24;
+    }
+
+    .product-meta {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted, #475569);
+      line-height: 1.3;
+    }
+
+    .product-rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--surface-ink, var(--ink));
+      line-height: 1.28;
+    }
+
+    .product-price {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--accent-text, var(--accent));
+      line-height: 1.2;
+      margin-top: 2px;
+    }
+
+    .product-price .vsk-strike {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--muted, #475569);
+    }
+
+    /* Right Stack: 3 Numbered Clinical Ingredient Cards */
+    .reasons-stack {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .reason-card {
+      flex: 1 1 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 9px;
+      padding: 18px 22px;
+      border-radius: 18px;
+      background: color-mix(in srgb, var(--bg, #FFFFFF) 78%, var(--surface, #F6F8FA));
+      border: 1.5px solid var(--border, #DCE3EC);
+      border-left: 5px solid var(--accent, #0F766E);
+      box-shadow: 0 10px 24px var(--shadow-color, rgba(15, 23, 42, 0.05));
+      min-width: 0;
+    }
+
+    .reason-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .reason-head-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .reason-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 40px;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 9px;
+      background: var(--accent, #0F766E);
+      color: var(--on-accent, #FFFFFF);
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+
+    .reason-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--surface-ink, var(--ink));
+      line-height: 1.24;
+    }
+
+    .reason-dose {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--badge-bg, #CCFBF1);
+      color: var(--badge-fg, #115E59);
+      border: 1px solid var(--accent-border, #99F6E4);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1.25;
+      flex-shrink: 0;
+    }
+
+    .reason-desc {
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--muted, #475569);
+      line-height: 1.38;
+    }
+
+    /* Dermatologist / Clinical Lab Proof Bar */
+    .proof-bar {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .proof-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--surface-alt, #EEF2F6);
+      border: 1px solid var(--border, #DCE3EC);
+      min-width: 0;
+    }
+
+    .proof-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--accent, #0F766E);
+      color: var(--on-accent, #FFFFFF);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .proof-text {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink, #0F172A);
+      line-height: 1.26;
+    }
+
+    /* Bottom CTA Strip */
+    .cta-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 15px 18px 15px 24px;
+      border-radius: 16px;
+      background: var(--ink, #0F172A);
+      color: var(--bg, #FFFFFF);
+      box-shadow: 0 14px 28px var(--shadow-color, rgba(15, 23, 42, 0.14));
+    }
+
+    .cta-sub {
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--bg, #FFFFFF);
+      opacity: 0.92;
+      line-height: 1.3;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 26px;
+      border-radius: 11px;
+      background: var(--accent, #0F766E);
+      color: var(--on-accent, #FFFFFF);
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       4:5 Portrait Layout (1080x1350 · Meta & Instagram Portrait)
+       ========================================================================= */
+    html[data-ratio="4:5"] .canvas {
+      padding: 44px 46px 38px;
+      gap: 20px;
+    }
+
+    html[data-ratio="4:5"] .headline {
+      font-size: 39.5px;
+    }
+
+    html[data-ratio="4:5"] .stage {
+      grid-template-columns: 1fr;
+      grid-template-rows: 326px 1fr;
+      gap: 20px;
+    }
+
+    html[data-ratio="4:5"] .hero-card {
+      flex-direction: row;
+      justify-content: flex-start;
+      padding: 16px 34px;
+      gap: 30px;
+    }
+
+    html[data-ratio="4:5"] .canvas .vsk-product-stage.hero-product-wrap {
+      width: 274px;
+      height: 294px;
+      margin: 0;
+      flex-shrink: 0;
+    }
+
+    html[data-ratio="4:5"] .hero-meta {
+      flex: 1;
+      align-items: flex-start;
+      text-align: left;
+      border-top: none;
+      padding-top: 0;
+      gap: 9px;
+    }
+
+    html[data-ratio="4:5"] .product-name { font-size: 31px; }
+    html[data-ratio="4:5"] .product-meta { font-size: 15px; }
+    html[data-ratio="4:5"] .product-rating { font-size: 16.5px; }
+    html[data-ratio="4:5"] .product-price { font-size: 34px; }
+    html[data-ratio="4:5"] .reasons-stack { gap: 16px; }
+    html[data-ratio="4:5"] .reason-card { padding: 20px 24px; gap: 10px; }
+    html[data-ratio="4:5"] .reason-title { font-size: 25px; }
+    html[data-ratio="4:5"] .reason-desc { font-size: 19px; line-height: 1.38; }
+    html[data-ratio="4:5"] .reason-dose { font-size: 13px; padding: 5px 12px; }
+    html[data-ratio="4:5"] .proof-text { font-size: 14.5px; }
+    html[data-ratio="4:5"] .cta-bar { padding: 16px 20px 16px 26px; }
+    html[data-ratio="4:5"] .cta-sub { font-size: 17.5px; }
+    html[data-ratio="4:5"] .cta-btn { font-size: 19px; padding: 14px 28px; }
+
+    /* =========================================================================
+       9:16 Vertical Layout (1080x1920 · Strict TikTok Safe Zone: bottom >= 346px, right >= 162px)
+       ========================================================================= */
+    html[data-ratio="9:16"] .canvas {
+      padding: 96px 184px 376px 48px;
+      gap: 18px;
+    }
+
+    html[data-ratio="9:16"] .top-bar {
+      padding-bottom: 10px;
+      gap: 10px;
+    }
+
+    html[data-ratio="9:16"] .eyebrow { font-size: 12.5px; }
+    html[data-ratio="9:16"] .active-pill { font-size: 11.5px; padding: 5px 11px; }
+
+    html[data-ratio="9:16"] .headline {
+      font-size: 42px;
+      line-height: 1.15;
+    }
+
+    html[data-ratio="9:16"] .stage {
+      grid-template-columns: 1fr;
+      grid-template-rows: 316px 1fr;
+      gap: 18px;
+    }
+
+    html[data-ratio="9:16"] .hero-card {
+      flex-direction: row;
+      justify-content: flex-start;
+      padding: 16px 26px;
+      gap: 24px;
+    }
+
+    html[data-ratio="9:16"] .canvas .vsk-product-stage.hero-product-wrap {
+      width: 244px;
+      height: 280px;
+      margin: 0;
+      flex-shrink: 0;
+    }
+
+    html[data-ratio="9:16"] .hero-meta {
+      flex: 1;
+      align-items: flex-start;
+      text-align: left;
+      border-top: none;
+      padding-top: 0;
+      gap: 9px;
+    }
+
+    html[data-ratio="9:16"] .product-name { font-size: 28px; }
+    html[data-ratio="9:16"] .product-meta { font-size: 14px; }
+    html[data-ratio="9:16"] .product-rating { font-size: 15.5px; }
+    html[data-ratio="9:16"] .product-price { font-size: 32px; }
+    html[data-ratio="9:16"] .reasons-stack { gap: 16px; }
+    html[data-ratio="9:16"] .reason-card { padding: 20px 22px; gap: 10px; }
+    html[data-ratio="9:16"] .reason-num { min-width: 38px; height: 34px; font-size: 16px; }
+    html[data-ratio="9:16"] .reason-title { font-size: 24px; }
+    html[data-ratio="9:16"] .reason-dose { font-size: 12px; padding: 5px 11px; }
+    html[data-ratio="9:16"] .reason-desc { font-size: 18.5px; line-height: 1.38; }
+    html[data-ratio="9:16"] .proof-bar { gap: 10px; }
+    html[data-ratio="9:16"] .proof-chip { padding: 10px 11px; gap: 8px; }
+    html[data-ratio="9:16"] .proof-icon { width: 20px; height: 20px; }
+    html[data-ratio="9:16"] .proof-text { font-size: 13px; }
+    html[data-ratio="9:16"] .cta-bar { padding: 14px 16px 14px 20px; gap: 14px; }
+    html[data-ratio="9:16"] .cta-sub { font-size: 14.5px; }
+    html[data-ratio="9:16"] .cta-btn { font-size: 16.5px; padding: 12px 20px; }
+
+    /* =========================================================================
+       16:10 Storefront Cover (1200x750 · Full-Bleed Landscape Preview)
+       ========================================================================= */
+    html[data-ratio="1200x750"] .canvas {
+      padding: 26px 36px 24px;
+      gap: 13px;
+    }
+
+    html[data-ratio="1200x750"] .top-bar {
+      padding-bottom: 8px;
+    }
+
+    html[data-ratio="1200x750"] .eyebrow { font-size: 12px; }
+    html[data-ratio="1200x750"] .active-pill { font-size: 11.5px; padding: 4px 11px; }
+
+    html[data-ratio="1200x750"] .headline {
+      font-size: 37px;
+      line-height: 1.14;
+      padding: 2px 0;
+    }
+
+    html[data-ratio="1200x750"] .stage {
+      grid-template-columns: 330px 1fr;
+      gap: 18px;
+    }
+
+    html[data-ratio="1200x750"] .hero-card {
+      padding: 14px 18px;
+      border-radius: 18px;
+    }
+
+    html[data-ratio="1200x750"] .canvas .vsk-product-stage.hero-product-wrap {
+      width: 266px;
+      height: 294px;
+      padding-bottom: 0;
+    }
+
+    html[data-ratio="1200x750"] .hero-meta {
+      padding-top: 10px;
+      gap: 4px;
+    }
+
+    html[data-ratio="1200x750"] .product-name { font-size: 19px; }
+    html[data-ratio="1200x750"] .product-meta { font-size: 11.5px; }
+    html[data-ratio="1200x750"] .product-rating { font-size: 12.5px; }
+    html[data-ratio="1200x750"] .product-price { font-size: 23px; margin-top: 0; }
+    html[data-ratio="1200x750"] .product-price .vsk-strike { font-size: 14px; }
+
+    html[data-ratio="1200x750"] .reasons-stack { gap: 10px; }
+    html[data-ratio="1200x750"] .reason-card {
+      padding: 12px 18px;
+      gap: 6px;
+      border-radius: 14px;
+    }
+    html[data-ratio="1200x750"] .reason-num { min-width: 34px; height: 28px; font-size: 13.5px; }
+    html[data-ratio="1200x750"] .reason-title { font-size: 19px; }
+    html[data-ratio="1200x750"] .reason-dose { font-size: 11px; padding: 3px 9px; }
+    html[data-ratio="1200x750"] .reason-desc { font-size: 14.5px; line-height: 1.32; }
+
+    html[data-ratio="1200x750"] .proof-bar { gap: 10px; }
+    html[data-ratio="1200x750"] .proof-chip { padding: 8px 12px; gap: 8px; border-radius: 10px; }
+    html[data-ratio="1200x750"] .proof-icon { width: 20px; height: 20px; }
+    html[data-ratio="1200x750"] .proof-text { font-size: 12.5px; }
+
+    html[data-ratio="1200x750"] .cta-bar { padding: 11px 16px 11px 20px; border-radius: 13px; }
+    html[data-ratio="1200x750"] .cta-sub { font-size: 14.5px; }
+    html[data-ratio="1200x750"] .cta-btn { font-size: 15.5px; padding: 9px 20px; border-radius: 9px; }
+  </style>
+</head>
+<body>
+  <main class="canvas" data-canvas="true">
+    <header class="top-bar" data-guard-box="top-bar">
+      <div class="eyebrow" data-slot="eyebrow">{{eyebrow}}</div>
+      <div class="active-pill" data-slot="activeBadge">{{activeBadge}}</div>
+    </header>
+
+    <section class="headline-wrap" data-guard-box="headline-wrap">
+      <h1 class="headline" data-slot="headline" data-auto-fit-text="true">{{headline}}</h1>
+    </section>
+
+    <section class="stage">
+      <aside class="hero-card" data-guard-box="hero-card">
+        <div class="vsk-product-stage hero-product-wrap" data-fit="contain" data-shadow="studio" data-guard-box="media-product">
+          <img src="{{media.product}}" data-media="product" alt="Clinical product" />
+        </div>
+        <div class="hero-meta">
+          <div class="product-name" data-slot="productName">{{productName}}</div>
+          <div class="product-meta" data-slot="productMeta">{{productMeta}}</div>
+          <div class="product-rating" data-slot="ratingText">{{ratingText}}</div>
+          <div class="product-price" data-slot="priceText">{{priceText}}</div>
+        </div>
+      </aside>
+
+      <div class="reasons-stack">
+        <article class="reason-card" data-guard-box="reason-1">
+          <div class="reason-head">
+            <div class="reason-head-left">
+              <div class="reason-num" data-slot="reason1Num">{{reason1Num}}</div>
+              <h2 class="reason-title" data-slot="reason1Title">{{reason1Title}}</h2>
+            </div>
+            <div class="reason-dose" data-slot="reason1Dose">{{reason1Dose}}</div>
+          </div>
+          <p class="reason-desc" data-slot="reason1Desc">{{reason1Desc}}</p>
+        </article>
+
+        <article class="reason-card" data-guard-box="reason-2">
+          <div class="reason-head">
+            <div class="reason-head-left">
+              <div class="reason-num" data-slot="reason2Num">{{reason2Num}}</div>
+              <h2 class="reason-title" data-slot="reason2Title">{{reason2Title}}</h2>
+            </div>
+            <div class="reason-dose" data-slot="reason2Dose">{{reason2Dose}}</div>
+          </div>
+          <p class="reason-desc" data-slot="reason2Desc">{{reason2Desc}}</p>
+        </article>
+
+        <article class="reason-card" data-guard-box="reason-3">
+          <div class="reason-head">
+            <div class="reason-head-left">
+              <div class="reason-num" data-slot="reason3Num">{{reason3Num}}</div>
+              <h2 class="reason-title" data-slot="reason3Title">{{reason3Title}}</h2>
+            </div>
+            <div class="reason-dose" data-slot="reason3Dose">{{reason3Dose}}</div>
+          </div>
+          <p class="reason-desc" data-slot="reason3Desc">{{reason3Desc}}</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="proof-bar" data-guard-box="proof-bar">
+      <div class="proof-chip">
+        <div class="proof-icon" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="proof-text" data-slot="labProof1">{{labProof1}}</div>
+      </div>
+      <div class="proof-chip">
+        <div class="proof-icon" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="proof-text" data-slot="labProof2">{{labProof2}}</div>
+      </div>
+      <div class="proof-chip">
+        <div class="proof-icon" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 8.5L6.5 12L13 4.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="proof-text" data-slot="labProof3">{{labProof3}}</div>
+      </div>
+    </section>
+
+    <footer class="cta-bar" data-guard-box="cta-bar">
+      <div class="cta-sub" data-slot="ctaSub">{{ctaSub}}</div>
+      <div class="cta-btn" data-slot="ctaLabel">{{ctaLabel}}</div>
+    </footer>
+  </main>
+</body>
+</html>

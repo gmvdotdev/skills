@@ -1,11 +1,11 @@
 # GMV Open Agent Skills
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/gmvdotdev/skills/blob/main/LICENSE)
-[![Active Skills](https://img.shields.io/badge/Active_Skills-28-10B981.svg)](https://gmv.dev/skills)
-[![Offline $0 Skills](https://img.shields.io/badge/Offline_%240-18_Skills-635BFF.svg)](#skill-catalog-28-active-mit-skills)
+[![Active Skills](https://img.shields.io/badge/Active_Skills-30-10B981.svg)](https://gmv.dev/skills)
+[![Offline $0 Skills](https://img.shields.io/badge/Offline_%240-20_Skills-635BFF.svg)](#skill-catalog-30-active-mit-skills)
 [![GMV MCP](https://img.shields.io/badge/MCP-mcp.gmv.dev-111827.svg)](https://gmv.dev/mcp)
 
-**28 production-tested, MIT-licensed ecommerce Agent Skills** built and maintained by **[gmv.dev](https://gmv.dev/skills)** — covering store analytics, Shopify Liquid UI, lifecycle email, catalog SEO & Shopping feeds, ops/compliance, static ad creatives, Amazon A+ modules, studio product photography, and vertical promo video reels.
+**30 production-tested, MIT-licensed ecommerce Agent Skills** built and maintained by **[gmv.dev](https://gmv.dev/skills)** — covering store analytics, paid media ROAS audits, Shopify Liquid UI, lifecycle email, catalog SEO & Shopping feeds, ops/compliance, static ad creatives, Amazon A+ modules, studio product photography, and vertical promo video reels.
 
 Every skill is standalone, strictly read-only on live store data (zero mutation calls), and bundles a Node.js executable, de-identified sample assets, host setup docs, and an automated evaluation contract.
 
@@ -25,7 +25,7 @@ npx skills add gmvdotdev/skills
 npx skills add gmvdotdev/skills --skill sales-profit-health-audit
 ```
 
-**Compatible hosts:** Claude Code · Cursor · Codex CLI · Gemini CLI · OpenClaw · Shopify Sidekick *(Prompt Edition on 8 Store Ops skills — see [below](#shopify-sidekick-prompt-edition))*.
+**Compatible hosts:** Claude Code · Cursor · Codex CLI · Gemini CLI · OpenClaw · Shopify Sidekick *(Prompt Edition on 9 Store Ops skills — see [below](#shopify-sidekick-prompt-edition))*.
 
 > **Looking to research ecommerce tools & pricing inside your assistant?** Pair these skills with the free, zero-auth **[GMV Directory MCP](https://gmv.dev/mcp)** (`https://mcp.gmv.dev`, Streamable HTTP, 5 read-only tools, TDQS Grade A on [Glama](https://glama.ai/mcp/connectors/dev.gmv.mcp/gmv-mcp)):
 >
@@ -39,33 +39,34 @@ npx skills add gmvdotdev/skills --skill sales-profit-health-audit
 
 | Track | Category | Active Skills | Cost / Execution Mode |
 | --- | --- | :---: | --- |
-| **Store Ops** (`10`) | [Data & Analytics](#data--analytics-2) | 2 | Offline `$0` (Node.js) · 2 Sidekick Prompt Edition |
+| **Store Ops** (`11`) | [Data & Analytics](#data--analytics-3) | 3 | Offline `$0` (Node.js) · 3 Sidekick Prompt Edition |
 | | [Storefront UI](#storefront-ui-2) | 2 | Offline `$0` (Node.js) · 2 Sidekick Prompt Edition |
 | | [Lifecycle Email](#lifecycle-email-2) | 2 | Offline `$0` (Node.js) · 2 Sidekick Prompt Edition |
 | | [SEO & Catalog Feeds](#seo--catalog-feeds-2) | 2 | Offline `$0` (Node.js) · 1 Sidekick Prompt Edition |
 | | [Ops & Compliance](#ops--compliance-2) | 2 | Offline `$0` (Node.js) · 1 Sidekick Prompt Edition |
-| **Visual Skills Store** (`18`) | [Ad Creative](#ad-creative-5) | 5 | Offline `$0` local render (Playwright HTML → PNG/WebP) |
+| **Visual Skills Store** (`19`) | [Ad Creative](#ad-creative-6) | 6 | Offline `$0` local render (Playwright HTML → PNG/WebP) |
 | | [Listing & Amazon A+](#listing--amazon-a-2) | 2 | Offline `$0` local render (Playwright HTML → PNG/WebP) |
 | | [Product Studio Photography](#product-studio-photography-7) | 7 | 1 Offline `$0` + 6 BYOK Image API (`--dry-run` preview) |
 | | [Promo Video Reels](#promo-video-reels-4) | 4 | 4 BYOK Video API (offline preview + `--clip` mode) |
-| **Total Active** | **All 9 categories** | **28** | **18 Offline `$0` · 6 BYOK Image · 4 BYOK Video** |
+| **Total Active** | **All 9 categories** | **30** | **20 Offline `$0` · 6 BYOK Image · 4 BYOK Video** |
 
 *Platform shorthand used below: **All 5** = Shopify, Amazon, Etsy, TikTok Shop, WooCommerce.*
 
 ---
 
-## Skill Catalog (28 Active MIT Skills)
+## Skill Catalog (30 Active MIT Skills)
 
-### Store Ops (10 Skills)
+### Store Ops (11 Skills)
 
-Deterministic local Node.js runners for store audits, Liquid storefront sections, lifecycle flows, catalog SEO, feeds, and support/dispute ops. All 10 run **100% offline with zero API calls (`$0`)** and preserve original inputs.
+Deterministic local Node.js runners for store audits, paid media ROAS analysis, Liquid storefront sections, lifecycle flows, catalog SEO, feeds, and support/dispute ops. All 11 run **100% offline with zero API calls (`$0`)** and preserve original inputs.
 
-#### Data & Analytics (2)
+#### Data & Analytics (3)
 
 | Skill | Slug / Install Command | Cost / Mode | Platforms | Key Outputs | Live Page |
 | --- | --- | --- | --- | --- | --- |
 | [Sales & Profit Health Audit](sales-profit-health-audit/SKILL.md) | `sales-profit-health-audit`<br>`npx skills add gmvdotdev/skills --skill sales-profit-health-audit` | Offline `$0` · Local Agent + Sidekick Prompt Edition | All 5 | Weekly net sales, refunds & gross margin dashboard (`dashboard.html`), SKU exceptions & structured `report.json` | [gmv.dev/tools/sales-profit-health-audit](https://gmv.dev/tools/sales-profit-health-audit) |
 | [Inventory ABC & Reorder Planner](inventory-abc-reorder-planner/SKILL.md) | `inventory-abc-reorder-planner`<br>`npx skills add gmvdotdev/skills --skill inventory-abc-reorder-planner` | Offline `$0` · Local Agent + Sidekick Prompt Edition | All 5 | ABC classification dashboard (`dashboard.html`), stockout watchlist, `reorder-plan.csv`, `report.json` | [gmv.dev/tools/inventory-abc-reorder-planner](https://gmv.dev/tools/inventory-abc-reorder-planner) |
+| [Meta, Google & TikTok Ads ROAS Audit](meta-google-ads-roas-audit/SKILL.md) | `meta-google-ads-roas-audit`<br>`npx skills add gmvdotdev/skills --skill meta-google-ads-roas-audit` | Offline `$0` · Local Agent + Sidekick Prompt Edition | All 5 | Cross-channel MER/ROAS & creative fatigue dashboard (`dashboard.html`), Pause/Refresh/Scale `budget-reallocation.csv`, `report.json` | [gmv.dev/tools/meta-google-ads-roas-audit](https://gmv.dev/tools/meta-google-ads-roas-audit) |
 
 #### Storefront UI (2)
 
@@ -97,13 +98,13 @@ Deterministic local Node.js runners for store audits, Liquid storefront sections
 
 ---
 
-### Visual Skills Store (18 Skills)
+### Visual Skills Store (19 Skills)
 
 Creative automation built around **real product pixel preservation** (`label-fidelity`), automated `layout-guard` overflow/collision checks, and TikTok 9:16 safe-zone verification.
 
-#### Ad Creative (5)
+#### Ad Creative (6)
 
-All 5 static ad creative skills run **100% locally with `$0` API fees**, outputting HTML templates plus layout-guard verified **2x retina PNG & WebP** across `1:1` (`1080×1080`), `4:5` (`1080×1350`), and `9:16` (`1080×1920`, TikTok/Reels safe zone).
+All 6 static ad creative skills run **100% locally with `$0` API fees**, outputting HTML templates plus layout-guard verified **2x retina PNG & WebP** across `1:1` (`1080×1080`), `4:5` (`1080×1350`), and `9:16` (`1080×1920`, TikTok/Reels safe zone).
 
 | Skill | Slug / Install Command | Cost / Mode | Platforms | Key Outputs | Live Page |
 | --- | --- | --- | --- | --- | --- |
@@ -112,6 +113,7 @@ All 5 static ad creative skills run **100% locally with `$0` API fees**, outputt
 | [Notes App Native Hook Ad](notes-app-native-hook-ad/SKILL.md) | `notes-app-native-hook-ad`<br>`npx skills add gmvdotdev/skills --skill notes-app-native-hook-ad` | Offline `$0` (local render) | All 5 | iOS Notes–style native checklist ads with product cutout overlay in `1:1`, `4:5`, `9:16` (HTML + 2x PNG/WebP) | [gmv.dev/tools/notes-app-native-hook-ad](https://gmv.dev/tools/notes-app-native-hook-ad) |
 | [Five-Star Social Proof Ad](five-star-social-proof-ad/SKILL.md) | `five-star-social-proof-ad`<br>`npx skills add gmvdotdev/skills --skill five-star-social-proof-ad` | Offline `$0` (local render) | All 5 | Dark obsidian 5-star review quote & offer capsule ads in `1:1`, `4:5`, `9:16` (HTML + 2x PNG/WebP) | [gmv.dev/tools/five-star-social-proof-ad](https://gmv.dev/tools/five-star-social-proof-ad) |
 | [Unhinged Review Viral Ad](unhinged-review-viral-ad/SKILL.md) | `unhinged-review-viral-ad`<br>`npx skills add gmvdotdev/skills --skill unhinged-review-viral-ad` | Offline `$0` (local render) | All 5 | High-contrast Swiss editorial 1-star plot-twist review ads in `1:1`, `4:5`, `9:16` (HTML + 2x PNG/WebP) | [gmv.dev/tools/unhinged-review-viral-ad](https://gmv.dev/tools/unhinged-review-viral-ad) |
+| [Clinical Ingredient & 3-Reasons-Why Ad](clinical-ingredient-carousel-ad/SKILL.md) | `clinical-ingredient-carousel-ad`<br>`npx skills add gmvdotdev/skills --skill clinical-ingredient-carousel-ad` | Offline `$0` (local render) | All 5 | Lab-grade 3 active-ingredient proof cards, concentration badge & dermatologist proof bar in `1:1`, `4:5`, `9:16` (HTML + 2x PNG/WebP) | [gmv.dev/tools/clinical-ingredient-carousel-ad](https://gmv.dev/tools/clinical-ingredient-carousel-ad) |
 
 #### Listing & Amazon A+ (2)
 
@@ -168,11 +170,11 @@ Image-to-video skills using **BYOK Video APIs** (`LAOZHANG_API_KEY` / `VIDEO_API
 
 ### Shopify Sidekick Prompt Edition
 
-**8 Store Ops skills** ship a `references/sidekick-prompt.md` Prompt Edition for merchants working directly inside Shopify Admin:
+**9 Store Ops skills** ship a `references/sidekick-prompt.md` Prompt Edition for merchants working directly inside Shopify Admin:
 
-- `sales-profit-health-audit` · `inventory-abc-reorder-planner` · `pdp-bundle-cross-sell-builder` · `checkout-trust-urgency-kit` · `abandoned-cart-lifecycle-kit` · `vip-winback-rfm-campaign` · `catalog-seo-rich-snippets-audit` · `wismo-returns-support-playbook`
+- `sales-profit-health-audit` · `inventory-abc-reorder-planner` · `meta-google-ads-roas-audit` · `pdp-bundle-cross-sell-builder` · `checkout-trust-urgency-kit` · `abandoned-cart-lifecycle-kit` · `vip-winback-rfm-campaign` · `catalog-seo-rich-snippets-audit` · `wismo-returns-support-playbook`
 
-Copy the prompt into Shopify Sidekick and replace the `{{placeholder}}` inputs for a read-only response in chat (no local scripts, calculated file export, or browser previews). `google-meta-shopping-feed-qa`, `chargeback-fraud-evidence-kit`, and all 18 Visual Skills require a local agent host.
+Copy the prompt into Shopify Sidekick and replace the `{{placeholder}}` inputs for a read-only response in chat (no local scripts, calculated file export, or browser previews). `google-meta-shopping-feed-qa`, `chargeback-fraud-evidence-kit`, and all 19 Visual Skills require a local agent host.
 
 ---
 
@@ -203,7 +205,7 @@ Offline browser rendering uses Python 3 + `playwright` with Chromium (`python3 -
 
 ## Deprecated Legacy Skills (4 Archived Directories)
 
-The following **4 legacy V0.5 HTML/CSS motion reel directories** were retired (`status: "archived"` in GMV) and replaced by the 4 V0.6 image-to-video BYOK skills in [Promo Video Reels](#promo-video-reels-4). They remain retained locally for historical reference and are **excluded from active `gmvdotdev/skills` sync and the 28-skill count**:
+The following **4 legacy V0.5 HTML/CSS motion reel directories** were retired (`status: "archived"` in GMV) and replaced by the 4 V0.6 image-to-video BYOK skills in [Promo Video Reels](#promo-video-reels-4). They remain retained locally for historical reference and are **excluded from active `gmvdotdev/skills` sync and the 30-skill count**:
 
 - `product-3d-launch-reel` — Legacy HTML 3D spotlight launch reel *(replaced by V0.6 Promo Video Reels)*
 - `ugc-review-wall-video` — Legacy HTML 3D review wall reel *(replaced by `ugc-talking-head-pitch-video`)*
@@ -225,4 +227,4 @@ Contributions, bug reports, and new read-only ecommerce skills are welcome:
 
 ## License
 
-All 28 active official skills in this repository are released under the **MIT License**. See each skill's `SKILL.md` frontmatter and `references/third-party-notices.md` (for visual skills) for per-package license notices.
+All 30 active official skills in this repository are released under the **MIT License**. See each skill's `SKILL.md` frontmatter and `references/third-party-notices.md` (for visual skills) for per-package license notices.

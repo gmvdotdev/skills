@@ -1,0 +1,41 @@
+{
+  "slug": "meta-google-ads-roas-audit",
+  "archetype": "data-dashboard",
+  "testedAt": "2026-12-09T14:12:24.945Z",
+  "runnerHost": "Local Node.js CLI",
+  "runnerRuntime": "Node.js v24.22.1 · Playwright 1.58.0 · Chromium 158.0.8127.108",
+  "durationMs": 47.373,
+  "dataSource": "assets/sample-ad-campaigns.csv",
+  "assertionsPassed": 25,
+  "assertionsTotal": 25,
+  "sidekickSupported": true,
+  "summaryMetrics": [
+    {
+      "label": "Blended ROAS",
+      "value": "2.61x"
+    },
+    {
+      "label": "Wasted spend",
+      "value": "$2,534.10"
+    },
+    {
+      "label": "Contribution profit",
+      "value": "$20,426.15"
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "screenshot",
+      "title": "Paid media ROAS and creative fatigue dashboard",
+      "viewport": "desktop",
+      "src": "/proofs/meta-google-ads-roas-audit/desktop.png",
+      "width": 1280,
+      "height": 800
+    }
+  ],
+  "outputFiles": [
+    "report.json",
+    "budget-reallocation.csv",
+    "dashboard.html"
+  ]
+}

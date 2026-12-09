@@ -1,0 +1,195 @@
+{
+  "slug": "meta-google-ads-roas-audit",
+  "archetype": "data-dashboard",
+  "sidekickSupported": true,
+  "input": {
+    "file": "assets/sample-ad-campaigns.csv",
+    "minimumRecords": 30
+  },
+  "outputFiles": [
+    "report.json",
+    "budget-reallocation.csv",
+    "dashboard.html"
+  ],
+  "assertions": [
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "inputRows",
+      "equals": 32
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "campaignCount",
+      "equals": 32
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "summary.spendCents",
+      "equals": 2935410
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "summary.revenueCents",
+      "equals": 7658500
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "summary.contributionProfitCents",
+      "equals": 2042615
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "summary.blendedRoas",
+      "equals": 2.61
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "summary.breakEvenRoas",
+      "equals": 1.54
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "summary.wastedSpendCents",
+      "equals": 253410
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "summary.wastedCampaignCount",
+      "equals": 8
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "summary.fatiguedCreativeCount",
+      "equals": 6
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "summary.reclaimableBudgetCents",
+      "equals": 437410
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "summary.projectedContributionLiftCents",
+      "equals": 693060
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "channelMatrix.0.channel",
+      "equals": "Meta Ads"
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "channelMatrix.1.verdict",
+      "equals": "Scale Leader"
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "wastedSpendKillList.0.campaignId",
+      "equals": "META-111"
+    },
+    {
+      "kind": "json",
+      "file": "report.json",
+      "path": "creativeFatigueWatchlist.0.campaignId",
+      "equals": "META-107"
+    },
+    {
+      "kind": "jsonLength",
+      "file": "report.json",
+      "path": "channelMatrix",
+      "equals": 3
+    },
+    {
+      "kind": "jsonLength",
+      "file": "report.json",
+      "path": "reallocationPlan",
+      "equals": 32
+    },
+    {
+      "kind": "delimitedRows",
+      "file": "budget-reallocation.csv",
+      "equals": 32
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "budget-reallocation.csv",
+      "row": 0,
+      "column": "action",
+      "equals": "PAUSE"
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "budget-reallocation.csv",
+      "row": 0,
+      "column": "campaign_id",
+      "equals": "META-111"
+    },
+    {
+      "kind": "contains",
+      "file": "dashboard.html",
+      "equals": "Channel Efficiency Matrix"
+    }
+  ],
+  "summaryMetrics": [
+    {
+      "label": "Blended ROAS",
+      "file": "report.json",
+      "path": "summary.blendedRoasLabel"
+    },
+    {
+      "label": "Wasted spend",
+      "file": "report.json",
+      "path": "summary.wastedSpendCents",
+      "format": "usdCents"
+    },
+    {
+      "label": "Contribution profit",
+      "file": "report.json",
+      "path": "summary.contributionProfitCents",
+      "format": "usdCents"
+    }
+  ],
+  "screenshot": {
+    "file": "dashboard.html",
+    "title": "Paid media ROAS and creative fatigue dashboard",
+    "viewports": [
+      {
+        "viewport": "desktop",
+        "width": 1280,
+        "height": 800
+      }
+    ],
+    "checks": [
+      {
+        "selector": "h1",
+        "action": "text",
+        "equals": "Meta, Google & TikTok ROAS & Creative Fatigue"
+      },
+      {
+        "selector": ".metric",
+        "action": "count",
+        "equals": 5
+      },
+      {
+        "selector": ".channel-svg",
+        "action": "visible",
+        "equals": true
+      }
+    ]
+  }
+}
