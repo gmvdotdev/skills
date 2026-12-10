@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "gmv-ecommerce-skills",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "33 MIT-licensed, read-only e-commerce Agent Skills covering store analytics, Shopify Liquid UI, lifecycle email, catalog SEO, shopping feed QA, ops compliance, ad creatives, Amazon A+ modules, studio photography, and promo video reels.",
   "author": {
     "name": "GMV",

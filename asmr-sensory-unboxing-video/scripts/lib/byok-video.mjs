@@ -1,5 +1,5 @@
 // Multi-provider BYOK video generation adapter for Factory D video skills.
-// Supports laozhang (generic OpenAI-compatible /v1/videos gateway), gemini-veo, fal-kling, heygen, openai-sora,
+// Supports gemini-veo, openai-sora, fal-kling, heygen, and openai-compatible (user-supplied /v1/videos endpoint),
 // plus local --clip passthrough and --dry-run preview.
 // Strictly reads whitelisted environment variables and never leaks API keys in logs, errors, or return payloads.
 // Pure Node ESM with zero external dependencies.
@@ -8,27 +8,17 @@ import { copyFile, lstat, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { basename, dirname, extname, resolve } from 'node:path';
 
 export const ALLOWED_VIDEO_ENV_KEYS = Object.freeze([
-  'LAOZHANG_API_KEY',
-  'VIDEO_API_KEY',
-  'VIDEO_API_BASE_URL',
   'GEMINI_API_KEY',
+  'OPENAI_API_KEY',
   'FAL_KEY',
   'HEYGEN_API_KEY',
-  'OPENAI_API_KEY',
+  'VIDEO_API_KEY',
+  'VIDEO_API_BASE_URL',
   'VISUAL_VIDEO_PROVIDER',
   'VISUAL_VIDEO_MODEL',
 ]);
 
 export const VIDEO_PROVIDERS = Object.freeze({
-  laozhang: Object.freeze({
-    id: 'laozhang',
-    label: 'LaoZhang / Generic Video Gateway (/v1/videos)',
-    envKey: 'LAOZHANG_API_KEY',
-    fallbackEnvKey: 'VIDEO_API_KEY',
-    defaultModel: 'gemini-omni-1.2-flash',
-    defaultBaseUrl: 'https://api.laozhang.ai/v1',
-    authHeader: 'authorization',
-  }),
   'gemini-veo': Object.freeze({
     id: 'gemini-veo',
     label: 'Google Gemini Veo',
@@ -36,6 +26,14 @@ export const VIDEO_PROVIDERS = Object.freeze({
     defaultModel: 'veo-2.0-generate-001',
     apiBase: 'https://generativelanguage.googleapis.com/v1beta',
     authHeader: 'x-goog-api-key',
+  }),
+  'openai-sora': Object.freeze({
+    id: 'openai-sora',
+    label: 'OpenAI Sora',
+    envKey: 'OPENAI_API_KEY',
+    defaultModel: 'sora-2',
+    endpoint: 'https://api.openai.com/v1/videos',
+    authHeader: 'authorization',
   }),
   'fal-kling': Object.freeze({
     id: 'fal-kling',
@@ -54,12 +52,12 @@ export const VIDEO_PROVIDERS = Object.freeze({
     statusEndpoint: 'https://api.heygen.com/v1/video_status.get',
     authHeader: 'x-api-key',
   }),
-  'openai-sora': Object.freeze({
-    id: 'openai-sora',
-    label: 'OpenAI Sora',
-    envKey: 'OPENAI_API_KEY',
+  'openai-compatible': Object.freeze({
+    id: 'openai-compatible',
+    label: 'Custom OpenAI-Compatible Video Endpoint',
+    envKey: 'VIDEO_API_KEY',
+    baseUrlEnvKey: 'VIDEO_API_BASE_URL',
     defaultModel: 'sora-2',
-    endpoint: 'https://api.openai.com/v1/videos',
     authHeader: 'authorization',
   }),
 });
@@ -67,34 +65,33 @@ export const VIDEO_PROVIDERS = Object.freeze({
 export const SUPPORTED_VIDEO_PROVIDERS = Object.freeze(Object.keys(VIDEO_PROVIDERS));
 
 const PROVIDER_ALIASES = Object.freeze({
-  laozhang: 'laozhang',
-  'laozhang-video': 'laozhang',
-  gateway: 'laozhang',
-  'video-gateway': 'laozhang',
-  seedance: 'laozhang',
-  'gemini-omni': 'laozhang',
   gemini: 'gemini-veo',
   veo: 'gemini-veo',
   'gemini-veo': 'gemini-veo',
+  openai: 'openai-sora',
+  sora: 'openai-sora',
+  'openai-sora': 'openai-sora',
   fal: 'fal-kling',
   kling: 'fal-kling',
   'fal-kling': 'fal-kling',
   heygen: 'heygen',
-  openai: 'openai-sora',
-  sora: 'openai-sora',
-  'openai-sora': 'openai-sora',
+  'openai-compatible': 'openai-compatible',
+  compatible: 'openai-compatible',
+  custom: 'openai-compatible',
+  gateway: 'openai-compatible',
+  'video-gateway': 'openai-compatible',
 });
 
 const PROVIDER_PRIORITY = Object.freeze([
-  'laozhang',
   'gemini-veo',
+  'openai-sora',
   'fal-kling',
   'heygen',
-  'openai-sora',
+  'openai-compatible',
 ]);
 
-const LAOZHANG_COMPLETED_STATUSES = Object.freeze(new Set(['completed', 'succeeded', 'success', 'done']));
-const LAOZHANG_FAILED_STATUSES = Object.freeze(new Set(['failed', 'cancelled', 'canceled', 'error']));
+const OPENAI_COMPAT_COMPLETED_STATUSES = Object.freeze(new Set(['completed', 'succeeded', 'success', 'done']));
+const OPENAI_COMPAT_FAILED_STATUSES = Object.freeze(new Set(['failed', 'cancelled', 'canceled', 'error']));
 
 const MIME_BY_EXT = Object.freeze({
   '.png': 'image/png',
@@ -106,13 +103,12 @@ const MIME_BY_EXT = Object.freeze({
 function readWhitelistedEnv(env = process.env) {
   const source = env && typeof env === 'object' ? env : {};
   return {
-    LAOZHANG_API_KEY: String(source.LAOZHANG_API_KEY || '').trim(),
-    VIDEO_API_KEY: String(source.VIDEO_API_KEY || '').trim(),
-    VIDEO_API_BASE_URL: String(source.VIDEO_API_BASE_URL || '').trim(),
     GEMINI_API_KEY: String(source.GEMINI_API_KEY || '').trim(),
+    OPENAI_API_KEY: String(source.OPENAI_API_KEY || '').trim(),
     FAL_KEY: String(source.FAL_KEY || '').trim(),
     HEYGEN_API_KEY: String(source.HEYGEN_API_KEY || '').trim(),
-    OPENAI_API_KEY: String(source.OPENAI_API_KEY || '').trim(),
+    VIDEO_API_KEY: String(source.VIDEO_API_KEY || '').trim(),
+    VIDEO_API_BASE_URL: String(source.VIDEO_API_BASE_URL || '').trim(),
     VISUAL_VIDEO_PROVIDER: String(source.VISUAL_VIDEO_PROVIDER || '').trim(),
     VISUAL_VIDEO_MODEL: String(source.VISUAL_VIDEO_MODEL || '').trim(),
   };
@@ -120,12 +116,11 @@ function readWhitelistedEnv(env = process.env) {
 
 function collectSecretValues(safeEnv) {
   return [
-    safeEnv.LAOZHANG_API_KEY,
-    safeEnv.VIDEO_API_KEY,
     safeEnv.GEMINI_API_KEY,
+    safeEnv.OPENAI_API_KEY,
     safeEnv.FAL_KEY,
     safeEnv.HEYGEN_API_KEY,
-    safeEnv.OPENAI_API_KEY,
+    safeEnv.VIDEO_API_KEY,
   ].filter(v => v.length >= 4);
 }
 
@@ -141,10 +136,8 @@ function resolveProviderKeyInfo(providerId, safeEnv) {
   return { apiKey: '', envKey: cfg.envKey };
 }
 
-function resolveLaozhangBaseUrl(safeEnv, explicitBaseUrl = '') {
-  const raw = String(
-    explicitBaseUrl || safeEnv?.VIDEO_API_BASE_URL || VIDEO_PROVIDERS.laozhang.defaultBaseUrl,
-  ).trim();
+function resolveOpenAiCompatibleBaseUrl(safeEnv, explicitBaseUrl = '') {
+  const raw = String(explicitBaseUrl || safeEnv?.VIDEO_API_BASE_URL || '').trim();
   return raw.replace(/\/+$/, '');
 }
 
@@ -186,7 +179,7 @@ export function detectVideoProvider(env = process.env) {
       envKey: keyInfo.envKey,
       hasKey: Boolean(keyInfo.apiKey),
       configuredProviders,
-      ...(cfg.id === 'laozhang' ? { baseUrl: resolveLaozhangBaseUrl(safeEnv) } : {}),
+      ...(cfg.id === 'openai-compatible' ? { baseUrl: resolveOpenAiCompatibleBaseUrl(safeEnv) } : {}),
     };
   }
 
@@ -200,7 +193,7 @@ export function detectVideoProvider(env = process.env) {
         envKey: keyInfo.envKey,
         hasKey: true,
         configuredProviders,
-        ...(cfg.id === 'laozhang' ? { baseUrl: resolveLaozhangBaseUrl(safeEnv) } : {}),
+        ...(cfg.id === 'openai-compatible' ? { baseUrl: resolveOpenAiCompatibleBaseUrl(safeEnv) } : {}),
       };
     }
   }
@@ -267,8 +260,13 @@ function buildProviderSubmission({
     throw new Error(`Unsupported video provider "${provider}". Available: ${SUPPORTED_VIDEO_PROVIDERS.join(', ')}`);
   }
 
-  if (provider === 'laozhang') {
-    const normalizedBaseUrl = String(baseUrl || cfg.defaultBaseUrl).trim().replace(/\/+$/, '');
+  if (provider === 'openai-compatible') {
+    const normalizedBaseUrl = String(baseUrl || '').trim().replace(/\/+$/, '');
+    if (!normalizedBaseUrl) {
+      throw new Error(
+        'Missing VIDEO_API_BASE_URL for video provider "openai-compatible". Set VIDEO_API_BASE_URL to your OpenAI-compatible /v1 base URL or pass --base-url, or choose a tier-1 provider (gemini-veo, openai-sora, fal-kling, heygen).',
+      );
+    }
     const endpoint = `${normalizedBaseUrl}/videos`;
     const effectiveResolution = String(resolution || '720p').trim() || '720p';
     const effectiveAspectRatio = String(aspectRatio || '9:16').trim() || '9:16';
@@ -511,19 +509,19 @@ async function downloadVideoBytes(fetchImpl, url, headers, secrets, providerLabe
   return buf;
 }
 
-async function runLaozhang({ submission, apiKey, fetchImpl, pollIntervalMs, timeoutMs, secrets }) {
+async function runOpenAiCompatible({ submission, apiKey, fetchImpl, pollIntervalMs, timeoutMs, secrets }) {
   const authHeaders = { authorization: `Bearer ${apiKey}` };
   const submitJson = await fetchJsonSafe(
     fetchImpl,
     submission.endpoint,
     { method: submission.method, headers: submission.headers, body: submission.body },
     secrets,
-    'laozhang submit',
+    'openai-compatible submit',
   );
 
   const videoId = submitJson?.id || submitJson?.video_id || submitJson?.data?.id || submitJson?.task_id;
   if (!videoId) {
-    throw new Error('laozhang create response missing video id');
+    throw new Error('openai-compatible create response missing video id');
   }
 
   const statusUrl = `${submission.endpoint.replace(/\/+$/, '')}/${encodeURIComponent(String(videoId))}`;
@@ -533,17 +531,17 @@ async function runLaozhang({ submission, apiKey, fetchImpl, pollIntervalMs, time
 
   const readStatus = payload => String(payload?.status || payload?.state || payload?.data?.status || '').trim().toLowerCase();
 
-  while (!LAOZHANG_COMPLETED_STATUSES.has(readStatus(jobJson))) {
+  while (!OPENAI_COMPAT_COMPLETED_STATUSES.has(readStatus(jobJson))) {
     const st = readStatus(jobJson);
-    if (LAOZHANG_FAILED_STATUSES.has(st)) {
+    if (OPENAI_COMPAT_FAILED_STATUSES.has(st)) {
       const detail = redactSecrets(
         jobJson?.error?.message || jobJson?.error || jobJson?.message || st,
         secrets,
       );
-      throw new Error(`laozhang generation failed: ${detail}`);
+      throw new Error(`openai-compatible generation failed: ${detail}`);
     }
     if (Date.now() > deadline) {
-      throw new Error(`laozhang generation timed out after ${timeoutMs}ms`);
+      throw new Error(`openai-compatible generation timed out after ${timeoutMs}ms`);
     }
     if (pollCount > 0 && pollIntervalMs > 0) await sleep(pollIntervalMs);
     pollCount += 1;
@@ -552,7 +550,7 @@ async function runLaozhang({ submission, apiKey, fetchImpl, pollIntervalMs, time
       statusUrl,
       { method: 'GET', headers: authHeaders },
       secrets,
-      'laozhang status',
+      'openai-compatible status',
     );
   }
 
@@ -566,7 +564,7 @@ async function runLaozhang({ submission, apiKey, fetchImpl, pollIntervalMs, time
     '';
   const contentUrl = directUrl || `${statusUrl}/content`;
   const downloadHeaders = !directUrl || contentUrl.startsWith(submission.baseUrl) ? authHeaders : {};
-  const videoBuffer = await downloadVideoBytes(fetchImpl, contentUrl, downloadHeaders, secrets, 'laozhang');
+  const videoBuffer = await downloadVideoBytes(fetchImpl, contentUrl, downloadHeaders, secrets, 'openai-compatible');
   return { videoBuffer, operationId: String(videoId), pollCount };
 }
 
@@ -826,7 +824,7 @@ export async function generateByokVideo({
 
   if (!resolvedProvider) {
     throw new Error(
-      'No BYOK video API key configured. Set LAOZHANG_API_KEY (or VIDEO_API_KEY), GEMINI_API_KEY, FAL_KEY, HEYGEN_API_KEY, or OPENAI_API_KEY in your environment, or pass --clip <mp4> to use a local clip.',
+      'No BYOK video API key configured. Set GEMINI_API_KEY, OPENAI_API_KEY, FAL_KEY, HEYGEN_API_KEY, or VIDEO_API_KEY (+ VIDEO_API_BASE_URL) in your environment, or pass --clip <mp4> to use a local clip.',
     );
   }
 
@@ -843,7 +841,8 @@ export async function generateByokVideo({
   }
 
   const effectiveModel = String(model || safeEnv.VISUAL_VIDEO_MODEL || cfg.defaultModel).trim();
-  const effectiveBaseUrl = resolvedProvider === 'laozhang' ? resolveLaozhangBaseUrl(safeEnv, baseUrl) : '';
+  const effectiveBaseUrl =
+    resolvedProvider === 'openai-compatible' ? resolveOpenAiCompatibleBaseUrl(safeEnv, baseUrl) : '';
 
   let referenceBase64 = '';
   let referenceBuffer = null;
@@ -897,7 +896,7 @@ export async function generateByokVideo({
   if (!apiKey) {
     const missingHint = cfg.fallbackEnvKey ? `${cfg.envKey} (or ${cfg.fallbackEnvKey})` : cfg.envKey;
     throw new Error(
-      `Missing ${missingHint} for video provider "${resolvedProvider}". Set LAOZHANG_API_KEY (or VIDEO_API_KEY), GEMINI_API_KEY, FAL_KEY, HEYGEN_API_KEY, or OPENAI_API_KEY in your environment, or pass --clip <mp4> to use a local video clip.`,
+      `Missing ${missingHint} for video provider "${resolvedProvider}". Set GEMINI_API_KEY, OPENAI_API_KEY, FAL_KEY, HEYGEN_API_KEY, or VIDEO_API_KEY (+ VIDEO_API_BASE_URL) in your environment, or pass --clip <mp4> to use a local video clip.`,
     );
   }
 
@@ -910,8 +909,8 @@ export async function generateByokVideo({
 
   let result;
   try {
-    if (resolvedProvider === 'laozhang') {
-      result = await runLaozhang({ submission, apiKey, fetchImpl, pollIntervalMs, timeoutMs, secrets });
+    if (resolvedProvider === 'openai-compatible') {
+      result = await runOpenAiCompatible({ submission, apiKey, fetchImpl, pollIntervalMs, timeoutMs, secrets });
     } else if (resolvedProvider === 'gemini-veo') {
       result = await runGeminiVeo({ submission, apiKey, fetchImpl, pollIntervalMs, timeoutMs, secrets });
     } else if (resolvedProvider === 'fal-kling') {

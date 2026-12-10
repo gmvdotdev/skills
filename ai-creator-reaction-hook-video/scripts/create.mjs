@@ -299,10 +299,10 @@ async function main() {
         '  --clip <raw-reaction.mp4>                 Use a local 5s reaction clip (skips Stage 2 cloud video call)',
         '  --broll-clip <raw-product.mp4>            Use a local 5s product B-roll clip (skips Stage 3 cloud video call)',
         '  --hook-only                               Export standalone 5s reaction hook without Stage 3 10s stitch',
-        '  --provider <laozhang|gemini-veo|fal-kling|heygen|openai-sora>',
-        '  --image-provider <laozhang|gemini|openai|fal>',
-        '  --image-model <model>                     Default: gemini-3-pro-image',
-        '  --video-model <model>                     Default: gemini-omni-1.2-flash',
+        '  --provider <gemini-veo|openai-sora|fal-kling|heygen|openai-compatible>',
+        '  --image-provider <gemini|openai|fal|openai-compatible>',
+        '  --image-model <model>                     Default: gemini-2.5-flash-image',
+        '  --video-model <model>                     Default: veo-2.0-generate-001',
         '  --set key=value                           Override brand, productName, hook, benefit, price, setting, etc.',
         '  --dry-run / --offline-sample              Preview offline using bundled verified sample assets at $0',
         '  --out ./out                               Output directory',
@@ -397,19 +397,19 @@ async function main() {
     (providerSupportsImage ? opts.provider : '') ||
     detectedImg.provider ||
     defaults.defaultImageProvider ||
-    'laozhang';
-  const resolvedImageModel = opts.imageModel || defaults.defaultImageModel || 'gemini-3-pro-image';
+    'gemini';
+  const resolvedImageModel = opts.imageModel || defaults.defaultImageModel || 'gemini-2.5-flash-image';
 
   const resolvedVideoProvider =
     opts.provider ||
     detectedVid.provider ||
     defaults.defaultVideoProvider ||
-    'laozhang';
+    'gemini-veo';
   const resolvedVideoModel =
     opts.videoModel ||
     detectedVid.model ||
     defaults.defaultVideoModel ||
-    'gemini-omni-1.2-flash';
+    'veo-2.0-generate-001';
 
   const promptPack = {
     slug: defaults.slug,

@@ -7,13 +7,13 @@
   "archetype": "jaw-drop-discovery",
   "demoProduct": "sola-serum.png",
   "currency": "USD",
-  "meteringSource": "GET https://api.laozhang.ai/v1/dashboard/billing/usage (total_usage reported in USD cents, polled before and after each stage)",
+  "meteringSource": "Gateway billing usage API (total_usage in USD cents, polled before and after each stage)",
   "generatedAt": "2026-12-10T04:01:25Z",
   "stages": [
     {
       "stage": "stage1_character_sheet",
       "artifact": "assets/character-sheet.png",
-      "provider": "laozhang",
+      "provider": "openai-compatible",
       "model": "gemini-3-pro-image",
       "modelVersion": "gemini-3-pro-image-preview",
       "requestId": "AaJeFPavdQSX8mYJdooZhA",
@@ -38,7 +38,7 @@
     {
       "stage": "stage2_reaction_hook_5s",
       "artifact": "assets/reaction-hook-5s.mp4",
-      "provider": "laozhang",
+      "provider": "openai-compatible",
       "model": "gemini-omni-1.2-flash",
       "operationId": "task_p82EdMdDAizW7IzYWxM3raTIrIem8RdK",
       "pollCount": 18,
@@ -70,7 +70,7 @@
     {
       "stage": "stage3_product_broll_5s",
       "artifact": "assets/full-ad-10s.mp4",
-      "provider": "laozhang",
+      "provider": "openai-compatible",
       "model": "gemini-omni-1.2-flash",
       "operationId": "task_NR4mOEc0ZLlVcBF1GHZXFGUfj5OSqDOF",
       "pollCount": 20,

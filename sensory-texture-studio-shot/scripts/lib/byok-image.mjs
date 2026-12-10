@@ -1,5 +1,5 @@
 // Unified BYOK image generation client for Mother A studio-staging and Factory D creator visual skills.
-// Supports --provider laozhang|gemini|openai|fal, --reference image upload, idempotent SHA-256 task receipts,
+// Supports --provider gemini|openai|fal|openai-compatible, --reference image upload, idempotent SHA-256 task receipts,
 // strict secret redaction, and zero-cost --dry-run / --offline-sample modes for CI and sandbox testing.
 // Pure Node ESM with zero external dependencies.
 
@@ -8,13 +8,6 @@ import { copyFile, lstat, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, extname, resolve } from 'node:path';
 
 export const BYOK_PROVIDERS = Object.freeze({
-  laozhang: Object.freeze({
-    id: 'laozhang',
-    envKey: 'LAOZHANG_API_KEY',
-    fallbackEnvKey: 'IMAGE_API_KEY',
-    defaultModel: 'gemini-3-pro-image',
-    defaultBaseUrl: 'https://api.laozhang.ai/v1',
-  }),
   gemini: Object.freeze({
     id: 'gemini',
     envKey: 'GEMINI_API_KEY',
@@ -34,20 +27,25 @@ export const BYOK_PROVIDERS = Object.freeze({
     defaultModel: 'fal-ai/flux-pro/kontext',
     endpointTemplate: 'https://fal.run/{model}',
   }),
+  'openai-compatible': Object.freeze({
+    id: 'openai-compatible',
+    envKey: 'IMAGE_API_KEY',
+    baseUrlEnvKey: 'IMAGE_API_BASE_URL',
+    defaultModel: 'gpt-image-1',
+  }),
 });
 
 export const SUPPORTED_PROVIDERS = Object.freeze(Object.keys(BYOK_PROVIDERS));
 
-const PROVIDER_PRIORITY = Object.freeze(['laozhang', 'gemini', 'openai', 'fal']);
+const PROVIDER_PRIORITY = Object.freeze(['gemini', 'openai', 'fal', 'openai-compatible']);
 
 function collectSecretValues(env = {}, explicitApiKey = '') {
   return [
     explicitApiKey,
-    env?.LAOZHANG_API_KEY,
-    env?.IMAGE_API_KEY,
     env?.GEMINI_API_KEY,
     env?.OPENAI_API_KEY,
     env?.FAL_KEY,
+    env?.IMAGE_API_KEY,
   ]
     .map(v => String(v || '').trim())
     .filter(v => v.length >= 4);
@@ -77,10 +75,8 @@ function resolveProviderKeyInfo(providerId, env = {}) {
   return { apiKey: '', envKey: cfg.envKey };
 }
 
-function resolveLaozhangBaseUrl(env = {}, explicitBaseUrl = '') {
-  const raw = String(
-    explicitBaseUrl || env?.IMAGE_API_BASE_URL || BYOK_PROVIDERS.laozhang.defaultBaseUrl,
-  ).trim();
+function resolveOpenAiCompatibleBaseUrl(env = {}, explicitBaseUrl = '') {
+  const raw = String(explicitBaseUrl || env?.IMAGE_API_BASE_URL || '').trim();
   return raw.replace(/\/+$/, '');
 }
 
@@ -111,7 +107,7 @@ export function detectImageProvider(env = process.env) {
         envKey: keyInfo.envKey,
         hasKey: true,
         configuredProviders,
-        ...(cfg.id === 'laozhang' ? { baseUrl: resolveLaozhangBaseUrl(safeEnv) } : {}),
+        ...(cfg.id === 'openai-compatible' ? { baseUrl: resolveOpenAiCompatibleBaseUrl(safeEnv) } : {}),
       };
     }
   }
@@ -267,8 +263,13 @@ export function buildProviderRequest({
   const effectiveModel = model || cfg.defaultModel;
   const fullPrompt = negativePrompt ? `${prompt}\n\nAvoid: ${negativePrompt}` : prompt;
 
-  if (provider === 'laozhang') {
-    const normalizedBaseUrl = resolveLaozhangBaseUrl({}, baseUrl);
+  if (provider === 'openai-compatible') {
+    const normalizedBaseUrl = resolveOpenAiCompatibleBaseUrl({}, baseUrl);
+    if (!normalizedBaseUrl) {
+      throw new Error(
+        'Missing IMAGE_API_BASE_URL for provider "openai-compatible". Set IMAGE_API_BASE_URL to your OpenAI-compatible /v1 base URL or pass --base-url, or choose a tier-1 provider (gemini, openai, fal).',
+      );
+    }
     const mode = String(endpointMode || '').trim().toLowerCase();
     const useGeminiNative =
       mode === 'gemini' || (mode !== 'openai' && /^gemini-/i.test(effectiveModel));
@@ -457,10 +458,10 @@ function extractDataOrUrlFromChatContent(content) {
 }
 
 export async function extractImageBuffer(provider, responseJson, fetchImpl, secrets = []) {
-  if (provider === 'laozhang') {
+  if (provider === 'openai-compatible') {
     const item = responseJson?.data?.[0];
     if (item?.b64_json) return Buffer.from(item.b64_json, 'base64');
-    if (item?.url) return downloadImageUrl(item.url, fetchImpl, 'LaoZhang', secrets);
+    if (item?.url) return downloadImageUrl(item.url, fetchImpl, 'openai-compatible', secrets);
 
     const parts = responseJson?.candidates?.[0]?.content?.parts || [];
     const imgPart = parts.find(p => p.inlineData?.data || p.inline_data?.data);
@@ -468,9 +469,9 @@ export async function extractImageBuffer(provider, responseJson, fetchImpl, secr
     if (geminiB64) return Buffer.from(geminiB64, 'base64');
 
     const chatRef = extractDataOrUrlFromChatContent(responseJson?.choices?.[0]?.message?.content);
-    if (chatRef) return downloadImageUrl(chatRef, fetchImpl, 'LaoZhang', secrets);
+    if (chatRef) return downloadImageUrl(chatRef, fetchImpl, 'openai-compatible', secrets);
 
-    throw new Error('LaoZhang response did not include b64_json, url, or inlineData image payload');
+    throw new Error('openai-compatible response did not include b64_json, url, or inlineData image payload');
   }
 
   if (provider === 'gemini') {
@@ -619,7 +620,8 @@ export async function runByokImage(options, runtime = {}) {
     throw new Error('Global fetch is unavailable in this Node runtime');
   }
 
-  const effectiveBaseUrl = provider === 'laozhang' ? resolveLaozhangBaseUrl(env, options.baseUrl || '') : '';
+  const effectiveBaseUrl =
+    provider === 'openai-compatible' ? resolveOpenAiCompatibleBaseUrl(env, options.baseUrl || '') : '';
   const req = buildProviderRequest({
     provider,
     model,

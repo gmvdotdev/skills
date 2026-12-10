@@ -14,7 +14,7 @@
   "fps": 24,
   "coverTimeSec": 4.5,
   "accent": "#2F6F5E",
-  "defaultProvider": "laozhang",
-  "defaultModel": "gemini-omni-1.2-flash",
+  "defaultProvider": "gemini-veo",
+  "defaultModel": "veo-2.0-generate-001",
   "productVisualAnchor": "Keep the exact matte powder-coated forest-green KINETIC Aero-24 thermal bottle from the uploaded reference image verbatim: deep matte forest-green cylindrical body, crisp bold white uppercase 'KINETIC' wordmark centered cleanly on the front, subtle lower seam line, and matte black twist-off loop handle cap. Zero warped typography or altered colors."
 }

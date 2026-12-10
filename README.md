@@ -140,7 +140,7 @@ Pixel-exact marketplace modules rendered **100% locally (`$0`)** with automated 
 
 #### Promo Video Reels (7)
 
-Image-to-video skills using **BYOK Video APIs** (`LAOZHANG_API_KEY` / `VIDEO_API_KEY`, `GEMINI_API_KEY`, `FAL_KEY`, `HEYGEN_API_KEY`, or `OPENAI_API_KEY`) to turn a single product photo into a **10-second vertical `9:16` (`720×1280`, 24 fps) MP4** with stereo AAC audio, `16:10` `cover.webp`, `poster.webp`, `storyboard.json`, and `prompt-pack.json`. Also supports offline sample preview and packaging your own raw phone clip via `--clip`.
+Image-to-video skills using **BYOK Video APIs** (`GEMINI_API_KEY`, `OPENAI_API_KEY`, `FAL_KEY`, `HEYGEN_API_KEY`, or an optional custom `openai-compatible` endpoint via `VIDEO_API_KEY` + `VIDEO_API_BASE_URL`) to turn a single product photo into a **10-second vertical `9:16` (`720×1280`, 24 fps) MP4** with stereo AAC audio, `16:10` `cover.webp`, `poster.webp`, `storyboard.json`, and `prompt-pack.json`. Also supports offline sample preview and packaging your own raw phone clip via `--clip`.
 
 | Skill | Slug / Install Command | Cost / Mode | Platforms | Key Outputs | Live Page |
 | --- | --- | --- | --- | --- | --- |
@@ -169,7 +169,7 @@ Image-to-video skills using **BYOK Video APIs** (`LAOZHANG_API_KEY` / `VIDEO_API
 
 - **Static Ads, Amazon A+ & Clean Packshot (`$0` local):** Pass your transparent product PNG via `--media product=/path/to/product.png` and render 2x retina PNG & WebP with Playwright + `layout-guard` verification. See each skill's `SKILL.md` for slot flags (`--set` / `--data`).
 - **BYOK Product Studio Photography:** Set `GEMINI_API_KEY`, `OPENAI_API_KEY`, or `FAL_KEY` in your shell and pass `--provider gemini|openai|fal --reference /path/to/product.png`, or pass `--dry-run` for a `$0` offline studio preview and `prompt-pack.json`.
-- **BYOK Promo Video Reels:** Set `LAOZHANG_API_KEY` (or `VIDEO_API_KEY`), `GEMINI_API_KEY`, `FAL_KEY`, `HEYGEN_API_KEY`, or `OPENAI_API_KEY` in your shell and pass `--reference /path/to/product.png`, or package an existing phone clip via `--clip /path/to/raw.mp4` (FFmpeg required for video post-production).
+- **BYOK Promo Video Reels:** Set `GEMINI_API_KEY`, `OPENAI_API_KEY`, `FAL_KEY`, `HEYGEN_API_KEY` (or custom `VIDEO_API_KEY` + `VIDEO_API_BASE_URL`) in your shell and pass `--reference /path/to/product.png`, or package an existing phone clip via `--clip /path/to/raw.mp4` (FFmpeg required for video post-production).
 
 ### Shopify Sidekick Prompt Edition
 
@@ -188,7 +188,7 @@ Every directory is checked by [`validate-skills.mjs`](validate-skills.mjs) befor
 - **Zero storefront or remote writes** — blocks Shopify/cart mutations, remote deploys, and HTTP mutation methods in Store Ops skills.
 - **Zero destructive filesystem actions or symlinks** — scans all code and config files for unsafe shell/fs primitives.
 - **No hardcoded secrets** — blocks tokens, private keys, and shell exfiltration patterns.
-- **Strict BYOK allowlists** — Store Ops skills have zero network or `process.env` access; Visual BYOK skills may only call allowlisted provider endpoints (`generativelanguage.googleapis.com`, `api.openai.com`, `fal.run`, `queue.fal.run`, `api.heygen.com`, `api.laozhang.ai`) using explicitly allowlisted environment variables inside `scripts/lib/`.
+- **Strict BYOK allowlists** — Store Ops skills have zero network or `process.env` access; Visual BYOK skills may only call allowlisted tier-1 provider endpoints (`generativelanguage.googleapis.com`, `api.openai.com`, `fal.run`, `queue.fal.run`, `api.heygen.com`) or a user-supplied custom OpenAI-compatible base URL using explicitly allowlisted environment variables inside `scripts/lib/`.
 - **Plain-English merchant copy** and `references/third-party-notices.md` license attestation on visual skills.
 
 ### Verify the Suite Locally (Monorepo)

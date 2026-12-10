@@ -18,7 +18,7 @@ Generate a reusable 6-panel AI creator turnaround sheet and a 5-second authentic
 
 - High-velocity paid social testing on TikTok Ads, Instagram Reels, YouTube Shorts, and Meta Advantage+ where an instant 0.5-second human reaction lifts 3-second thumb-stop rates.
 - Beauty and skincare, supplements, consumer tech gadgets, and home-living brands that need a consistent brand creator reusable across dozens of product launches.
-- Zero-license creative workflows: preview the full 3-stage output offline with bundled sample assets at `$0`, stitch your own filmed phone clips (`--clip` + `--broll-clip`), or generate live using your own API key (`LAOZHANG_API_KEY`, `GEMINI_API_KEY`, `OPENAI_API_KEY`, `FAL_KEY`, or `HEYGEN_API_KEY`).
+- Zero-license creative workflows: preview the full 3-stage output offline with bundled sample assets at `$0`, stitch your own filmed phone clips (`--clip` + `--broll-clip`), or generate live using your own API key (`GEMINI_API_KEY`, `OPENAI_API_KEY`, `FAL_KEY`, `HEYGEN_API_KEY`, or an optional custom `openai-compatible` endpoint via `IMAGE_API_KEY` / `VIDEO_API_KEY` + base URL).
 
 ## 5 Built-In E-Commerce Reaction Archetypes
 
@@ -34,10 +34,12 @@ Pass `--archetype <id>` to switch the opening 0.5-second micro-expression, body 
 
 ### Option 1 · Run All 3 Stages Live with Your Own API Key
 
-Set `LAOZHANG_API_KEY` (covers all 3 stages: `gemini-3-pro-image` for the 6-panel turnaround sheet + `gemini-omni-1.2-flash` for both 5-second vertical clips) and drop in your product photo:
+Set `GEMINI_API_KEY` (default tier-1 provider: `--image-provider gemini` with `gemini-2.5-flash-image` for the 6-panel turnaround sheet + `--provider gemini-veo` with `veo-2.0-generate-001` for both 5-second vertical clips) and drop in your product photo:
 
 ```sh
-LAOZHANG_API_KEY="<your-key>" node scripts/create.mjs \
+GEMINI_API_KEY="<your-key>" node scripts/create.mjs \
+  --provider gemini-veo \
+  --image-provider gemini \
   --product /path/to/your-product.png \
   --archetype jaw-drop-discovery \
   --set brand="SOLA" \
@@ -47,7 +49,14 @@ LAOZHANG_API_KEY="<your-key>" node scripts/create.mjs \
   --out ./out
 ```
 
-Measured single-run API cost benchmark on `api.laozhang.ai` (verified in `assets/cost-receipt.json`, MIT skill license fee `$0.00`):
+Supported providers via `scripts/lib/byok-image.mjs` and `scripts/lib/byok-video.mjs`:
+- `GEMINI_API_KEY` — Google Gemini (`--image-provider gemini`, `--provider gemini-veo`, default priority #1).
+- `OPENAI_API_KEY` — OpenAI (`--image-provider openai`, `--provider openai-sora`).
+- `FAL_KEY` — FAL (`--image-provider fal`, `--provider fal-kling`).
+- `HEYGEN_API_KEY` — HeyGen avatar video (`--provider heygen`).
+- Optional custom endpoint (`--provider openai-compatible` / `--image-provider openai-compatible`): supply `VIDEO_API_KEY` + `VIDEO_API_BASE_URL` (and `IMAGE_API_KEY` + `IMAGE_API_BASE_URL`).
+
+Measured single-run API cost benchmark on a metered OpenAI-compatible gateway (verified in `assets/cost-receipt.json`, MIT skill license fee `$0.00`):
 - **Stage 1 (`character-sheet.png`, `gemini-3-pro-image`)**: `$0.09` — reusable across all future products.
 - **Stage 2 (`reaction-hook-5s.mp4`, `gemini-omni-1.2-flash`, 5s 720p 9:16)**: `$0.30` (`$0.39` total with `--hook-only`).
 - **Stage 3 (`product-broll-5s.mp4` -> `full-ad-10s.mp4`, 5s 720p 9:16)**: `$0.30` (`$0.69` total for the complete 3-stage 10s stitched DTC ad; `$0.60` on future SKUs when reusing `--sheet`).
@@ -57,7 +66,8 @@ Measured single-run API cost benchmark on `api.laozhang.ai` (verified in `assets
 Keep the exact same brand creator across your entire product catalog and skip Stage 1 image spend:
 
 ```sh
-LAOZHANG_API_KEY="<your-key>" node scripts/create.mjs \
+GEMINI_API_KEY="<your-key>" node scripts/create.mjs \
+  --provider gemini-veo \
   --sheet ./out/character-sheet.png \
   --product /path/to/next-sku.png \
   --archetype skeptical-to-sold \
@@ -95,7 +105,7 @@ node scripts/create.mjs --dry-run --out ./out
 ## Boundaries
 
 - **100% Free & Open (MIT)**: Zero licensing fees, zero subscription lock-in, and zero watermarks. You pay only your chosen image and video API provider directly when running live generation.
-- **Keep Keys Strictly Local**: Never hardcode or commit API keys; supply credentials only through local environment variables (`LAOZHANG_API_KEY`, `IMAGE_API_KEY`, `VIDEO_API_KEY`, `GEMINI_API_KEY`, `OPENAI_API_KEY`, `FAL_KEY`, or `HEYGEN_API_KEY`).
+- **Keep Keys Strictly Local**: Never hardcode or commit API keys; supply credentials only through local environment variables (`GEMINI_API_KEY`, `OPENAI_API_KEY`, `FAL_KEY`, `HEYGEN_API_KEY`, or custom `IMAGE_API_KEY` + `IMAGE_API_BASE_URL` / `VIDEO_API_KEY` + `VIDEO_API_BASE_URL`).
 - **Pre-Launch Brand Review**: Watch every generated clip with sound on and verify product label spelling and clear disclosure compliance before launching paid ad campaigns.
 
 [Supported AI Agents](references/hosts.md) · [Third-Party Notices](references/third-party-notices.md)

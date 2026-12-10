@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Factory D real-video skill runner.
 // Compiles 4-beat founder-story storyboard + product anchor prompt + SRT captions,
-// generates video via user-supplied provider (LaoZhang / Gemini Veo / FAL Kling / HeyGen / Sora)
+// generates video via user-supplied provider (Google Gemini Veo / OpenAI Sora / FAL Kling / HeyGen / OpenAI-Compatible)
 // or local clip / built-in sample preview, and post-produces hover.mp4, poster.webp, and 16:10 cover.webp.
 
 import { lstat, mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -144,7 +144,7 @@ async function main() {
 
   if (opts.help) {
     console.log(
-      `Usage: node scripts/create.mjs [--reference <product.png>] [--clip <raw.mp4>] [--provider <laozhang|gemini-veo|fal-kling|heygen|openai-sora>] [--model <model>] [--set key=value] [--dry-run] [--out ./out]`,
+      `Usage: node scripts/create.mjs [--reference <product.png>] [--clip <raw.mp4>] [--provider <gemini-veo|openai-sora|fal-kling|heygen|openai-compatible>] [--model <model>] [--set key=value] [--dry-run] [--out ./out]`,
     );
     return;
   }
@@ -195,8 +195,8 @@ async function main() {
 
   const srtContent = buildSrtSubtitles(storyboard.captionCues);
   const detected = detectVideoProvider();
-  const resolvedProvider = opts.provider || detected.provider || defaults.defaultProvider || 'laozhang';
-  const resolvedModel = opts.model || detected.model || defaults.defaultModel || 'gemini-omni-1.2-flash';
+  const resolvedProvider = opts.provider || detected.provider || defaults.defaultProvider || 'gemini-veo';
+  const resolvedModel = opts.model || detected.model || defaults.defaultModel || 'veo-2.0-generate-001';
 
   const promptPack = {
     slug: defaults.slug,

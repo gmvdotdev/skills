@@ -12,16 +12,17 @@ Turn a single product photo into a cinema-grade 10-second vertical gift-unboxing
 
 - Q4 Holiday, Valentine's Day, Mother's Day, Father's Day, and birthday gift campaigns where heartfelt emotion drives shares, saves, and high-AOV bundle orders.
 - Fragrances, jewelry, luxury skincare, candles, coffee gear, and keepsake gifts that need authentic human unboxing stories without casting actors or booking a film crew.
-- Instant offline preview with the built-in sample clip, or live generation using your own video API key (`LAOZHANG_API_KEY`, `GEMINI_API_KEY`, `FAL_KEY`, `HEYGEN_API_KEY`, or `OPENAI_API_KEY`).
+- Instant offline preview with the built-in sample clip, or live generation using your own video API key (`GEMINI_API_KEY`, `OPENAI_API_KEY`, `FAL_KEY`, `HEYGEN_API_KEY`, or an optional custom `openai-compatible` endpoint via `VIDEO_API_KEY` + `VIDEO_API_BASE_URL`).
 
 ## How to Generate Your Video
 
 ### Option 1 · Generate Live with Your Own Video API Key
 
-Drop in your real product photo and set your preferred video API key in your terminal (recommended: `LAOZHANG_API_KEY` with `gemini-omni-1.2-flash` or `dreamina-seedance-2-5-260628`, or `GEMINI_API_KEY` / `FAL_KEY`):
+Drop in your real product photo and set your preferred video API key in your terminal (tier-1 defaults: `GEMINI_API_KEY` with `--provider gemini-veo`, `OPENAI_API_KEY` with `--provider openai-sora`, `FAL_KEY` with `--provider fal-kling`, or `HEYGEN_API_KEY`):
 
 ```sh
-LAOZHANG_API_KEY="<your-key>" node scripts/create.mjs \
+GEMINI_API_KEY="<your-key>" node scripts/create.mjs \
+  --provider gemini-veo \
   --reference /path/to/your-product.png \
   --set brand="KAIRO" \
   --set productName="Eau de Parfum" \
@@ -32,11 +33,11 @@ LAOZHANG_API_KEY="<your-key>" node scripts/create.mjs \
 ```
 
 Supported providers via `scripts/lib/byok-video.mjs`:
-- `LAOZHANG_API_KEY` (or `VIDEO_API_KEY`) — default model `gemini-omni-1.2-flash` (also supports `dreamina-seedance-2-5-260628` via `--model`).
-- `GEMINI_API_KEY` — Google Gemini Veo (`--provider gemini-veo`).
+- `GEMINI_API_KEY` — Google Gemini Veo (`--provider gemini-veo`, default model `veo-2.0-generate-001`).
+- `OPENAI_API_KEY` — OpenAI Sora (`--provider openai-sora`, default model `sora-2`).
 - `FAL_KEY` — FAL Kling image-to-video (`--provider fal-kling`).
 - `HEYGEN_API_KEY` — HeyGen avatar video (`--provider heygen`).
-- `OPENAI_API_KEY` — OpenAI Sora (`--provider openai-sora`).
+- `VIDEO_API_KEY` + `VIDEO_API_BASE_URL` — optional custom OpenAI-compatible `/v1/videos` endpoint (`--provider openai-compatible`).
 
 ### Option 2 · Post-Produce Your Own Filmed Clip (`--clip`)
 

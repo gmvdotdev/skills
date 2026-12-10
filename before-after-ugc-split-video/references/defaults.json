@@ -14,7 +14,7 @@
   "fps": 24,
   "coverTimeSec": 4.5,
   "accent": "#F59E0B",
-  "defaultProvider": "laozhang",
-  "defaultModel": "gemini-omni-1.2-flash",
+  "defaultProvider": "gemini-veo",
+  "defaultModel": "veo-2.0-generate-001",
   "productVisualAnchor": "Keep the exact brushed-aluminum LUMEN Halo Pro desktop key light from the uploaded reference image verbatim: circular brushed-silver weighted base with crisp engraved 'LUMEN' wordmark on the front bevel, slender silver vertical stem, ultra-thin tilted rectangular brushed-aluminum light panel head glowing with warm creamy soft-diffused light, and braided charcoal power cord exiting the rear of the base. Zero warped geometry or garbled text."
 }

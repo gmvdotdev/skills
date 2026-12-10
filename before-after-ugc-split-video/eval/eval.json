@@ -65,7 +65,7 @@
     },
     {
       "label": "Video generation",
-      "value": "Your own LaoZhang, Gemini, or FAL key + built-in sample preview"
+      "value": "Your own Google Gemini, OpenAI, or FAL key + built-in sample preview"
     }
   ]
 }
