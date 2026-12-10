@@ -150,8 +150,11 @@ function resolveLaozhangBaseUrl(safeEnv, explicitBaseUrl = '') {
 
 function redactSecrets(text, secrets = []) {
   let output = String(text ?? '');
-  for (const secret of secrets) {
-    if (!secret) continue;
+  const ordered = [...secrets]
+    .map(s => String(s || ''))
+    .filter(Boolean)
+    .sort((a, b) => b.length - a.length);
+  for (const secret of ordered) {
     output = output.split(secret).join('[REDACTED]');
   }
   return output;
@@ -487,7 +490,8 @@ function buildProviderSubmission({
 async function fetchJsonSafe(fetchImpl, url, init, secrets, contextLabel) {
   const res = await fetchImpl(url, init);
   if (!res.ok) {
-    const detail = redactSecrets((await res.text().catch(() => '')).slice(0, 300), secrets);
+    const rawText = await res.text().catch(() => '');
+    const detail = redactSecrets(rawText, secrets).slice(0, 300);
     throw new Error(`${contextLabel} failed (${res.status}): ${detail}`);
   }
   return res.json();
@@ -496,7 +500,8 @@ async function fetchJsonSafe(fetchImpl, url, init, secrets, contextLabel) {
 async function downloadVideoBytes(fetchImpl, url, headers, secrets, providerLabel) {
   const res = await fetchImpl(url, { method: 'GET', headers });
   if (!res.ok) {
-    const detail = redactSecrets((await res.text().catch(() => '')).slice(0, 240), secrets);
+    const rawText = await res.text().catch(() => '');
+    const detail = redactSecrets(rawText, secrets).slice(0, 240);
     throw new Error(`${providerLabel} video download failed (${res.status}): ${detail}`);
   }
   const buf = Buffer.from(await res.arrayBuffer());

@@ -1,0 +1,51 @@
+{
+  "style": "talking-head-pitch",
+  "durationSec": 10,
+  "aspect": "9:16",
+  "shots": [
+    {
+      "id": "shot-1",
+      "role": "hook",
+      "startSec": 0,
+      "endSec": 2.4,
+      "camera": "Vertical 9:16 handheld iPhone front-facing selfie close-up at eye level with authentic micro-shake",
+      "lighting": "Soft natural morning window daylight inside a sunlit everyday bedroom beside a vanity mirror, matte natural skin texture",
+      "emotion": "Instant 0.5s wide-eyed jaw-drop disbelief, hand rising toward mouth and forehead",
+      "voiceover": "Wait—no way this actually worked",
+      "visual": "Approachable 27-year-old woman with loose natural brunette waves, subtle freckles, and relaxed heather-gray crewneck tee reacts instantaneously in a handheld smartphone selfie, eyes widening and hand rising to her mouth in stunned disbelief."
+    },
+    {
+      "id": "shot-2",
+      "role": "emotion_peak",
+      "startSec": 2.4,
+      "endSec": 5.0,
+      "camera": "Handheld front-facing smartphone selfie slight lean-in, upper-middle TikTok safe zone framing",
+      "lighting": "Warm everyday bedroom window light catching authentic skin pores and candid catchlights, zero studio gloss",
+      "emotion": "Candid incredulous amazement and breathless laugh",
+      "voiceover": "on the very first try...",
+      "visual": "Creator lowers her hand slightly with an unscripted incredulous smile and slight head shake directly into the phone lens, keeping the bottom and right TikTok UI edges completely clear."
+    },
+    {
+      "id": "shot-3",
+      "role": "product_hero",
+      "startSec": 5.0,
+      "endSec": 7.6,
+      "camera": "Seamless handheld 9:16 smartphone POV shot at the same sunlit morning vanity countertop",
+      "lighting": "Crisp angled morning window daylight illuminating warm amber glass and cream paper label texture without glare",
+      "emotion": "Tactile morning ritual proof",
+      "voiceover": "Two drops of SOLA Vitamin C every morning—",
+      "visual": "Natural hand lifts the amber glass SOLA 15% Vitamin C Serum dropper bottle into warm morning light inside the upper-middle safe zone, keeping the bold black serif 'SOLA' label completely razor sharp while gently twisting open the ribbed gold dropper cap."
+    },
+    {
+      "id": "shot-4",
+      "role": "cta",
+      "startSec": 7.6,
+      "endSec": 10.0,
+      "camera": "Steady close-up handheld POV locking onto the crisp SOLA front label and luminous serum dropper tip",
+      "lighting": "Balanced bright morning daylight across warm linen vanity surface with soft background bokeh",
+      "emotion": "Effortless daily glow conviction",
+      "voiceover": "my skin looks completely awake.",
+      "visual": "Upright amber SOLA Vitamin C Serum bottle held cleanly in the upper-middle safe zone beside two golden serum drops catching sunlight on the glass pipette, front 'SOLA' and '15% VITAMIN C SERUM · 30 ML' lettering razor sharp and unobstructed."
+    }
+  ]
+}

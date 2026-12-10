@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "defaultArchetype": "jaw-drop-discovery",
+  "archetypes": {
+    "jaw-drop-discovery": {
+      "id": "jaw-drop-discovery",
+      "label": "Jaw-Drop Discovery",
+      "summary": "Instant wide-eyed disbelief with hand rising toward mouth/forehead upon discovering a breakout product.",
+      "emotionArc": "instant stunned jaw-drop discovery -> candid handheld disbelief -> glowing product proof",
+      "gestureCue": "Eyes widen immediately within the first 0.5 seconds, right hand rises naturally toward mouth and forehead in unscripted shock, leaning slightly closer to the front smartphone lens with an incredulous smile.",
+      "openingBeat0to2s": "Starting immediately at 0.0s, eyes widen in genuine stunned disbelief as her hand lifts naturally toward her mouth and forehead while glancing straight into the front phone lens.",
+      "peakBeat2to5s": "Drops her hand slightly with a candid breathless laugh and slight head shake, leaning closer into the handheld smartphone camera in genuine amazement.",
+      "audioCue": "Candid quick surprised inhale gasp in the first 0.6s followed by natural excited conversational voice recorded close to a smartphone mic with realistic bedroom room tone.",
+      "defaultHookLine": "Wait—no way this actually worked on the very first try...",
+      "defaultBrollLine": "Two drops of SOLA Vitamin C every morning—my skin looks completely awake.",
+      "recommendedCoverTimeSec": 0.8
+    },
+    "skeptical-to-sold": {
+      "id": "skeptical-to-sold",
+      "label": "Skeptical to Sold",
+      "summary": "Furrowed brow skepticism in the opening second flipping quickly into wide-eyed delight.",
+      "emotionArc": "relatable furrowed-brow skepticism -> sudden wide-eyed surprise -> genuinely won over",
+      "gestureCue": "Opens with a slight eyebrow furrow and doubtful side-eye at 0.0s-1.5s, then eyebrows shoot up and a genuine delighted smile breaks out as she leans toward the camera.",
+      "openingBeat0to2s": "Starts with a candid skeptical half-squint and slight head tilt looking straight into the front smartphone camera as if expecting disappointment.",
+      "peakBeat2to5s": "Expression flips sharply into wide-eyed genuine delight with a surprised chuckle and emphatic nod of approval.",
+      "audioCue": "Dry candid tone opening into bright, genuinely surprised excitement with crisp stereo room tone and zero music.",
+      "defaultHookLine": "Okay I totally rolled my eyes at the hype, until I tried it myself...",
+      "defaultBrollLine": "Two drops of SOLA Vitamin C every morning—my skin looks completely awake.",
+      "recommendedCoverTimeSec": 2.4
+    },
+    "wait-what-price": {
+      "id": "wait-what-price",
+      "label": "Wait, What Price?!",
+      "summary": "Rapid double-take glancing down at the screen or price tag and snapping back to lens in disbelief.",
+      "emotionArc": "casual scroll glance -> sharp double-take shock -> incredulous confirmation",
+      "gestureCue": "Starts looking slightly off-axis at 0.0s, snaps eyes wide open in an instant double-take toward the lens, leans in squinting slightly in disbelief with open palm gesture.",
+      "openingBeat0to2s": "Glances slightly downward then snaps her gaze back to the smartphone lens in an unmistakable rapid double-take within 0.5 seconds.",
+      "peakBeat2to5s": "Raises eyebrows high with a small incredulous laugh and quick palm-up gesture as if checking the price tag twice.",
+      "audioCue": "Quick surprised vocal uptick and natural unscripted inflection close to a phone microphone in quiet daylight bedroom acoustics.",
+      "defaultHookLine": "Hold on—wait, how is this actually under seventy dollars?!",
+      "defaultBrollLine": "Two drops of SOLA Vitamin C every morning—my skin looks completely awake.",
+      "recommendedCoverTimeSec": 1.8
+    },
+    "quiet-obsessed": {
+      "id": "quiet-obsessed",
+      "label": "Quietly Obsessed",
+      "summary": "Suppressed knowing smile and emphatic best-friend nod delivering high-trust word-of-mouth proof.",
+      "emotionArc": "knowing suppressed smile -> warm conspiratorial lean-in -> emphatic head nod endorsement",
+      "gestureCue": "Bites back an excited smile within 0.5 seconds, leans softly toward the front camera with warm direct eye contact and slow confident nodding.",
+      "openingBeat0to2s": "Holds a warm, barely-contained knowing smile right at 0.0s, leaning slightly closer into the sunlit smartphone frame like sharing a secret with a friend.",
+      "peakBeat2to5s": "Nods emphatically with genuine spark in her eyes and relaxed conversational gestures, keeping an effortless authentic vibe.",
+      "audioCue": "Warm, intimate best-friend tone spoken softly and clearly near a smartphone mic with natural room tone.",
+      "defaultHookLine": "I wasn't gonna gatekeep this, you genuinely need to see this...",
+      "defaultBrollLine": "Two drops of SOLA Vitamin C every morning—my skin looks completely awake.",
+      "recommendedCoverTimeSec": 2.0
+    },
+    "pov-problem-shock": {
+      "id": "pov-problem-shock",
+      "label": "POV Problem Shock",
+      "summary": "Authentic startled reaction seeing an everyday routine mistake or before-and-after pain-point contrast.",
+      "emotionArc": "startled realization -> relatable facepalm disbelief -> relieved solution reveal",
+      "gestureCue": "Startled blink and hand touching cheek/chin within 0.5 seconds, leaning closer with authentic relatable disbelief at an everyday pain point.",
+      "openingBeat0to2s": "Reacts instantly at 0.0s with startled raised eyebrows and fingertips touching her cheek in authentic 'how did I miss this' disbelief.",
+      "peakBeat2to5s": "Shakes her head lightly with a relatable half-laugh and opens her hand toward camera transitioning cleanly into the fix.",
+      "audioCue": "Natural startled exhale and candid conversational pacing in bright indoor daylight acoustics, zero overpowering music.",
+      "defaultHookLine": "Wait, why did nobody tell me my morning routine was doing this?!",
+      "defaultBrollLine": "Two drops of SOLA Vitamin C every morning—my skin looks completely awake.",
+      "recommendedCoverTimeSec": 1.5
+    }
+  }
+}

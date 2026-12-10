@@ -1,6 +1,6 @@
-// Unified BYOK image generation client for Mother A studio-staging visual skills.
-// Supports --provider gemini|openai|fal, --reference image upload, idempotent SHA-256 task receipts,
-// and zero-cost --dry-run / --offline-sample modes for CI and sandbox testing.
+// Unified BYOK image generation client for Mother A studio-staging and Factory D creator visual skills.
+// Supports --provider laozhang|gemini|openai|fal, --reference image upload, idempotent SHA-256 task receipts,
+// strict secret redaction, and zero-cost --dry-run / --offline-sample modes for CI and sandbox testing.
 // Pure Node ESM with zero external dependencies.
 
 import { createHash } from 'node:crypto';
@@ -8,6 +8,13 @@ import { copyFile, lstat, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, extname, resolve } from 'node:path';
 
 export const BYOK_PROVIDERS = Object.freeze({
+  laozhang: Object.freeze({
+    id: 'laozhang',
+    envKey: 'LAOZHANG_API_KEY',
+    fallbackEnvKey: 'IMAGE_API_KEY',
+    defaultModel: 'gemini-3-pro-image',
+    defaultBaseUrl: 'https://api.laozhang.ai/v1',
+  }),
   gemini: Object.freeze({
     id: 'gemini',
     envKey: 'GEMINI_API_KEY',
@@ -30,6 +37,92 @@ export const BYOK_PROVIDERS = Object.freeze({
 });
 
 export const SUPPORTED_PROVIDERS = Object.freeze(Object.keys(BYOK_PROVIDERS));
+
+const PROVIDER_PRIORITY = Object.freeze(['laozhang', 'gemini', 'openai', 'fal']);
+
+function collectSecretValues(env = {}, explicitApiKey = '') {
+  return [
+    explicitApiKey,
+    env?.LAOZHANG_API_KEY,
+    env?.IMAGE_API_KEY,
+    env?.GEMINI_API_KEY,
+    env?.OPENAI_API_KEY,
+    env?.FAL_KEY,
+  ]
+    .map(v => String(v || '').trim())
+    .filter(v => v.length >= 4);
+}
+
+export function redactSecrets(text, secrets = []) {
+  let output = String(text ?? '');
+  const ordered = [...secrets]
+    .map(s => String(s || ''))
+    .filter(Boolean)
+    .sort((a, b) => b.length - a.length);
+  for (const secret of ordered) {
+    output = output.split(secret).join('[REDACTED]');
+  }
+  return output;
+}
+
+function resolveProviderKeyInfo(providerId, env = {}) {
+  const cfg = BYOK_PROVIDERS[providerId];
+  if (!cfg) return { apiKey: '', envKey: null };
+  const primary = String(env?.[cfg.envKey] || '').trim();
+  if (primary) return { apiKey: primary, envKey: cfg.envKey };
+  if (cfg.fallbackEnvKey) {
+    const fallback = String(env?.[cfg.fallbackEnvKey] || '').trim();
+    if (fallback) return { apiKey: fallback, envKey: cfg.fallbackEnvKey };
+  }
+  return { apiKey: '', envKey: cfg.envKey };
+}
+
+function resolveLaozhangBaseUrl(env = {}, explicitBaseUrl = '') {
+  const raw = String(
+    explicitBaseUrl || env?.IMAGE_API_BASE_URL || BYOK_PROVIDERS.laozhang.defaultBaseUrl,
+  ).trim();
+  return raw.replace(/\/+$/, '');
+}
+
+function resolveGeminiImageSize(explicitImageSize = '', size = '') {
+  const direct = String(explicitImageSize || '').trim().toUpperCase();
+  if (/^[124]K$/.test(direct)) return direct;
+  const fromSize = String(size || '').trim().toUpperCase();
+  if (/^[124]K$/.test(fromSize)) return fromSize;
+  const dims = fromSize.match(/^(\d+)X(\d+)$/);
+  if (dims) {
+    const maxDim = Math.max(Number(dims[1]), Number(dims[2]));
+    if (maxDim >= 3000) return '4K';
+    if (maxDim >= 1500) return '2K';
+  }
+  return '';
+}
+
+export function detectImageProvider(env = process.env) {
+  const safeEnv = env && typeof env === 'object' ? env : {};
+  const configuredProviders = PROVIDER_PRIORITY.filter(id => Boolean(resolveProviderKeyInfo(id, safeEnv).apiKey));
+  for (const id of PROVIDER_PRIORITY) {
+    const cfg = BYOK_PROVIDERS[id];
+    const keyInfo = resolveProviderKeyInfo(id, safeEnv);
+    if (keyInfo.apiKey) {
+      return {
+        provider: cfg.id,
+        model: cfg.defaultModel,
+        envKey: keyInfo.envKey,
+        hasKey: true,
+        configuredProviders,
+        ...(cfg.id === 'laozhang' ? { baseUrl: resolveLaozhangBaseUrl(safeEnv) } : {}),
+      };
+    }
+  }
+  return {
+    provider: null,
+    model: null,
+    envKey: null,
+    hasKey: false,
+    configuredProviders,
+  };
+}
 
 // Minimal valid 1x1 transparent PNG used only when --dry-run runs without --reference or --offline-sample.
 const FALLBACK_1X1_PNG = Buffer.from(
@@ -55,6 +148,8 @@ export function parseByokArgs(argv, defaults = {}) {
     receipt: defaults.receipt || '',
     aspectRatio: defaults.aspectRatio || '1:1',
     size: defaults.size || '1024x1024',
+    imageSize: defaults.imageSize || '',
+    baseUrl: defaults.baseUrl || '',
     dryRun: Boolean(defaults.dryRun ?? false),
     offlineSample: defaults.offlineSample || '',
     force: Boolean(defaults.force ?? false),
@@ -93,6 +188,8 @@ export function parseByokArgs(argv, defaults = {}) {
       case '--aspect':
       case '--aspect-ratio': opts.aspectRatio = nextValue(); break;
       case '--size': opts.size = nextValue(); break;
+      case '--image-size': opts.imageSize = nextValue(); break;
+      case '--base-url': opts.baseUrl = nextValue(); break;
       case '--offline-sample': opts.offlineSample = nextValue(); break;
       default:
         throw new Error(`Unknown BYOK option: ${token}`);
@@ -161,11 +258,84 @@ export function buildProviderRequest({
   referenceMime = 'image/png',
   aspectRatio = '1:1',
   size = '1024x1024',
+  imageSize = '',
+  baseUrl = '',
+  endpointMode = '',
 }) {
   const cfg = BYOK_PROVIDERS[provider];
   if (!cfg) throw new Error(`Unsupported provider: ${provider}`);
   const effectiveModel = model || cfg.defaultModel;
   const fullPrompt = negativePrompt ? `${prompt}\n\nAvoid: ${negativePrompt}` : prompt;
+
+  if (provider === 'laozhang') {
+    const normalizedBaseUrl = resolveLaozhangBaseUrl({}, baseUrl);
+    const mode = String(endpointMode || '').trim().toLowerCase();
+    const useGeminiNative =
+      mode === 'gemini' || (mode !== 'openai' && /^gemini-/i.test(effectiveModel));
+
+    if (useGeminiNative) {
+      const gatewayRoot = normalizedBaseUrl.replace(/\/(?:v1beta|v1)$/i, '');
+      const parts = [{ text: fullPrompt }];
+      if (referenceBuffer) {
+        parts.push({
+          inline_data: {
+            mime_type: referenceMime,
+            data: referenceBuffer.toString('base64'),
+          },
+        });
+      }
+      const resolvedImageSize = resolveGeminiImageSize(imageSize, size);
+      const imageConfig = { aspectRatio };
+      if (resolvedImageSize) imageConfig.imageSize = resolvedImageSize;
+      return {
+        url: `${gatewayRoot}/v1beta/models/${encodeURIComponent(effectiveModel)}:generateContent`,
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          authorization: `Bearer ${apiKey}`,
+        },
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts }],
+          generationConfig: {
+            responseModalities: ['IMAGE'],
+            imageConfig,
+          },
+        }),
+      };
+    }
+
+    if (referenceBuffer) {
+      const form = new FormData();
+      form.append('model', effectiveModel);
+      form.append('prompt', fullPrompt);
+      form.append('size', size);
+      form.append('response_format', 'b64_json');
+      form.append('image', new Blob([referenceBuffer], { type: referenceMime }), 'reference.png');
+      return {
+        url: `${normalizedBaseUrl}/images/edits`,
+        method: 'POST',
+        headers: {
+          authorization: `Bearer ${apiKey}`,
+        },
+        body: form,
+      };
+    }
+
+    return {
+      url: `${normalizedBaseUrl}/images/generations`,
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        authorization: `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify({
+        model: effectiveModel,
+        prompt: fullPrompt,
+        size,
+        response_format: 'b64_json',
+      }),
+    };
+  }
 
   if (provider === 'gemini') {
     const parts = [{ text: fullPrompt }];
@@ -245,7 +415,64 @@ export function buildProviderRequest({
   };
 }
 
-async function extractImageBuffer(provider, responseJson, fetchImpl) {
+async function downloadImageUrl(url, fetchImpl, label, secrets = []) {
+  if (url.startsWith('data:')) {
+    const commaIdx = url.indexOf(',');
+    if (commaIdx < 0) throw new Error(`${label} returned malformed data URI`);
+    return Buffer.from(url.slice(commaIdx + 1), 'base64');
+  }
+  const res = await fetchImpl(url);
+  if (!res.ok) {
+    const rawText = await res.text().catch(() => '');
+    const detail = redactSecrets(rawText, secrets).slice(0, 200);
+    throw new Error(`Failed to download ${label} image URL (${res.status})${detail ? `: ${detail}` : ''}`);
+  }
+  return Buffer.from(await res.arrayBuffer());
+}
+
+function extractDataOrUrlFromChatContent(content) {
+  if (typeof content === 'string') {
+    const dataMatch = content.match(/data:image\/[a-zA-Z0-9.+-]+;base64,[A-Za-z0-9+/=\s]+/);
+    if (dataMatch) return dataMatch[0].replace(/\s+/g, '');
+    const mdUrlMatch = content.match(/!\[[^\]]*\]\((https:\/\/[^)\s]+)\)/);
+    if (mdUrlMatch) return mdUrlMatch[1];
+    return '';
+  }
+  if (Array.isArray(content)) {
+    for (const part of content) {
+      if (part?.inlineData?.data || part?.inline_data?.data) {
+        const mime = part.inlineData?.mimeType || part.inline_data?.mime_type || 'image/png';
+        const data = part.inlineData?.data || part.inline_data?.data;
+        return `data:${mime};base64,${data}`;
+      }
+      const imgUrl = typeof part?.image_url === 'string' ? part.image_url : part?.image_url?.url;
+      if (imgUrl) return imgUrl;
+      if (typeof part?.text === 'string') {
+        const nested = extractDataOrUrlFromChatContent(part.text);
+        if (nested) return nested;
+      }
+    }
+  }
+  return '';
+}
+
+export async function extractImageBuffer(provider, responseJson, fetchImpl, secrets = []) {
+  if (provider === 'laozhang') {
+    const item = responseJson?.data?.[0];
+    if (item?.b64_json) return Buffer.from(item.b64_json, 'base64');
+    if (item?.url) return downloadImageUrl(item.url, fetchImpl, 'LaoZhang', secrets);
+
+    const parts = responseJson?.candidates?.[0]?.content?.parts || [];
+    const imgPart = parts.find(p => p.inlineData?.data || p.inline_data?.data);
+    const geminiB64 = imgPart?.inlineData?.data || imgPart?.inline_data?.data;
+    if (geminiB64) return Buffer.from(geminiB64, 'base64');
+
+    const chatRef = extractDataOrUrlFromChatContent(responseJson?.choices?.[0]?.message?.content);
+    if (chatRef) return downloadImageUrl(chatRef, fetchImpl, 'LaoZhang', secrets);
+
+    throw new Error('LaoZhang response did not include b64_json, url, or inlineData image payload');
+  }
+
   if (provider === 'gemini') {
     const parts = responseJson?.candidates?.[0]?.content?.parts || [];
     const imgPart = parts.find(p => p.inlineData?.data || p.inline_data?.data);
@@ -258,9 +485,7 @@ async function extractImageBuffer(provider, responseJson, fetchImpl) {
     const item = responseJson?.data?.[0];
     if (item?.b64_json) return Buffer.from(item.b64_json, 'base64');
     if (item?.url) {
-      const res = await fetchImpl(item.url);
-      if (!res.ok) throw new Error(`Failed to download OpenAI image URL (${res.status})`);
-      return Buffer.from(await res.arrayBuffer());
+      return downloadImageUrl(item.url, fetchImpl, 'OpenAI', secrets);
     }
     throw new Error('OpenAI response did not include b64_json or url');
   }
@@ -269,13 +494,16 @@ async function extractImageBuffer(provider, responseJson, fetchImpl) {
   const imgObj = responseJson?.images?.[0] || responseJson?.image;
   const imgUrl = typeof imgObj === 'string' ? imgObj : imgObj?.url;
   if (!imgUrl) throw new Error('FAL response did not include an output image URL');
-  if (imgUrl.startsWith('data:')) {
-    const b64 = imgUrl.split(',')[1] || '';
-    return Buffer.from(b64, 'base64');
-  }
-  const res = await fetchImpl(imgUrl);
-  if (!res.ok) throw new Error(`Failed to download FAL image URL (${res.status})`);
-  return Buffer.from(await res.arrayBuffer());
+  return downloadImageUrl(imgUrl, fetchImpl, 'FAL', secrets);
+}
+
+function extractGatewayMeta(responseJson) {
+  if (!responseJson || typeof responseJson !== 'object') return null;
+  const responseId = responseJson.id || responseJson.responseId || responseJson.request_id || null;
+  const modelVersion = responseJson.modelVersion || responseJson.model || null;
+  const usage = responseJson.usageMetadata || responseJson.usage || null;
+  if (!responseId && !modelVersion && !usage) return null;
+  return { responseId, modelVersion, usage };
 }
 
 export async function runByokImage(options, runtime = {}) {
@@ -378,16 +606,20 @@ export async function runByokImage(options, runtime = {}) {
     };
   }
 
-  const apiKey = String(env[cfg.envKey] || '').trim();
+  const keyInfo = resolveProviderKeyInfo(provider, env);
+  const apiKey = keyInfo.apiKey;
+  const secrets = collectSecretValues(env, apiKey);
   if (!apiKey) {
+    const missingLabel = cfg.fallbackEnvKey ? `${cfg.envKey} (or ${cfg.fallbackEnvKey})` : cfg.envKey;
     throw new Error(
-      `Missing ${cfg.envKey} for provider "${provider}". Set ${cfg.envKey} in your local environment, or pass --dry-run / --offline-sample for offline testing.`,
+      `Missing ${missingLabel} for provider "${provider}". Set ${missingLabel} in your local environment, or pass --dry-run / --offline-sample for offline testing.`,
     );
   }
   if (typeof fetchImpl !== 'function') {
     throw new Error('Global fetch is unavailable in this Node runtime');
   }
 
+  const effectiveBaseUrl = provider === 'laozhang' ? resolveLaozhangBaseUrl(env, options.baseUrl || '') : '';
   const req = buildProviderRequest({
     provider,
     model,
@@ -398,19 +630,30 @@ export async function runByokImage(options, runtime = {}) {
     referenceMime,
     aspectRatio: options.aspectRatio || '1:1',
     size: options.size || '1024x1024',
+    imageSize: options.imageSize || '',
+    baseUrl: effectiveBaseUrl,
+    endpointMode: options.endpointMode || '',
   });
 
-  const response = await fetchImpl(req.url, {
-    method: req.method,
-    headers: req.headers,
-    body: req.body,
-  });
-  if (!response.ok) {
-    const detail = (await response.text().catch(() => '')).slice(0, 300);
-    throw new Error(`${provider} image API failed (${response.status}): ${detail}`);
+  let imageBuffer;
+  let gatewayMeta = null;
+  try {
+    const response = await fetchImpl(req.url, {
+      method: req.method,
+      headers: req.headers,
+      body: req.body,
+    });
+    if (!response.ok) {
+      const rawText = await response.text().catch(() => '');
+      const detail = redactSecrets(rawText, secrets).slice(0, 300);
+      throw new Error(`${provider} image API failed (${response.status}): ${detail}`);
+    }
+    const json = await response.json();
+    gatewayMeta = extractGatewayMeta(json);
+    imageBuffer = await extractImageBuffer(provider, json, fetchImpl, secrets);
+  } catch (error) {
+    throw new Error(redactSecrets(error?.message || String(error), secrets));
   }
-  const json = await response.json();
-  const imageBuffer = await extractImageBuffer(provider, json, fetchImpl);
   await writeFile(outPath, imageBuffer);
 
   const receipt = {
@@ -419,7 +662,7 @@ export async function runByokImage(options, runtime = {}) {
     mode: 'live',
     provider,
     model,
-    envKeyRequired: cfg.envKey,
+    envKeyRequired: keyInfo.envKey || cfg.envKey,
     fingerprint,
     aspectRatio: options.aspectRatio || '1:1',
     size: options.size || '1024x1024',
@@ -427,6 +670,7 @@ export async function runByokImage(options, runtime = {}) {
     referenceSha256: referenceSha256 || null,
     outputPath: outPath,
     outputBytes: imageBuffer.length,
+    ...(gatewayMeta ? { gatewayMeta } : {}),
     createdAt: new Date().toISOString(),
   };
   await writeFile(receiptPath, JSON.stringify(receipt, null, 2) + '\n', 'utf8');
@@ -439,6 +683,7 @@ export async function runByokImage(options, runtime = {}) {
     model,
     outputPath: outPath,
     receiptPath,
+    ...(gatewayMeta ? { gatewayMeta } : {}),
     receipt,
   };
 }

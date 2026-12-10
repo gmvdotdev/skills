@@ -1,7 +1,7 @@
 {
   "name": "gmv-ecommerce-skills",
-  "version": "1.3.0",
-  "description": "32 MIT-licensed, read-only e-commerce Agent Skills covering store analytics, Shopify Liquid UI, lifecycle email, catalog SEO, shopping feed QA, ops compliance, ad creatives, Amazon A+ modules, studio photography, and promo video reels.",
+  "version": "1.4.0",
+  "description": "33 MIT-licensed, read-only e-commerce Agent Skills covering store analytics, Shopify Liquid UI, lifecycle email, catalog SEO, shopping feed QA, ops compliance, ad creatives, Amazon A+ modules, studio photography, and promo video reels.",
   "author": {
     "name": "GMV",
     "url": "https://gmv.dev"

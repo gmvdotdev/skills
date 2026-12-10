@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "slug": "ai-creator-reaction-hook-video",
+  "skillLicense": "MIT",
+  "skillLicenseFeeUsd": 0,
+  "mode": "live",
+  "archetype": "jaw-drop-discovery",
+  "demoProduct": "sola-serum.png",
+  "currency": "USD",
+  "meteringSource": "GET https://api.laozhang.ai/v1/dashboard/billing/usage (total_usage reported in USD cents, polled before and after each stage)",
+  "generatedAt": "2026-12-10T04:01:25Z",
+  "stages": [
+    {
+      "stage": "stage1_character_sheet",
+      "artifact": "assets/character-sheet.png",
+      "provider": "laozhang",
+      "model": "gemini-3-pro-image",
+      "modelVersion": "gemini-3-pro-image-preview",
+      "requestId": "AaJeFPavdQSX8mYJdooZhA",
+      "usageMetadata": {
+        "promptTokenCount": 482,
+        "candidatesTokenCount": 1120,
+        "thoughtsTokenCount": 120,
+        "totalTokenCount": 1722
+      },
+      "rawOutputBytes": 2620406,
+      "deliveredPngBytes": 3314086,
+      "deliveredResolution": "1920x1288",
+      "startedAt": "2026-12-10T03:52:40.074Z",
+      "completedAt": "2026-12-10T03:52:59.754Z",
+      "durationMs": 19679,
+      "billingUsageBeforeCents": 4228.246,
+      "billingUsageAfterCents": 4237.246,
+      "measuredDeltaCents": 9,
+      "costUsd": 0.09,
+      "pricingMethod": "measured_balance_delta"
+    },
+    {
+      "stage": "stage2_reaction_hook_5s",
+      "artifact": "assets/reaction-hook-5s.mp4",
+      "provider": "laozhang",
+      "model": "gemini-omni-1.2-flash",
+      "operationId": "task_p82EdMdDAizW7IzYWxM3raTIrIem8RdK",
+      "pollCount": 18,
+      "parameters": {
+        "durationSec": 5,
+        "aspectRatio": "9:16",
+        "resolution": "720p"
+      },
+      "rawOutputBytes": 3172789,
+      "deliveredBytes": 1631612,
+      "deliveredResolution": "720x1280",
+      "deliveredDurationSec": 5.1,
+      "audio": {
+        "codec": "aac",
+        "channels": 2,
+        "sampleRateHz": 48000,
+        "meanVolumeDb": -20.4,
+        "maxVolumeDb": -4.0
+      },
+      "startedAt": "2026-12-10T03:56:43.210Z",
+      "completedAt": "2026-12-10T03:58:34.326Z",
+      "durationMs": 111115,
+      "billingUsageBeforeCents": 4267.246,
+      "billingUsageAfterCents": 4297.246,
+      "measuredDeltaCents": 30,
+      "costUsd": 0.3,
+      "pricingMethod": "measured_balance_delta"
+    },
+    {
+      "stage": "stage3_product_broll_5s",
+      "artifact": "assets/full-ad-10s.mp4",
+      "provider": "laozhang",
+      "model": "gemini-omni-1.2-flash",
+      "operationId": "task_NR4mOEc0ZLlVcBF1GHZXFGUfj5OSqDOF",
+      "pollCount": 20,
+      "parameters": {
+        "durationSec": 5,
+        "aspectRatio": "9:16",
+        "resolution": "720p"
+      },
+      "rawOutputBytes": 2448210,
+      "brollNormalizedBytes": 1183723,
+      "stitchedFullAdBytes": 2646199,
+      "hoverPreviewBytes": 1856272,
+      "deliveredResolution": "720x1280",
+      "deliveredDurationSec": 10,
+      "audio": {
+        "codec": "aac",
+        "channels": 2,
+        "sampleRateHz": 48000,
+        "meanVolumeDb": -19.6,
+        "maxVolumeDb": -3.8
+      },
+      "startedAt": "2026-12-10T03:59:14.397Z",
+      "completedAt": "2026-12-10T04:01:17.026Z",
+      "durationMs": 122629,
+      "billingUsageBeforeCents": 4297.246,
+      "billingUsageAfterCents": 4327.246,
+      "measuredDeltaCents": 30,
+      "costUsd": 0.3,
+      "pricingMethod": "measured_balance_delta"
+    }
+  ],
+  "totals": {
+    "pricingMethod": "measured_balance_delta",
+    "hookOnlyTwoStageUsd": 0.39,
+    "fullAdThreeStageUsd": 0.69,
+    "reuseSheetHookOnlyUsd": 0.3,
+    "reuseSheetFullAdUsd": 0.6,
+    "totalRunCostUsd": 0.69,
+    "sessionActualSpendIncludingOneTransientPollRetryUsd": 0.99,
+    "sessionBudgetCapUsd": 1.0,
+    "sessionRetryNote": "One Stage 2 attempt incurred $0.30 (4237.246 -> 4267.246 cents) before a transient GET socket reset during polling; adding GET-only retry recovery completed the retried Stage 2 and Stage 3 cleanly within the $1.00 session ceiling."
+  }
+}

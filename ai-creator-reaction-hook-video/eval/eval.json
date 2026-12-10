@@ -1,0 +1,74 @@
+{
+  "slug": "ai-creator-reaction-hook-video",
+  "archetype": "visual-promo-video",
+  "entrypoint": "scripts/create.mjs",
+  "requiresByok": true,
+  "requiresVideoByok": true,
+  "sidekickSupported": false,
+  "visualNiches": [
+    "beauty-skincare",
+    "supplements",
+    "tech-gadgets",
+    "home-living"
+  ],
+  "adAngle": "social-proof",
+  "specBadges": [
+    "byok-image-api",
+    "byok-video",
+    "tiktok-safe-zone",
+    "label-fidelity"
+  ],
+  "generatesWith": [
+    "Standard SKILL.md",
+    "MP4 Video Export"
+  ],
+  "demoProduct": "sola-serum.png",
+  "coverFit": "cover",
+  "createArgs": [
+    "--dry-run"
+  ],
+  "cover": {
+    "ratio": "16:10",
+    "file": "cover.webp",
+    "width": 1200,
+    "height": 750,
+    "dpr": 1
+  },
+  "ratios": [
+    {
+      "ratio": "9:16",
+      "label": "Vertical 9:16 · 10s Stitched Creator Reaction Ad (TikTok / Reels)",
+      "file": "hover.mp4",
+      "width": 720,
+      "height": 1280,
+      "safeZone": "tiktok-9x16"
+    }
+  ],
+  "video": {
+    "file": "hover.mp4",
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "durationSec": 10,
+    "coverTimeSec": 0.8,
+    "safeZone": "tiktok-9x16"
+  },
+  "layoutGuard": {
+    "enabled": false,
+    "autoFit": false
+  },
+  "summaryMetrics": [
+    {
+      "label": "Creator consistency",
+      "value": "Reusable 3x2 6-panel studio turnaround sheet locked across ads"
+    },
+    {
+      "label": "Video deliverables",
+      "value": "5s selfie reaction hook + 10s stitched product ad with stereo audio"
+    },
+    {
+      "label": "Cost transparency",
+      "value": "100% Free MIT skill with auditable cost-receipt.json per run"
+    }
+  ]
+}

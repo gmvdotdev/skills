@@ -1,11 +1,11 @@
 # GMV Open Agent Skills
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/gmvdotdev/skills/blob/main/LICENSE)
-[![Active Skills](https://img.shields.io/badge/Active_Skills-32-10B981.svg)](https://gmv.dev/skills)
-[![Offline $0 Skills](https://img.shields.io/badge/Offline_%240-20_Skills-635BFF.svg)](#skill-catalog-32-active-mit-skills)
+[![Active Skills](https://img.shields.io/badge/Active_Skills-33-10B981.svg)](https://gmv.dev/skills)
+[![Offline $0 Skills](https://img.shields.io/badge/Offline_%240-20_Skills-635BFF.svg)](#skill-catalog-33-active-mit-skills)
 [![GMV MCP](https://img.shields.io/badge/MCP-mcp.gmv.dev-111827.svg)](https://gmv.dev/mcp)
 
-**32 production-tested, MIT-licensed ecommerce Agent Skills** built and maintained by **[gmv.dev](https://gmv.dev/skills)** — covering store analytics, paid media ROAS audits, Shopify Liquid UI, lifecycle email, catalog SEO & Shopping feeds, ops/compliance, static ad creatives, Amazon A+ modules, studio product photography, and vertical promo video reels.
+**33 production-tested, MIT-licensed ecommerce Agent Skills** built and maintained by **[gmv.dev](https://gmv.dev/skills)** — covering store analytics, paid media ROAS audits, Shopify Liquid UI, lifecycle email, catalog SEO & Shopping feeds, ops/compliance, static ad creatives, Amazon A+ modules, studio product photography, and vertical promo video reels.
 
 Every skill is standalone, strictly read-only on live store data (zero mutation calls), and bundles a Node.js executable, de-identified sample assets, host setup docs, and an automated evaluation contract.
 
@@ -44,17 +44,17 @@ npx skills add gmvdotdev/skills --skill sales-profit-health-audit
 | | [Lifecycle Email](#lifecycle-email-2) | 2 | Offline `$0` (Node.js) · 2 Sidekick Prompt Edition |
 | | [SEO & Catalog Feeds](#seo--catalog-feeds-2) | 2 | Offline `$0` (Node.js) · 1 Sidekick Prompt Edition |
 | | [Ops & Compliance](#ops--compliance-2) | 2 | Offline `$0` (Node.js) · 1 Sidekick Prompt Edition |
-| **Visual Skills Store** (`21`) | [Ad Creative](#ad-creative-6) | 6 | Offline `$0` local render (Playwright HTML → PNG/WebP) |
+| **Visual Skills Store** (`22`) | [Ad Creative](#ad-creative-6) | 6 | Offline `$0` local render (Playwright HTML → PNG/WebP) |
 | | [Listing & Amazon A+](#listing--amazon-a-2) | 2 | Offline `$0` local render (Playwright HTML → PNG/WebP) |
 | | [Product Studio Photography](#product-studio-photography-7) | 7 | 1 Offline `$0` + 6 BYOK Image API (`--dry-run` preview) |
-| | [Promo Video Reels](#promo-video-reels-6) | 6 | 6 BYOK Video API (offline preview + `--clip` mode) |
-| **Total Active** | **All 9 categories** | **32** | **20 Offline `$0` · 6 BYOK Image · 6 BYOK Video** |
+| | [Promo Video Reels](#promo-video-reels-7) | 7 | 7 BYOK Video API (offline preview + `--clip` mode) |
+| **Total Active** | **All 9 categories** | **33** | **20 Offline `$0` · 6 BYOK Image · 7 BYOK Video** |
 
 *Platform shorthand used below: **All 5** = Shopify, Amazon, Etsy, TikTok Shop, WooCommerce.*
 
 ---
 
-## Skill Catalog (32 Active MIT Skills)
+## Skill Catalog (33 Active MIT Skills)
 
 ### Store Ops (11 Skills)
 
@@ -98,7 +98,7 @@ Deterministic local Node.js runners for store audits, paid media ROAS analysis, 
 
 ---
 
-### Visual Skills Store (21 Skills)
+### Visual Skills Store (22 Skills)
 
 Creative automation built around **real product pixel preservation** (`label-fidelity`), automated `layout-guard` overflow/collision checks, and TikTok 9:16 safe-zone verification.
 
@@ -138,7 +138,7 @@ Pixel-exact marketplace modules rendered **100% locally (`$0`)** with automated 
 | [Sensory Texture Studio Shot](sensory-texture-studio-shot/SKILL.md) | `sensory-texture-studio-shot`<br>`npx skills add gmvdotdev/skills --skill sensory-texture-studio-shot` | BYOK Image API (Gemini / OpenAI / FAL) + offline preview | All 5 | Sculpted cream smears on sunlit travertine in `1:1` (`1080×1080`) & `4:5` (`1080×1350`) + `prompt-pack.json` | [gmv.dev/tools/sensory-texture-studio-shot](https://gmv.dev/tools/sensory-texture-studio-shot) |
 | [Brutalist Concrete Studio Shot](brutalist-concrete-studio-shot/SKILL.md) | `brutalist-concrete-studio-shot`<br>`npx skills add gmvdotdev/skills --skill brutalist-concrete-studio-shot` | BYOK Image API (Gemini / OpenAI / FAL) + offline preview | All 5 | Raw architectural concrete plinth with diagonal window shadows in `1:1` (`1080×1080`) & `4:5` (`1080×1350`) + `prompt-pack.json` | [gmv.dev/tools/brutalist-concrete-studio-shot](https://gmv.dev/tools/brutalist-concrete-studio-shot) |
 
-#### Promo Video Reels (6)
+#### Promo Video Reels (7)
 
 Image-to-video skills using **BYOK Video APIs** (`LAOZHANG_API_KEY` / `VIDEO_API_KEY`, `GEMINI_API_KEY`, `FAL_KEY`, `HEYGEN_API_KEY`, or `OPENAI_API_KEY`) to turn a single product photo into a **10-second vertical `9:16` (`720×1280`, 24 fps) MP4** with stereo AAC audio, `16:10` `cover.webp`, `poster.webp`, `storyboard.json`, and `prompt-pack.json`. Also supports offline sample preview and packaging your own raw phone clip via `--clip`.
 
@@ -150,6 +150,7 @@ Image-to-video skills using **BYOK Video APIs** (`LAOZHANG_API_KEY` / `VIDEO_API
 | [ASMR Sensory Unboxing Video](asmr-sensory-unboxing-video/SKILL.md) | `asmr-sensory-unboxing-video`<br>`npx skills add gmvdotdev/skills --skill asmr-sensory-unboxing-video` | BYOK Video API (offline preview + `--clip`) | All 5 | 10s `9:16` `720×1280` ASMR unboxing & macro texture MP4 with stereo foley audio, `cover.webp`, `poster.webp`, `storyboard.json` | [gmv.dev/tools/asmr-sensory-unboxing-video](https://gmv.dev/tools/asmr-sensory-unboxing-video) |
 | [Before & After UGC Split Video](before-after-ugc-split-video/SKILL.md) | `before-after-ugc-split-video`<br>`npx skills add gmvdotdev/skills --skill before-after-ugc-split-video` | BYOK Video API (offline preview + `--clip`) | All 5 | 10s `9:16` `720×1280` before-to-after UGC transformation MP4 with stereo voice audio & captions, `cover.webp`, `poster.webp`, `storyboard.json` | [gmv.dev/tools/before-after-ugc-split-video](https://gmv.dev/tools/before-after-ugc-split-video) |
 | [Founder Story Hook Video](founder-story-hook-video/SKILL.md) | `founder-story-hook-video`<br>`npx skills add gmvdotdev/skills --skill founder-story-hook-video` | BYOK Video API (offline preview + `--clip`) | All 5 | 10s `9:16` `720×1280` sunlit workshop founder origin-story MP4 with stereo voiceover & captions, `cover.webp`, `poster.webp`, `storyboard.json` | [gmv.dev/tools/founder-story-hook-video](https://gmv.dev/tools/founder-story-hook-video) |
+| [AI Creator Reaction Hook Video](ai-creator-reaction-hook-video/SKILL.md) | `ai-creator-reaction-hook-video`<br>`npx skills add gmvdotdev/skills --skill ai-creator-reaction-hook-video` | BYOK Image + Video API (offline preview + `--clip` / `--sheet`) | All 5 | Reusable 6-panel `character-sheet.png`, 5s selfie reaction hook (`reaction-hook-5s.mp4`) & 10s stitched `9:16` `720×1280` DTC ad (`full-ad-10s.mp4`, `hover.mp4`) with stereo audio, captions & `cost-receipt.json` | [gmv.dev/tools/ai-creator-reaction-hook-video](https://gmv.dev/tools/ai-creator-reaction-hook-video) |
 
 ---
 
@@ -176,7 +177,7 @@ Image-to-video skills using **BYOK Video APIs** (`LAOZHANG_API_KEY` / `VIDEO_API
 
 - `sales-profit-health-audit` · `inventory-abc-reorder-planner` · `meta-google-ads-roas-audit` · `pdp-bundle-cross-sell-builder` · `checkout-trust-urgency-kit` · `abandoned-cart-lifecycle-kit` · `vip-winback-rfm-campaign` · `catalog-seo-rich-snippets-audit` · `wismo-returns-support-playbook`
 
-Copy the prompt into Shopify Sidekick and replace the `{{placeholder}}` inputs for a read-only response in chat (no local scripts, calculated file export, or browser previews). `google-meta-shopping-feed-qa`, `chargeback-fraud-evidence-kit`, and all 21 Visual Skills require a local agent host.
+Copy the prompt into Shopify Sidekick and replace the `{{placeholder}}` inputs for a read-only response in chat (no local scripts, calculated file export, or browser previews). `google-meta-shopping-feed-qa`, `chargeback-fraud-evidence-kit`, and all 22 Visual Skills require a local agent host.
 
 ---
 
@@ -207,7 +208,7 @@ Offline browser rendering uses Python 3 + `playwright` with Chromium (`python3 -
 
 ## Deprecated Legacy Skills (4 Archived Directories)
 
-The following **4 legacy V0.5 HTML/CSS motion reel directories** were retired (`status: "archived"` in GMV) and replaced by the 6 image-to-video BYOK skills in [Promo Video Reels](#promo-video-reels-6). They remain retained locally for historical reference and are **excluded from active `gmvdotdev/skills` sync and the 32-skill count**:
+The following **4 legacy V0.5 HTML/CSS motion reel directories** were retired (`status: "archived"` in GMV) and replaced by the 7 image-to-video BYOK skills in [Promo Video Reels](#promo-video-reels-7). They remain retained locally for historical reference and are **excluded from active `gmvdotdev/skills` sync and the 33-skill count**:
 
 - `product-3d-launch-reel` — Legacy HTML 3D spotlight launch reel *(replaced by V0.6 Promo Video Reels)*
 - `ugc-review-wall-video` — Legacy HTML 3D review wall reel *(replaced by `ugc-talking-head-pitch-video`)*
@@ -229,4 +230,4 @@ Contributions, bug reports, and new read-only ecommerce skills are welcome:
 
 ## License
 
-All 32 active official skills in this repository are released under the **MIT License**. See each skill's `SKILL.md` frontmatter and `references/third-party-notices.md` (for visual skills) for per-package license notices.
+All 33 active official skills in this repository are released under the **MIT License**. See each skill's `SKILL.md` frontmatter and `references/third-party-notices.md` (for visual skills) for per-package license notices.

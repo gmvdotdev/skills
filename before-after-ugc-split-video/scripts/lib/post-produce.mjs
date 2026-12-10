@@ -77,6 +77,16 @@ function runFfmpeg(ffmpegPath, args, label, timeout = 180_000) {
   return res;
 }
 
+const cfrFlagByBin = new Map();
+function getCfrOutputArgs(ffmpegPath) {
+  if (!cfrFlagByBin.has(ffmpegPath)) {
+    const res = spawnSync(ffmpegPath, ['-hide_banner', '-h', 'long'], { encoding: 'utf8', timeout: 5000 });
+    const helpText = `${res.stdout || ''}\n${res.stderr || ''}`;
+    cfrFlagByBin.set(ffmpegPath, /-fps_mode\b/.test(helpText) ? '-fps_mode' : '-vsync');
+  }
+  return [cfrFlagByBin.get(ffmpegPath), 'cfr'];
+}
+
 function parseFrameRate(rawRate) {
   if (!rawRate || typeof rawRate !== 'string') return 0;
   const parts = rawRate.split('/');
@@ -122,8 +132,30 @@ export async function probeVideoMetadata(mp4Path) {
     throw new Error(`No video stream found in ${resolved}`);
   }
   const audioStream = streams.find(s => s.codec_type === 'audio');
-  const rawDuration = Number(parsed?.format?.duration ?? videoStream.duration ?? 0);
+  const rawFormatDuration = Number(parsed?.format?.duration);
+  const rawVideoDuration = Number(videoStream.duration);
+  const rawAudioDuration = audioStream ? Number(audioStream.duration) : NaN;
+  const rFps = parseFrameRate(videoStream.r_frame_rate);
+  const avgFps = parseFrameRate(videoStream.avg_frame_rate);
+  const nbFrames = Number(videoStream.nb_frames) || 0;
+  const computedVideoDuration =
+    Number.isFinite(rawVideoDuration) && rawVideoDuration > 0
+      ? rawVideoDuration
+      : nbFrames > 0 && (avgFps || rFps) > 0
+        ? nbFrames / (avgFps || rFps)
+        : Number.isFinite(rawFormatDuration) && rawFormatDuration > 0
+          ? rawFormatDuration
+          : 0;
+  const rawDuration = Number.isFinite(rawFormatDuration) && rawFormatDuration > 0
+    ? rawFormatDuration
+    : computedVideoDuration;
   const durationSec = Number.isFinite(rawDuration) ? Math.round(rawDuration * 1000) / 1000 : 0;
+  const videoDurationSec = Number.isFinite(computedVideoDuration)
+    ? Math.round(computedVideoDuration * 1_000_000) / 1_000_000
+    : 0;
+  const audioDurationSec = Number.isFinite(rawAudioDuration)
+    ? Math.round(rawAudioDuration * 1_000_000) / 1_000_000
+    : 0;
 
   return {
     width: Number(videoStream.width) || 0,
@@ -131,8 +163,13 @@ export async function probeVideoMetadata(mp4Path) {
     codec: String(videoStream.codec_name || ''),
     pixFmt: String(videoStream.pix_fmt || ''),
     durationSec,
+    videoDurationSec,
+    audioDurationSec,
+    nbFrames,
     bytes: info.size,
-    fps: parseFrameRate(videoStream.avg_frame_rate || videoStream.r_frame_rate),
+    fps: avgFps || rFps,
+    rFps,
+    avgFps,
     hasAudio: Boolean(audioStream),
     audioCodec: audioStream ? String(audioStream.codec_name || '') : null,
     audioChannels: audioStream ? (Number(audioStream.channels) || 0) : 0,
@@ -429,11 +466,14 @@ export async function postProduceVideo({
 
   const hasEndCard = Boolean(resolvedEndCard && Number(endCardDurationSec) > 0);
   const endDur = hasEndCard ? Number(endCardDurationSec) : 0;
+  const targetFps = Math.max(1, Number(fps) || 30);
+  const timescale = Math.max(1000, Math.round(targetFps * 1000));
+  const cfrArgs = getCfrOutputArgs(ffmpeg.path);
 
   // Build FFmpeg command for master.mp4
   const masterInputs = ['-i', resolvedRaw];
   const filterSteps = [
-    `[0:v]scale=${masterWidth}:${masterHeight}:force_original_aspect_ratio=increase,crop=${masterWidth}:${masterHeight},fps=${fps},setsar=1,setpts=PTS-STARTPTS,format=yuv420p[v0]`,
+    `[0:v]fps=${targetFps},scale=${masterWidth}:${masterHeight}:force_original_aspect_ratio=increase,crop=${masterWidth}:${masterHeight},setsar=1,setpts=PTS-STARTPTS,format=yuv420p[v0]`,
   ];
 
   let currentVideoLabel = 'v0';
@@ -455,33 +495,41 @@ export async function postProduceVideo({
   let mapAudioArgs = ['-an'];
 
   if (hasEndCard) {
+    const mainVideoSec = rawMeta.videoDurationSec || rawMeta.durationSec || 1;
+    const mainFrames = Math.max(1, Math.floor(mainVideoSec * targetFps + 1e-3));
+    const exactMainSec = (mainFrames / targetFps).toFixed(6);
+    const endFrames = Math.max(1, Math.round(endDur * targetFps));
+    const exactEndSec = (endFrames / targetFps).toFixed(6);
+
     const endInputIdx = nextInputIdx++;
     masterInputs.push(
       '-loop', '1',
-      '-framerate', String(fps),
-      '-t', formatFilterNumber(endDur),
+      '-framerate', String(targetFps),
+      '-t', exactEndSec,
       '-i', resolvedEndCard,
     );
     filterSteps.push(
-      `[${endInputIdx}:v]scale=${masterWidth}:${masterHeight}:force_original_aspect_ratio=increase,crop=${masterWidth}:${masterHeight},fps=${fps},setsar=1,setpts=PTS-STARTPTS,format=yuv420p[endv]`,
+      `[${endInputIdx}:v]fps=${targetFps},scale=${masterWidth}:${masterHeight}:force_original_aspect_ratio=increase,crop=${masterWidth}:${masterHeight},setsar=1,tpad=stop_mode=clone:stop_duration=0.1,trim=end_frame=${endFrames},setpts=PTS-STARTPTS,format=yuv420p[endv]`,
     );
     filterSteps.push(
-      `[${currentVideoLabel}]setpts=PTS-STARTPTS,fps=${fps},setsar=1,format=yuv420p[mainv]`,
+      `[${currentVideoLabel}]fps=${targetFps},setsar=1,tpad=stop_mode=clone:stop_duration=0.1,trim=end_frame=${mainFrames},setpts=PTS-STARTPTS,format=yuv420p[mainv]`,
     );
 
     if (rawMeta.hasAudio) {
+      const mainSamples = Math.max(1, Math.round((mainFrames / targetFps) * 48000));
+      const endSamples = Math.max(1, Math.round((endFrames / targetFps) * 48000));
       filterSteps.push(
-        '[0:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,asetpts=PTS-STARTPTS[maina]',
+        `[0:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,apad,atrim=end_sample=${mainSamples},asetpts=N/SR/TB[maina]`,
       );
       filterSteps.push(
-        `anullsrc=r=48000:cl=stereo,atrim=0:${formatFilterNumber(endDur)},asetpts=PTS-STARTPTS[enda]`,
+        `anullsrc=r=48000:cl=stereo,atrim=end_sample=${endSamples},asetpts=N/SR/TB[enda]`,
       );
       filterSteps.push('[mainv][maina][endv][enda]concat=n=2:v=1:a=1[vcat][afinal]');
-      filterSteps.push('[vcat]format=yuv420p[vfinal]');
+      filterSteps.push(`[vcat]fps=${targetFps},setpts=PTS-STARTPTS,format=yuv420p[vfinal]`);
       currentVideoLabel = 'vfinal';
       mapAudioArgs = ['-map', '[afinal]', '-c:a', 'aac', '-b:a', '96k', '-ar', '48000', '-ac', '2'];
     } else {
-      filterSteps.push('[mainv][endv]concat=n=2:v=1:a=0,format=yuv420p[vfinal]');
+      filterSteps.push(`[mainv][endv]concat=n=2:v=1:a=0,fps=${targetFps},setpts=PTS-STARTPTS,format=yuv420p[vfinal]`);
       currentVideoLabel = 'vfinal';
     }
   } else if (rawMeta.hasAudio) {
@@ -498,6 +546,9 @@ export async function postProduceVideo({
     '-preset', 'medium',
     '-crf', String(masterCrf),
     '-pix_fmt', 'yuv420p',
+    ...cfrArgs,
+    '-r', String(targetFps),
+    '-video_track_timescale', String(timescale),
     '-movflags', '+faststart',
     masterPath,
   ];
@@ -527,12 +578,15 @@ export async function postProduceVideo({
       [
         '-y',
         '-i', masterPath,
-        '-vf', `scale=${previewWidth}:${previewHeight}:force_original_aspect_ratio=increase,crop=${previewWidth}:${previewHeight},fps=${fps},setsar=1`,
+        '-vf', `fps=${targetFps},scale=${previewWidth}:${previewHeight}:force_original_aspect_ratio=increase,crop=${previewWidth}:${previewHeight},setsar=1,setpts=PTS-STARTPTS`,
         ...hoverAudioArgs,
         '-c:v', 'libx264',
         '-preset', 'medium',
         '-crf', String(crf),
         '-pix_fmt', 'yuv420p',
+        ...cfrArgs,
+        '-r', String(targetFps),
+        '-video_track_timescale', String(timescale),
         '-movflags', '+faststart',
         hoverPath,
       ],
@@ -559,7 +613,7 @@ export async function postProduceVideo({
       [
         '-y',
         '-i', masterPath,
-        '-vf', `scale=${previewWidth}:${previewHeight}:force_original_aspect_ratio=increase,crop=${previewWidth}:${previewHeight},fps=${fps},setsar=1`,
+        '-vf', `fps=${targetFps},scale=${previewWidth}:${previewHeight}:force_original_aspect_ratio=increase,crop=${previewWidth}:${previewHeight},setsar=1,setpts=PTS-STARTPTS`,
         ...fallbackAudioArgs,
         '-c:v', 'libx264',
         '-preset', 'medium',
@@ -567,6 +621,9 @@ export async function postProduceVideo({
         '-maxrate', `${targetKbps}k`,
         '-bufsize', `${targetKbps * 2}k`,
         '-pix_fmt', 'yuv420p',
+        ...cfrArgs,
+        '-r', String(targetFps),
+        '-video_track_timescale', String(timescale),
         '-movflags', '+faststart',
         hoverPath,
       ],
@@ -614,5 +671,119 @@ export async function postProduceVideo({
     qaStrip,
     captionCount: validOverlays.length,
     hasEndCard,
+  };
+}
+
+export async function stitchVideoClips({
+  clipPaths = [],
+  outPath,
+  width = 720,
+  height = 1280,
+  fps = 24,
+  crf = 20,
+  audioBitrate = '128k',
+  normalizeLoudness = true,
+  maxBytes = null,
+} = {}) {
+  if (!Array.isArray(clipPaths) || clipPaths.length === 0) {
+    throw new Error('stitchVideoClips requires at least one clip path');
+  }
+  if (!outPath) {
+    throw new Error('outPath is required for stitchVideoClips');
+  }
+
+  const resolvedClips = clipPaths.map(p => resolve(p));
+  const resolvedOut = resolve(outPath);
+  const ffmpeg = requireFfmpegBin();
+  const metas = await Promise.all(resolvedClips.map(p => probeVideoMetadata(p)));
+
+  await mkdir(dirname(resolvedOut), { recursive: true });
+
+  const targetFps = Math.max(1, Number(fps) || 24);
+  const timescale = Math.max(1000, Math.round(targetFps * 1000));
+  const cfrArgs = getCfrOutputArgs(ffmpeg.path);
+
+  const inputArgs = [];
+  const filterSteps = [];
+  const concatInputs = [];
+
+  for (let i = 0; i < resolvedClips.length; i++) {
+    inputArgs.push('-i', resolvedClips[i]);
+    const meta = metas[i];
+    const rawVideoSec = meta.videoDurationSec || meta.durationSec || 5;
+    const clipFrames = Math.max(1, Math.floor(rawVideoSec * targetFps + 1e-3));
+    const exactClipVideoSec = clipFrames / targetFps;
+    const exactSamples = Math.max(1, Math.round(exactClipVideoSec * 48000));
+
+    filterSteps.push(
+      `[${i}:v]fps=${targetFps},scale=${width}:${height}:force_original_aspect_ratio=increase:flags=lanczos,crop=${width}:${height},setsar=1,tpad=stop_mode=clone:stop_duration=0.1,trim=end_frame=${clipFrames},setpts=PTS-STARTPTS,format=yuv420p[v${i}]`,
+    );
+    if (meta.hasAudio) {
+      const loudnormStep = normalizeLoudness ? ',loudnorm=I=-16:TP=-1.5:LRA=11' : '';
+      filterSteps.push(
+        `[${i}:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo${loudnormStep},aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,apad,atrim=end_sample=${exactSamples},asetpts=N/SR/TB[a${i}]`,
+      );
+    } else {
+      filterSteps.push(
+        `anullsrc=r=48000:cl=stereo,atrim=end_sample=${exactSamples},asetpts=N/SR/TB[a${i}]`,
+      );
+    }
+    concatInputs.push(`[v${i}][a${i}]`);
+  }
+
+  if (resolvedClips.length === 1) {
+    filterSteps.push('[v0]setpts=PTS-STARTPTS,format=yuv420p[vfinal]');
+    filterSteps.push('[a0]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo,asetpts=PTS-STARTPTS[afinal]');
+  } else {
+    filterSteps.push(`${concatInputs.join('')}concat=n=${resolvedClips.length}:v=1:a=1[vcat][acat]`);
+    filterSteps.push(`[vcat]fps=${targetFps},setpts=PTS-STARTPTS,format=yuv420p[vfinal]`);
+    filterSteps.push('[acat]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,asetpts=PTS-STARTPTS[afinal]');
+  }
+
+  const crfSteps = maxBytes
+    ? [crf, crf + 3, crf + 6, crf + 10, 36]
+        .map(v => Math.min(44, Math.max(16, Math.round(v))))
+        .filter((v, idx, arr) => arr.indexOf(v) === idx)
+    : [Math.min(44, Math.max(16, Math.round(crf)))];
+
+  let outMeta = null;
+  let usedCrf = crfSteps[0];
+
+  for (const stepCrf of crfSteps) {
+    usedCrf = stepCrf;
+    runFfmpeg(
+      ffmpeg.path,
+      [
+        '-y',
+        ...inputArgs,
+        '-filter_complex', filterSteps.join(';'),
+        '-map', '[vfinal]',
+        '-map', '[afinal]',
+        '-c:v', 'libx264',
+        '-preset', 'medium',
+        '-crf', String(stepCrf),
+        '-pix_fmt', 'yuv420p',
+        ...cfrArgs,
+        '-r', String(targetFps),
+        '-video_track_timescale', String(timescale),
+        '-c:a', 'aac',
+        '-b:a', String(audioBitrate),
+        '-ar', '48000',
+        '-ac', '2',
+        '-movflags', '+faststart',
+        resolvedOut,
+      ],
+      `stitch-clips(crf=${stepCrf})`,
+      180_000,
+    );
+    outMeta = await probeVideoMetadata(resolvedOut);
+    if (!maxBytes || outMeta.bytes <= maxBytes) break;
+  }
+
+  return {
+    path: resolvedOut,
+    ...outMeta,
+    clipCount: resolvedClips.length,
+    crf: usedCrf,
   };
 }

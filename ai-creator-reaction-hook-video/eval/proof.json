@@ -1,0 +1,60 @@
+{
+  "slug": "ai-creator-reaction-hook-video",
+  "archetype": "visual-promo-video",
+  "testedAt": "2026-12-10T04:22:18.791Z",
+  "runnerHost": "Local Node.js CLI",
+  "runnerRuntime": "Node.js v24.22.1",
+  "durationMs": 2882.026,
+  "dataSource": "demo-products/sola-serum.png",
+  "assertionsPassed": 8,
+  "assertionsTotal": 8,
+  "sidekickSupported": false,
+  "summaryMetrics": [
+    {
+      "label": "Creator consistency",
+      "value": "Reusable 3x2 6-panel studio turnaround sheet locked across ads"
+    },
+    {
+      "label": "Video deliverables",
+      "value": "5s selfie reaction hook + 10s stitched product ad with stereo audio"
+    },
+    {
+      "label": "Cost transparency",
+      "value": "100% Free MIT skill with auditable cost-receipt.json per run"
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "cover",
+      "title": "Cover preview",
+      "viewport": "16:10",
+      "src": "/api/skill-media/ai-creator-reaction-hook-video/cover.webp",
+      "width": 1200,
+      "height": 750
+    },
+    {
+      "kind": "video",
+      "title": "Promo video",
+      "viewport": "720x1280",
+      "src": "/api/skill-media/ai-creator-reaction-hook-video/hover.mp4",
+      "width": 720,
+      "height": 1280
+    }
+  ],
+  "outputFiles": [
+    "captions.srt",
+    "character-sheet.png",
+    "character-sheet.receipt.json",
+    "cost-receipt.json",
+    "cover.webp",
+    "full-ad-10s.mp4",
+    "hover.mp4",
+    "master.mp4",
+    "poster.webp",
+    "prompt-pack.json",
+    "qa-strip.png",
+    "reaction-hook-5s.mp4",
+    "storyboard.json",
+    "video-receipt.json"
+  ]
+}
