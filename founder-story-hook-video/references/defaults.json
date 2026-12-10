@@ -1,0 +1,20 @@
+{
+  "slug": "founder-story-hook-video",
+  "style": "talking-head-pitch",
+  "brand": "KINETIC",
+  "productName": "Aero-24 Vacuum Insulated Thermal Bottle",
+  "hook": "We went through nineteen prototypes because every steel bottle ruined my morning coffee.",
+  "benefit": "That metallic aftertaste drove me crazy, so we lined ours with pure ceramic.",
+  "cta": "Try KINETIC risk-free—tap below to pick your color.",
+  "price": "$44",
+  "emotionArc": "candid founder frustration -> workshop breakthrough pride -> warm trustworthy invitation",
+  "durationSec": 10,
+  "aspect": "9:16",
+  "resolution": "720p",
+  "fps": 24,
+  "coverTimeSec": 4.5,
+  "accent": "#2F6F5E",
+  "defaultProvider": "laozhang",
+  "defaultModel": "gemini-omni-1.2-flash",
+  "productVisualAnchor": "Keep the exact matte powder-coated forest-green KINETIC Aero-24 thermal bottle from the uploaded reference image verbatim: deep matte forest-green cylindrical body, crisp bold white uppercase 'KINETIC' wordmark centered cleanly on the front, subtle lower seam line, and matte black twist-off loop handle cap. Zero warped typography or altered colors."
+}

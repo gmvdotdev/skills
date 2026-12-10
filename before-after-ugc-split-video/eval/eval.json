@@ -1,0 +1,71 @@
+{
+  "slug": "before-after-ugc-split-video",
+  "archetype": "visual-promo-video",
+  "entrypoint": "scripts/create.mjs",
+  "requiresVideoByok": true,
+  "sidekickSupported": false,
+  "visualNiches": [
+    "tech-gadgets",
+    "home-living",
+    "beauty-skincare"
+  ],
+  "adAngle": "before-after",
+  "specBadges": [
+    "byok-video",
+    "tiktok-safe-zone",
+    "label-fidelity"
+  ],
+  "generatesWith": [
+    "Standard SKILL.md",
+    "MP4 Video Export"
+  ],
+  "demoProduct": "lumen-light.png",
+  "coverFit": "cover",
+  "createArgs": [
+    "--dry-run"
+  ],
+  "cover": {
+    "ratio": "16:10",
+    "file": "cover.webp",
+    "width": 1200,
+    "height": 750,
+    "dpr": 1
+  },
+  "ratios": [
+    {
+      "ratio": "9:16",
+      "label": "Vertical 9:16 · 10s MP4 (TikTok / Reels)",
+      "file": "hover.mp4",
+      "width": 720,
+      "height": 1280,
+      "safeZone": "tiktok-9x16"
+    }
+  ],
+  "video": {
+    "file": "hover.mp4",
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "durationSec": 10,
+    "coverTimeSec": 4.5,
+    "safeZone": "tiktok-9x16"
+  },
+  "layoutGuard": {
+    "enabled": false,
+    "autoFit": false
+  },
+  "summaryMetrics": [
+    {
+      "label": "Video output",
+      "value": "10s vertical 9:16 MP4 with stereo voice audio"
+    },
+    {
+      "label": "Visual contrast",
+      "value": "4-beat before-to-after reveal with anchored product fidelity"
+    },
+    {
+      "label": "Video generation",
+      "value": "Your own LaoZhang, Gemini, or FAL key + built-in sample preview"
+    }
+  ]
+}

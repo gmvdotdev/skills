@@ -1,0 +1,51 @@
+{
+  "style": "pov-problem-magic",
+  "durationSec": 10,
+  "aspect": "9:16",
+  "shots": [
+    {
+      "id": "shot-1",
+      "role": "hook",
+      "startSec": 0,
+      "endSec": 2.4,
+      "camera": "Vertical 9:16 handheld creator smartphone shot at desk eye level, slight authentic framing motion",
+      "lighting": "Dim home-office room lit only by harsh cold blue laptop screen glare casting unflattering dark shadows across the face",
+      "emotion": "Candid relatable frustration, squinting slightly at laptop webcam",
+      "voiceover": "This is what my client calls and product videos looked like last week.",
+      "visual": "Relatable creator in a clean dark charcoal crewneck sits at a modern minimalist desk in a dim room lit only by harsh cold blue laptop glare, squinting awkwardly at the webcam while speaking directly into the smartphone camera. The sleek brushed-aluminum LUMEN Halo Pro desk key light sits switched off right beside the laptop."
+    },
+    {
+      "id": "shot-2",
+      "role": "emotion_peak",
+      "startSec": 2.4,
+      "endSec": 5.0,
+      "camera": "Continuous vertical 9:16 creator shot staying locked on the creator and desk setup during the instant lighting reveal",
+      "lighting": "Instant dramatic switch from harsh cold blue glare to luminous warm 3800K CRI 98+ cinema studio glow transforming skin tone, eye catchlights, and warm room ambiance",
+      "emotion": "Immediate relief turning into an amazed, confident smile",
+      "voiceover": "Then I switched on the LUMEN Halo Pro.",
+      "visual": "Creator taps on the sleek brushed-aluminum LUMEN Halo Pro desk key light right beside their laptop; the ultra-thin rectangular diffuser lights up immediately with warm golden-white softbox light, instantly transforming the creator's skin tone and entire desk ambiance into cinema-grade studio lighting."
+    },
+    {
+      "id": "shot-3",
+      "role": "product_hero",
+      "startSec": 5.0,
+      "endSec": 7.8,
+      "camera": "Crisp smooth push-in close-up framing the glowing LUMEN Halo Pro desk key light cleanly in the upper-middle TikTok safe zone with warm soft bokeh behind",
+      "lighting": "Rich warm edge-lit softbox diffusion from the ultra-thin silver aluminum panel with clean highlight across the circular base",
+      "emotion": "Authentic product design pride and unmistakable build quality",
+      "voiceover": "Zero harsh glare, soft dual-layer diffusion, and true studio lighting in seconds.",
+      "visual": "Crisp close-up of the ultra-thin brushed-silver aluminum LUMEN Halo Pro diffuser glowing warmly on the desk beside the laptop, with its slender silver stem, tilted rectangular light head, and crisp engraved 'LUMEN' wordmark on the circular silver base clearly legible in the upper-middle TikTok safe zone."
+    },
+    {
+      "id": "shot-4",
+      "role": "cta",
+      "startSec": 7.8,
+      "endSec": 10.0,
+      "camera": "Warm direct-to-lens vertical 9:16 medium close-up keeping creator and glowing LUMEN key light balanced in the upper-center safe frame",
+      "lighting": "Flattering golden CRI 98+ studio illumination with natural skin tones and inviting desk depth",
+      "emotion": "Warm genuine creator endorsement",
+      "voiceover": "Upgrade your desk setup today—tap below to see LUMEN.",
+      "visual": "Creator smiles warmly into the camera in flattering golden studio light beside the glowing brushed-aluminum LUMEN Halo Pro on the desk, keeping the bottom and right TikTok UI zones completely clear."
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "style": "talking-head-pitch",
+  "durationSec": 10,
+  "aspect": "9:16",
+  "shots": [
+    {
+      "id": "shot-1",
+      "role": "hook",
+      "startSec": 0,
+      "endSec": 2.5,
+      "camera": "Vertical 9:16 handheld eye-level smartphone framing inside a sunlit industrial design workshop, slight authentic handheld motion",
+      "lighting": "Warm natural side window daylight streaming across a wooden workbench with design sketches and prototype cylinders softly out of focus behind",
+      "emotion": "Earnest, passionate founder candor leaning slightly toward camera",
+      "voiceover": "We went through nineteen prototypes because every steel bottle ruined my morning coffee.",
+      "visual": "Authentic DTC founder in a relaxed neutral overshirt stands in a sunlit design workshop/studio leaning toward the smartphone camera while holding the matte forest-green KINETIC thermal bottle with its bold white 'KINETIC' wordmark facing the lens."
+    },
+    {
+      "id": "shot-2",
+      "role": "emotion_peak",
+      "startSec": 2.5,
+      "endSec": 5.2,
+      "camera": "Intimate medium close-up handheld 9:16 shot with natural movement as the founder gestures and tilts the bottle cleanly toward the lens",
+      "lighting": "Rich warm morning window light catching natural expressions, matte forest-green powder-coat texture, and crisp white lettering",
+      "emotion": "Relatable coffee-lover frustration turning into genuine engineering pride",
+      "voiceover": "That metallic aftertaste drove me crazy, so we lined ours with pure ceramic.",
+      "visual": "Founder tilts the matte forest-green KINETIC bottle cleanly toward the lens while gesturing naturally in warm window light, speaking enthusiastically about lining the inside with pure ceramic."
+    },
+    {
+      "id": "shot-3",
+      "role": "product_hero",
+      "startSec": 5.2,
+      "endSec": 7.8,
+      "camera": "Crisp upper-middle safe-zone hero shot locking focus on the matte green KINETIC bottle held steadily in hand with soft sunlit workshop bokeh behind",
+      "lighting": "Clean angled natural daylight keeping the matte black loop cap, forest-green finish, and crisp white KINETIC wordmark completely sharp and glare-free",
+      "emotion": "Confident craftsmanship trust",
+      "voiceover": "Twenty-four hours ice cold, twelve hours hot, and zero metallic taste.",
+      "visual": "Crisp hero close-up of the matte forest-green KINETIC thermal bottle with its matte black loop cap held steadily in the founder's hand inside the upper-middle TikTok safe zone, with the bold white 'KINETIC' logo completely crisp and unobstructed."
+    },
+    {
+      "id": "shot-4",
+      "role": "cta",
+      "startSec": 7.8,
+      "endSec": 10.0,
+      "camera": "Warm direct-to-lens vertical 9:16 medium close-up finishing on an unscripted friendly toast",
+      "lighting": "Balanced golden workshop window light with flattering skin tones and airy studio depth",
+      "emotion": "Sincere founder-to-customer invitation",
+      "voiceover": "Try KINETIC risk-free—tap below to pick your color.",
+      "visual": "Founder smiles genuinely and raises the matte forest-green KINETIC bottle slightly in a friendly toast with the white 'KINETIC' wordmark clearly facing camera, leaving the bottom and right TikTok UI zones completely clear."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "slug": "founder-story-hook-video",
+  "archetype": "visual-promo-video",
+  "testedAt": "2026-12-09T23:55:51.645Z",
+  "runnerHost": "Local Node.js CLI",
+  "runnerRuntime": "Node.js v24.22.1",
+  "durationMs": 3261.592,
+  "dataSource": "demo-products/kinetic-bottle.png",
+  "assertionsPassed": 8,
+  "assertionsTotal": 8,
+  "sidekickSupported": false,
+  "summaryMetrics": [
+    {
+      "label": "Video output",
+      "value": "10s vertical 9:16 MP4 with stereo founder voiceover"
+    },
+    {
+      "label": "Label fidelity",
+      "value": "Product silhouette and wordmark anchored across all 4 story beats"
+    },
+    {
+      "label": "Video generation",
+      "value": "Your own LaoZhang, Gemini, or FAL key + built-in sample preview"
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "cover",
+      "title": "Cover preview",
+      "viewport": "16:10",
+      "src": "/api/skill-media/founder-story-hook-video/cover.webp",
+      "width": 1200,
+      "height": 750
+    },
+    {
+      "kind": "video",
+      "title": "Promo video",
+      "viewport": "720x1280",
+      "src": "/api/skill-media/founder-story-hook-video/hover.mp4",
+      "width": 720,
+      "height": 1280
+    }
+  ],
+  "outputFiles": [
+    "captions.srt",
+    "cover.webp",
+    "hover.mp4",
+    "master.mp4",
+    "poster.webp",
+    "prompt-pack.json",
+    "qa-strip.png",
+    "storyboard.json",
+    "video-receipt.json"
+  ]
+}

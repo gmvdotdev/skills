@@ -1,0 +1,20 @@
+{
+  "slug": "before-after-ugc-split-video",
+  "style": "pov-problem-magic",
+  "brand": "LUMEN",
+  "productName": "Halo Pro Bi-Color Creator Key Light",
+  "hook": "This is what my client calls and product videos looked like last week.",
+  "benefit": "Then I switched on the LUMEN Halo Pro.",
+  "cta": "Upgrade your desk setup today—tap below to see LUMEN.",
+  "price": "$129",
+  "emotionArc": "harsh dim webcam frustration -> instant warm studio-glow revelation -> proud creator recommendation",
+  "durationSec": 10,
+  "aspect": "9:16",
+  "resolution": "720p",
+  "fps": 24,
+  "coverTimeSec": 4.5,
+  "accent": "#F59E0B",
+  "defaultProvider": "laozhang",
+  "defaultModel": "gemini-omni-1.2-flash",
+  "productVisualAnchor": "Keep the exact brushed-aluminum LUMEN Halo Pro desktop key light from the uploaded reference image verbatim: circular brushed-silver weighted base with crisp engraved 'LUMEN' wordmark on the front bevel, slender silver vertical stem, ultra-thin tilted rectangular brushed-aluminum light panel head glowing with warm creamy soft-diffused light, and braided charcoal power cord exiting the rear of the base. Zero warped geometry or garbled text."
+}

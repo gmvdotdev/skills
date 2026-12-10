@@ -1,0 +1,55 @@
+{
+  "slug": "before-after-ugc-split-video",
+  "archetype": "visual-promo-video",
+  "testedAt": "2026-12-09T23:55:48.276Z",
+  "runnerHost": "Local Node.js CLI",
+  "runnerRuntime": "Node.js v24.22.1",
+  "durationMs": 2794.899,
+  "dataSource": "demo-products/lumen-light.png",
+  "assertionsPassed": 8,
+  "assertionsTotal": 8,
+  "sidekickSupported": false,
+  "summaryMetrics": [
+    {
+      "label": "Video output",
+      "value": "10s vertical 9:16 MP4 with stereo voice audio"
+    },
+    {
+      "label": "Visual contrast",
+      "value": "4-beat before-to-after reveal with anchored product fidelity"
+    },
+    {
+      "label": "Video generation",
+      "value": "Your own LaoZhang, Gemini, or FAL key + built-in sample preview"
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "cover",
+      "title": "Cover preview",
+      "viewport": "16:10",
+      "src": "/api/skill-media/before-after-ugc-split-video/cover.webp",
+      "width": 1200,
+      "height": 750
+    },
+    {
+      "kind": "video",
+      "title": "Promo video",
+      "viewport": "720x1280",
+      "src": "/api/skill-media/before-after-ugc-split-video/hover.mp4",
+      "width": 720,
+      "height": 1280
+    }
+  ],
+  "outputFiles": [
+    "captions.srt",
+    "cover.webp",
+    "hover.mp4",
+    "master.mp4",
+    "poster.webp",
+    "prompt-pack.json",
+    "qa-strip.png",
+    "storyboard.json",
+    "video-receipt.json"
+  ]
+}
