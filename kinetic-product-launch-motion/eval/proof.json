@@ -1,0 +1,58 @@
+{
+  "slug": "kinetic-product-launch-motion",
+  "archetype": "visual-promo-video",
+  "testedAt": "2026-12-10T16:31:10.945Z",
+  "runnerHost": "Local Node.js CLI",
+  "runnerRuntime": "Node.js v24.22.1",
+  "durationMs": 3884.931,
+  "dataSource": "demo-products/aura-headphones.png",
+  "assertionsPassed": 8,
+  "assertionsTotal": 8,
+  "sidekickSupported": false,
+  "summaryMetrics": [
+    {
+      "label": "Hybrid motion",
+      "value": "10s stereo studio cinema + 4 beat-synced kinetic typography beats"
+    },
+    {
+      "label": "Zero-typo pricing",
+      "value": "Crisp TikTok-safe-zone spec callouts and launch price card ($189 vs $249)"
+    },
+    {
+      "label": "Dual-mode workflow",
+      "value": "Live video API generation or $0 offline compositing onto any studio clip"
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "cover",
+      "title": "Cover preview",
+      "viewport": "16:10",
+      "src": "/api/skill-media/kinetic-product-launch-motion/cover.webp",
+      "width": 1200,
+      "height": 750
+    },
+    {
+      "kind": "video",
+      "title": "Promo video",
+      "viewport": "720x1280",
+      "src": "/api/skill-media/kinetic-product-launch-motion/hover.mp4",
+      "width": 720,
+      "height": 1280
+    }
+  ],
+  "outputFiles": [
+    "captions.srt",
+    "cover.webp",
+    "hover.mp4",
+    "manifest.json",
+    "master.mp4",
+    "overlays",
+    "poster.webp",
+    "prompt-pack.json",
+    "prompt.txt",
+    "qa-strip.png",
+    "storyboard.json",
+    "video-receipt.json"
+  ]
+}

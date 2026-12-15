@@ -1,0 +1,209 @@
+{
+  "slug": "kinetic-price-drop-motion",
+  "archetype": "visual-promo-video",
+  "entrypoint": "scripts/create.mjs",
+  "requiresVideoByok": true,
+  "sidekickSupported": false,
+  "visualNiches": [
+    "home-living",
+    "food-drink",
+    "tech-gadgets",
+    "beauty-skincare"
+  ],
+  "adAngle": "offer-urgency",
+  "specBadges": [
+    "byok-video",
+    "tiktok-safe-zone",
+    "label-fidelity",
+    "zero-api-cost"
+  ],
+  "generatesWith": [
+    "Standard SKILL.md",
+    "MP4 Video Export"
+  ],
+  "demoProduct": "kova-espresso.png",
+  "coverFit": "cover",
+  "createArgs": [
+    "--dry-run"
+  ],
+  "cover": {
+    "ratio": "16:10",
+    "file": "cover.webp",
+    "width": 1200,
+    "height": 750,
+    "dpr": 1
+  },
+  "ratios": [
+    {
+      "ratio": "9:16",
+      "label": "Vertical 9:16 · 10s flash-sale video",
+      "file": "hover.mp4",
+      "width": 720,
+      "height": 1280,
+      "safeZone": "tiktok-9x16"
+    }
+  ],
+  "video": {
+    "file": "hover.mp4",
+    "width": 720,
+    "height": 1280,
+    "safeZone": "tiktok-9x16",
+    "fps": 24,
+    "durationSec": 10,
+    "coverTimeSec": 3.4
+  },
+  "layoutGuard": {
+    "enabled": true,
+    "autoFit": true
+  },
+  "assertions": [
+    {
+      "id": "dry-run-mode",
+      "file": "manifest.json",
+      "kind": "json",
+      "path": "mode",
+      "equals": "dry-run"
+    },
+    {
+      "id": "no-live-submissions",
+      "file": "manifest.json",
+      "kind": "json",
+      "path": "generationSubmissions",
+      "equals": 0
+    },
+    {
+      "id": "four-cards",
+      "file": "manifest.json",
+      "kind": "jsonLength",
+      "path": "overlays",
+      "equals": 4
+    },
+    {
+      "id": "sample-cards-protected",
+      "file": "manifest.json",
+      "kind": "json",
+      "path": "antiDoubleOverlayApplied",
+      "equals": true
+    },
+    {
+      "id": "preview-video",
+      "file": "hover.mp4",
+      "kind": "video",
+      "codec": "h264",
+      "pixFmt": "yuv420p",
+      "width": 720,
+      "height": 1280,
+      "fps": 24,
+      "durationSec": 10,
+      "frames": 240,
+      "audioCodec": "aac",
+      "audioChannels": 2,
+      "audioSampleRate": 48000,
+      "maxBytes": 2500000
+    },
+    {
+      "id": "landscape-cover",
+      "file": "cover.webp",
+      "kind": "image",
+      "width": 1200,
+      "height": 750,
+      "format": "webp",
+      "maxBytes": 120000
+    },
+    {
+      "id": "vertical-poster",
+      "file": "poster.webp",
+      "kind": "image",
+      "width": 720,
+      "height": 1280,
+      "format": "webp",
+      "maxBytes": 120000
+    },
+    {
+      "id": "qa-strip",
+      "file": "qa-strip.png",
+      "kind": "image",
+      "format": "png"
+    },
+    {
+      "id": "offer-captions",
+      "file": "captions.srt",
+      "kind": "contains",
+      "equals": "CODE: BREW100 · SHOP NOW"
+    },
+    {
+      "id": "transparent-beat-1",
+      "file": "overlays/beat-1.png",
+      "kind": "image",
+      "width": 720,
+      "height": 1280,
+      "format": "png",
+      "alpha": true,
+      "safeInsets": {
+        "left": 52,
+        "right": 128,
+        "top": 116,
+        "bottom": 272
+      }
+    },
+    {
+      "id": "transparent-beat-2",
+      "file": "overlays/beat-2.png",
+      "kind": "image",
+      "width": 720,
+      "height": 1280,
+      "format": "png",
+      "alpha": true,
+      "safeInsets": {
+        "left": 52,
+        "right": 128,
+        "top": 116,
+        "bottom": 272
+      }
+    },
+    {
+      "id": "transparent-beat-3",
+      "file": "overlays/beat-3.png",
+      "kind": "image",
+      "width": 720,
+      "height": 1280,
+      "format": "png",
+      "alpha": true,
+      "safeInsets": {
+        "left": 52,
+        "right": 128,
+        "top": 116,
+        "bottom": 272
+      }
+    },
+    {
+      "id": "transparent-beat-4",
+      "file": "overlays/beat-4.png",
+      "kind": "image",
+      "width": 720,
+      "height": 1280,
+      "format": "png",
+      "alpha": true,
+      "safeInsets": {
+        "left": 52,
+        "right": 128,
+        "top": 116,
+        "bottom": 272
+      }
+    }
+  ],
+  "summaryMetrics": [
+    {
+      "label": "Flash sale",
+      "value": "Four timed cards for the offer, price drop, perks, and deadline"
+    },
+    {
+      "label": "Demo price",
+      "value": "$349 to $249 · Save $100"
+    },
+    {
+      "label": "Footage options",
+      "value": "Generate with your video key or edit local footage for $0"
+    }
+  ]
+}

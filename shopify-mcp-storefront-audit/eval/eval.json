@@ -1,0 +1,465 @@
+{
+  "slug": "shopify-mcp-storefront-audit",
+  "archetype": "storefront-ui",
+  "sidekickSupported": true,
+  "input": {
+    "file": "assets/sample-storefront-snapshot.json",
+    "records": "products",
+    "minimumRecords": 12
+  },
+  "outputFiles": [
+    "mcp-readiness-report.json",
+    "agent-fix-backlog.csv",
+    "dashboard.html"
+  ],
+  "assertions": [
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "overallScore",
+      "equals": 75.92
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "grade",
+      "equals": "C"
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "readinessTier",
+      "equals": "Needs attention"
+    },
+    {
+      "kind": "jsonLength",
+      "file": "mcp-readiness-report.json",
+      "path": "pillarScores",
+      "equals": 5
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "pillarScores.0.score",
+      "equals": 21
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "pillarScores.0.maxPoints",
+      "equals": 25
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "pillarScores.1.score",
+      "equals": 19.58
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "pillarScores.1.maxPoints",
+      "equals": 25
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "pillarScores.2.score",
+      "equals": 15
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "pillarScores.2.maxPoints",
+      "equals": 20
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "pillarScores.3.score",
+      "equals": 11
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "pillarScores.3.maxPoints",
+      "equals": 15
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "pillarScores.4.score",
+      "equals": 9.34
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "pillarScores.4.maxPoints",
+      "equals": 15
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "pillarScores.1.checks.7.earnedPoints",
+      "equals": 1
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "mcpEvidence.legacy.endpointMatches",
+      "equals": true
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "mcpEvidence.legacy.capabilities",
+      "equals": {
+        "search_shop_catalog": false,
+        "search_shop_policies_and_faqs": true,
+        "get_product_details": false
+      }
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "mcpEvidence.current.endpointMatches",
+      "equals": true
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "mcpEvidence.current.capabilities.ask_business",
+      "equals": false
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "mcpEvidence.policyCoverage",
+      "equals": {
+        "shipping": true,
+        "returns": true,
+        "faq": false,
+        "contact": true
+      }
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "mcpEvidence.canonicalConsistent",
+      "equals": true
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "trustEvidence.freeShippingThresholdCents",
+      "equals": "7500"
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "trustEvidence.shippingDisclosed",
+      "equals": false
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "trustEvidence.returnWindowDays",
+      "equals": 30
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "catalogMetrics.sampledSkus",
+      "equals": 12
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "catalogMetrics.schemaComplete",
+      "equals": 2
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "catalogMetrics.schemaGaps.returnPolicy",
+      "equals": 4
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "catalogMetrics.schemaGaps.gtin",
+      "equals": 3
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "catalogMetrics.schemaGaps.shippingDetails",
+      "equals": 5
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "catalogMetrics.variantGaps",
+      "equals": 2
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "catalogMetrics.inventoryGaps",
+      "equals": 4
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "catalogMetrics.altTextGaps",
+      "equals": 3
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "catalogMetrics.priceConflicts",
+      "equals": 4
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "catalogItems.0.priceStatus",
+      "equals": "price_mismatch"
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "catalogItems.9.priceStatus",
+      "equals": "expired_offer"
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "catalogItems.10.priceStatus",
+      "equals": "invalid_compare_at"
+    },
+    {
+      "kind": "jsonLength",
+      "file": "mcp-readiness-report.json",
+      "path": "crawlerMatrix",
+      "equals": 6
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "crawlerMatrix.0.status",
+      "equals": "allowed"
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "crawlerMatrix.1.source",
+      "equals": "wildcard"
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "crawlerMatrix.2.status",
+      "equals": "blocked"
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "crawlerMatrix.2.pathChecks.0.matchingRule",
+      "equals": "Disallow: /"
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "crawlerMatrix.3.status",
+      "equals": "partial"
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "crawlerMatrix.3.blockedPaths",
+      "equals": [
+        "/products/cold-brew-filters"
+      ]
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "crawlerMatrix.3.pathChecks.4.matchingRule",
+      "equals": "Allow: /products/pour-over-filters$"
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "crawlerMatrix.4.searchPoints",
+      "equals": 0
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "crawlerMatrix.5.status",
+      "equals": "allowed"
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "discoveryEvidence.sitemapPresent",
+      "equals": true
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "discoveryEvidence.sitemapDeclared",
+      "equals": true
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "discoveryEvidence.llmsReady",
+      "equals": false
+    },
+    {
+      "kind": "jsonLength",
+      "file": "mcp-readiness-report.json",
+      "path": "criticalBlockers",
+      "equals": 3
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "criticalBlockers.0.id",
+      "equals": "PerplexityBot"
+    },
+    {
+      "kind": "json",
+      "file": "mcp-readiness-report.json",
+      "path": "quickWins.0.id",
+      "equals": "policy_faq"
+    },
+    {
+      "kind": "jsonLength",
+      "file": "mcp-readiness-report.json",
+      "path": "findings",
+      "equals": 20
+    },
+    {
+      "kind": "delimitedRows",
+      "file": "agent-fix-backlog.csv",
+      "equals": 20
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "agent-fix-backlog.csv",
+      "row": 0,
+      "column": "priority",
+      "equals": "P0"
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "agent-fix-backlog.csv",
+      "row": 0,
+      "column": "expected_points_gain",
+      "equals": "3.00"
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "agent-fix-backlog.csv",
+      "row": 4,
+      "column": "owner_surface",
+      "equals": "Storefront integration"
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "agent-fix-backlog.csv",
+      "row": 12,
+      "column": "affected_scope",
+      "equals": "'+ Insulated Travel Tumbler, 16 oz · NB-TMB-16 | NORDIC BREW STARTER SET · NB-GFT-01"
+    },
+    {
+      "kind": "contains",
+      "file": "dashboard.html",
+      "equals": "Content-Security-Policy"
+    },
+    {
+      "kind": "contains",
+      "file": "dashboard.html",
+      "equals": "AI crawler permissions"
+    },
+    {
+      "kind": "contains",
+      "file": "dashboard.html",
+      "equals": "SKU schema gaps"
+    }
+  ],
+  "summaryMetrics": [
+    {
+      "label": "Readiness score",
+      "file": "mcp-readiness-report.json",
+      "path": "overallScore",
+      "format": "percent"
+    },
+    {
+      "label": "Readiness grade",
+      "file": "mcp-readiness-report.json",
+      "path": "grade"
+    },
+    {
+      "label": "Sampled SKUs",
+      "file": "mcp-readiness-report.json",
+      "path": "catalogMetrics.sampledSkus"
+    },
+    {
+      "label": "Price conflicts",
+      "file": "mcp-readiness-report.json",
+      "path": "catalogMetrics.priceConflicts"
+    }
+  ],
+  "screenshot": {
+    "file": "dashboard.html",
+    "title": "Shopify MCP storefront audit",
+    "viewports": [
+      {
+        "viewport": "desktop",
+        "width": 1280,
+        "height": 800
+      },
+      {
+        "viewport": "mobile",
+        "width": 390,
+        "height": 844
+      }
+    ],
+    "checks": [
+      {
+        "selector": "h1",
+        "action": "text",
+        "equals": "Shopify MCP storefront audit"
+      },
+      {
+        "selector": ".ring-label strong",
+        "action": "text",
+        "equals": "75.92"
+      },
+      {
+        "selector": ".pillar-row",
+        "action": "count",
+        "equals": 5
+      },
+      {
+        "selector": "#blocker-title",
+        "action": "visible",
+        "equals": true
+      },
+      {
+        "selector": ".crawler-table tbody tr",
+        "action": "count",
+        "equals": 6
+      },
+      {
+        "selector": ".sku-table tbody tr",
+        "action": "count",
+        "equals": 12
+      }
+    ]
+  }
+}

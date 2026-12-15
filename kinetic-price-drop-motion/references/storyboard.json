@@ -1,0 +1,53 @@
+{
+  "style": "asmr-unboxing",
+  "emotionArc": "Anticipation, price reveal, proof of value, limited-time invitation",
+  "safeZonePx720x1280": { "left": 52, "right": 128, "top": 116, "bottom": 272 },
+  "overlayBeats": [
+    { "id": "beat-1", "role": "flash_drop", "startSec": 0.35, "endSec": 2.55, "placement": "top" },
+    { "id": "beat-2", "role": "price_reveal", "startSec": 2.75, "endSec": 5.25, "placement": "top" },
+    { "id": "beat-3", "role": "proof_and_perks", "startSec": 5.45, "endSec": 7.55, "placement": "top" },
+    { "id": "beat-4", "role": "countdown_and_code", "startSec": 7.75, "endSec": 9.90, "placement": "top" }
+  ],
+  "shots": [
+    {
+      "id": "shot-1",
+      "role": "hook",
+      "startSec": 0,
+      "endSec": 2.7,
+      "camera": "Open on an already lit three-quarter hero angle and start a slow, steady orbit.",
+      "lighting": "Warm copper rim light outlines the machine against a softly lit espresso-brown studio.",
+      "emotion": "Quiet anticipation",
+      "visual": "The matte-black and brushed-steel machine is centered on a dark countertop. A small ceramic demitasse waits under the spout, and the pump begins to hum."
+    },
+    {
+      "id": "shot-2",
+      "role": "emotion_peak",
+      "startSec": 2.7,
+      "endSec": 5.4,
+      "camera": "Ease a little closer while keeping the whole appliance and cup legible.",
+      "lighting": "Warm side light catches the golden pour and the brushed-steel edges.",
+      "emotion": "A satisfying reveal",
+      "visual": "A continuous ribbon of rich espresso and golden crema pours into the cup. The extraction has a tactile pump pulse and a soft liquid patter."
+    },
+    {
+      "id": "shot-3",
+      "role": "product_hero",
+      "startSec": 5.4,
+      "endSec": 7.7,
+      "camera": "Continue the shallow orbit across the front controls and group head.",
+      "lighting": "Amber backlight catches gentle steam without hiding the machine.",
+      "emotion": "Confidence in the craftsmanship",
+      "visual": "Crema settles while a delicate ribbon of steam rises and the extraction tapers to a few audible drops."
+    },
+    {
+      "id": "shot-4",
+      "role": "cta",
+      "startSec": 7.7,
+      "endSec": 10,
+      "camera": "Settle into a steady three-quarter hero angle in the same continuous take.",
+      "lighting": "Hold the warm edge light and clean, dark space around the silhouette.",
+      "emotion": "A composed close",
+      "visual": "Keep the machine and fresh espresso in clear view as the pump falls quiet and the room tone continues."
+    }
+  ]
+}

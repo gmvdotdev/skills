@@ -1,0 +1,36 @@
+{
+  "shots": [
+    {
+      "id": "problem", "role": "hook", "startSec": 0, "endSec": 2.4,
+      "camera": "Tight handheld opening already in motion",
+      "lighting": "Cool side light",
+      "emotion": "Worn out",
+      "visual": "Show the everyday snag described by the narrator mid-task. Stop on the gesture that gives away the frustration.",
+      "demoVisual": "A young adult designer in a blue shirt at a cluttered desk stops typing, rubs her tired eyes over a laptop and slumps among sticky notes."
+    },
+    {
+      "id": "agitate", "role": "emotion_peak", "startSec": 2.4, "endSec": 5,
+      "camera": "Quick cut closer to the hands and reaction",
+      "lighting": "Same cool light",
+      "emotion": "Fed up",
+      "visual": "Show the cost of repeating the old workaround. The same person tries again, pauses and pushes it away.",
+      "demoVisual": "She grimaces at the artificial aftertaste of a sip of dark fizzy soda, taps jittery fingers and slides the plain glass out of frame."
+    },
+    {
+      "id": "solve", "role": "product_hero", "startSec": 5, "endSec": 7.8,
+      "camera": "Hard cut to a steady front close-up with a slow push in",
+      "lighting": "Warm real sunlight grazing the surface",
+      "emotion": "Relief",
+      "visual": "Reveal the reference product for the first time. Demonstrate the narrator’s solution in one plausible action with the front clearly visible.",
+      "demoVisual": "Reveal the ice-cold upright MORA can nestled in glistening crushed ice. Ice clinks and settles around the base while condensation beads roll down the can. Hold the exact front label in sharp focus."
+    },
+    {
+      "id": "proof-cta", "role": "cta", "startSec": 7.8, "endSec": 10,
+      "camera": "Settle on a steady product close-up through the last frame",
+      "lighting": "Clean window light",
+      "emotion": "Quiet confidence",
+      "visual": "Return to the task with the friction removed. Hold the product clearly in the foreground and show one observable detail supporting the offer.",
+      "demoVisual": "Same green can upright, front-facing on the tidy sunlit desk next to a sparkling glass with ice. The designer works calmly in soft focus behind it. Keep MORA tack sharp."
+    }
+  ]
+}

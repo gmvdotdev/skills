@@ -1,0 +1,54 @@
+{
+  "slug": "ecommerce-schema-jsonld-audit",
+  "archetype": "storefront-ui",
+  "testedAt": "2026-12-12T16:24:14.466Z",
+  "runnerHost": "Local Node.js CLI",
+  "runnerRuntime": "Node.js v24.22.1 · Playwright 1.58.0 · Chromium 158.0.8127.108",
+  "durationMs": 35.074,
+  "dataSource": "assets/sample-schema-catalog.json",
+  "assertionsPassed": 82,
+  "assertionsTotal": 82,
+  "sidekickSupported": true,
+  "summaryMetrics": [
+    {
+      "label": "Catalog score",
+      "value": 70.8
+    },
+    {
+      "label": "Both checks passed",
+      "value": "30%"
+    },
+    {
+      "label": "Product pages",
+      "value": 10
+    },
+    {
+      "label": "Draft patches",
+      "value": 8
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "screenshot",
+      "title": "Product schema audit",
+      "viewport": "desktop",
+      "src": "/proofs/ecommerce-schema-jsonld-audit/desktop.png",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "kind": "screenshot",
+      "title": "Product schema audit",
+      "viewport": "mobile",
+      "src": "/proofs/ecommerce-schema-jsonld-audit/mobile.png",
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "outputFiles": [
+    "schema-audit.json",
+    "schema-patches.json",
+    "schema-fix-backlog.csv",
+    "dashboard.html"
+  ]
+}

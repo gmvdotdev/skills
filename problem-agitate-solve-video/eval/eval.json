@@ -1,0 +1,37 @@
+{
+  "slug": "problem-agitate-solve-video",
+  "archetype": "visual-promo-video",
+  "entrypoint": "scripts/create.mjs",
+  "requiresVideoByok": true,
+  "sidekickSupported": false,
+  "visualNiches": ["food-drink", "supplements", "beauty-skincare", "home-living"],
+  "adAngle": "problem-solution",
+  "specBadges": ["byok-video", "tiktok-safe-zone", "label-fidelity"],
+  "generatesWith": ["Standard SKILL.md", "MP4 Video Export"],
+  "demoProduct": "mora-drink.png",
+  "coverFit": "cover",
+  "createArgs": ["--dry-run"],
+  "cover": { "ratio": "16:10", "file": "cover.webp", "width": 1200, "height": 750, "dpr": 1 },
+  "ratios": [
+    { "ratio": "9:16", "label": "Vertical 9:16 · TikTok, Meta Reels and YouTube Shorts", "file": "hover.mp4", "width": 720, "height": 1280, "safeZone": "tiktok-9x16" }
+  ],
+  "video": { "file": "hover.mp4", "width": 720, "height": 1280, "fps": 24, "durationSec": 10, "coverTimeSec": 6, "safeZone": "tiktok-9x16" },
+  "layoutGuard": { "enabled": false, "autoFit": false },
+  "summaryMetrics": [
+    { "label": "Video", "value": "10 seconds of vertical footage with stereo sound" },
+    { "label": "Story", "value": "Show the problem, the failed fix, the solution and the offer" },
+    { "label": "Captions", "value": "Four timed cues with room for mobile controls" }
+  ],
+  "assertions": [
+    { "kind": "exists", "file": "manifest.json" },
+    { "kind": "exists", "file": "master.mp4" },
+    { "kind": "exists", "file": "hover.mp4" },
+    { "kind": "exists", "file": "cover.webp" },
+    { "kind": "exists", "file": "poster.webp" },
+    { "kind": "exists", "file": "qa-strip.png" },
+    { "kind": "exists", "file": "captions.srt" },
+    { "kind": "exists", "file": "storyboard.json" },
+    { "kind": "exists", "file": "prompt-pack.json" },
+    { "kind": "exists", "file": "video-receipt.json" }
+  ]
+}

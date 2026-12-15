@@ -1,0 +1,532 @@
+{
+  "slug": "ecommerce-schema-jsonld-audit",
+  "archetype": "storefront-ui",
+  "sidekickSupported": true,
+  "input": {
+    "file": "assets/sample-schema-catalog.json",
+    "records": "records",
+    "minimumRecords": 12
+  },
+  "outputFiles": [
+    "schema-audit.json",
+    "schema-patches.json",
+    "schema-fix-backlog.csv",
+    "dashboard.html"
+  ],
+  "assertions": [
+    {
+      "kind": "json",
+      "file": "schema-audit.json",
+      "path": "summary.totalPages",
+      "equals": 10
+    },
+    {
+      "kind": "json",
+      "file": "schema-audit.json",
+      "path": "summary.score",
+      "equals": 70.8
+    },
+    {
+      "kind": "json",
+      "file": "schema-audit.json",
+      "path": "summary.grade",
+      "equals": "C"
+    },
+    {
+      "kind": "json",
+      "file": "schema-audit.json",
+      "path": "summary.complete",
+      "equals": 2
+    },
+    {
+      "kind": "json",
+      "file": "schema-audit.json",
+      "path": "summary.duplicatePages",
+      "equals": 2
+    },
+    {
+      "kind": "json",
+      "file": "schema-audit.json",
+      "path": "summary.antiSpamPages",
+      "equals": 2
+    },
+    {
+      "kind": "json",
+      "file": "schema-audit.json",
+      "path": "summary.patchCount",
+      "equals": 8
+    },
+    {
+      "kind": "json",
+      "file": "schema-audit.json",
+      "path": "richResultEligibility",
+      "equals": {
+        "merchantListing": 3,
+        "productSnippet": 4,
+        "both": 3,
+        "rate": 30
+      }
+    },
+    {
+      "kind": "json",
+      "file": "schema-audit.json",
+      "path": "pillarAverages",
+      "equals": {
+        "identity": 17.3,
+        "pricing": 17.4,
+        "returns": 7.2,
+        "shipping": 7.2,
+        "reviews": 13.1,
+        "hygiene": 8.6
+      }
+    },
+    {
+      "kind": "jsonLength",
+      "file": "schema-audit.json",
+      "path": "pages",
+      "equals": 10
+    },
+    {
+      "kind": "json",
+      "file": "schema-audit.json",
+      "path": "pages.0.score",
+      "equals": 100
+    },
+    {
+      "kind": "json",
+      "file": "schema-audit.json",
+      "path": "pages.0.errors",
+      "equals": []
+    },
+    {
+      "kind": "json",
+      "file": "schema-audit.json",
+      "path": "pages.0.pillars.shipping",
+      "equals": 18
+    },
+    {
+      "kind": "json",
+      "file": "schema-audit.json",
+      "path": "pages.1.pillars.shipping",
+      "equals": 18
+    },
+    {
+      "kind": "json",
+      "file": "schema-audit.json",
+      "path": "pages.1.score",
+      "equals": 100
+    },
+    {
+      "kind": "json",
+      "file": "schema-audit.json",
+      "path": "pages.2.pillars.returns",
+      "equals": 0
+    },
+    {
+      "kind": "json",
+      "file": "schema-audit.json",
+      "path": "pages.2.pillars.shipping",
+      "equals": 0
+    },
+    {
+      "kind": "json",
+      "file": "schema-audit.json",
+      "path": "pages.2.richResultEligibility.both",
+      "equals": true
+    },
+    {
+      "kind": "json",
+      "file": "schema-audit.json",
+      "path": "pages.3.errors.0.code",
+      "equals": "AVAILABILITY"
+    },
+    {
+      "kind": "json",
+      "file": "schema-audit.json",
+      "path": "pages.3.richResultEligibility.productSnippet",
+      "equals": true
+    },
+    {
+      "kind": "json",
+      "file": "schema-audit.json",
+      "path": "pages.3.richResultEligibility.merchantListing",
+      "equals": false
+    },
+    {
+      "kind": "json",
+      "file": "schema-audit.json",
+      "path": "pages.4.errors.0.code",
+      "equals": "CURRENCY"
+    },
+    {
+      "kind": "json",
+      "file": "schema-audit.json",
+      "path": "pages.4.errors.1.code",
+      "equals": "VALID_UNTIL"
+    },
+    {
+      "kind": "json",
+      "file": "schema-audit.json",
+      "path": "pages.5.errors.0.code",
+      "equals": "CONFLICTING_PRODUCT"
+    },
+    {
+      "kind": "json",
+      "file": "schema-audit.json",
+      "path": "pages.5.errors.3.code",
+      "equals": "PRICE_MISMATCH"
+    },
+    {
+      "kind": "json",
+      "file": "schema-audit.json",
+      "path": "pages.5.duplicateBlocks.0.conflicting",
+      "equals": true
+    },
+    {
+      "kind": "json",
+      "file": "schema-audit.json",
+      "path": "pages.6.duplicateBlocks.0.conflicting",
+      "equals": true
+    },
+    {
+      "kind": "json",
+      "file": "schema-audit.json",
+      "path": "pages.6.errors.1.code",
+      "equals": "UNSAFE_URL"
+    },
+    {
+      "kind": "json",
+      "file": "schema-audit.json",
+      "path": "pages.7.antiSpamFlags",
+      "equals": [
+        "RATING_COUNT"
+      ]
+    },
+    {
+      "kind": "json",
+      "file": "schema-audit.json",
+      "path": "pages.8.antiSpamFlags",
+      "equals": [
+        "REVIEW_AUTHOR",
+        "REVIEW_RATING"
+      ]
+    },
+    {
+      "kind": "json",
+      "file": "schema-audit.json",
+      "path": "pages.9.errors.0.code",
+      "equals": "VARIES_BY"
+    },
+    {
+      "kind": "json",
+      "file": "schema-audit.json",
+      "path": "pages.9.type",
+      "equals": "ProductGroup"
+    },
+    {
+      "kind": "jsonLength",
+      "file": "schema-patches.json",
+      "path": "patches",
+      "equals": 8
+    },
+    {
+      "kind": "json",
+      "file": "schema-patches.json",
+      "path": "patches.0.url",
+      "equals": "https://velabotanicals.example/products/willow-bark-cleanser"
+    },
+    {
+      "kind": "json",
+      "file": "schema-patches.json",
+      "path": "patches.0.patch.@context",
+      "equals": "https://schema.org"
+    },
+    {
+      "kind": "json",
+      "file": "schema-patches.json",
+      "path": "patches.0.patch.@type",
+      "equals": "Product"
+    },
+    {
+      "kind": "json",
+      "file": "schema-patches.json",
+      "path": "patches.0.patch.offers.@type",
+      "equals": "Offer"
+    },
+    {
+      "kind": "json",
+      "file": "schema-patches.json",
+      "path": "patches.0.patch.offers.hasMerchantReturnPolicy",
+      "equals": {
+        "@type": "MerchantReturnPolicy",
+        "applicableCountry": "US",
+        "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+        "merchantReturnDays": 30,
+        "returnMethod": "https://schema.org/ReturnByMail",
+        "returnFees": "https://schema.org/FreeReturn"
+      }
+    },
+    {
+      "kind": "json",
+      "file": "schema-patches.json",
+      "path": "patches.0.patch.offers.shippingDetails",
+      "equals": {
+        "@type": "OfferShippingDetails",
+        "shippingRate": {
+          "@type": "MonetaryAmount",
+          "value": "5.95",
+          "currency": "USD"
+        },
+        "shippingDestination": {
+          "@type": "DefinedRegion",
+          "addressCountry": "US"
+        },
+        "deliveryTime": {
+          "@type": "ShippingDeliveryTime",
+          "handlingTime": {
+            "@type": "QuantitativeValue",
+            "minValue": 1,
+            "maxValue": 2,
+            "unitCode": "DAY"
+          },
+          "transitTime": {
+            "@type": "QuantitativeValue",
+            "minValue": 2,
+            "maxValue": 5,
+            "unitCode": "DAY"
+          }
+        }
+      }
+    },
+    {
+      "kind": "json",
+      "file": "schema-patches.json",
+      "path": "patches.1.patch.offers.availability",
+      "equals": "TODO_REPLACE_AVAILABILITY"
+    },
+    {
+      "kind": "json",
+      "file": "schema-patches.json",
+      "path": "patches.2.patch.offers.priceCurrency",
+      "equals": "TODO_REPLACE_CURRENCY"
+    },
+    {
+      "kind": "json",
+      "file": "schema-patches.json",
+      "path": "patches.3.patch.offers.price",
+      "equals": "26.00"
+    },
+    {
+      "kind": "json",
+      "file": "schema-patches.json",
+      "path": "patches.4.patch.offers.shippingDetails.shippingRate.value",
+      "equals": 0
+    },
+    {
+      "kind": "json",
+      "file": "schema-patches.json",
+      "path": "patches.6.patch.offers.shippingDetails.shippingRate.value",
+      "equals": 5.95
+    },
+    {
+      "kind": "json",
+      "file": "schema-patches.json",
+      "path": "patches.7.patch.@type",
+      "equals": "ProductGroup"
+    },
+    {
+      "kind": "json",
+      "file": "schema-patches.json",
+      "path": "patches.7.patch.variesBy",
+      "equals": [
+        "TODO_REPLACE_VARIANT_AXIS"
+      ]
+    },
+    {
+      "kind": "json",
+      "file": "schema-patches.json",
+      "path": "patches.7.patch.hasVariant.0.gtin",
+      "equals": "TODO_REPLACE_GTIN_OR_USE_MPN"
+    },
+    {
+      "kind": "json",
+      "file": "schema-patches.json",
+      "path": "patches.7.patch.hasVariant.1.offers.price",
+      "equals": "54.00"
+    },
+    {
+      "kind": "json",
+      "file": "schema-patches.json",
+      "path": "patches.7.patch.hasVariant.1.@type",
+      "equals": "Product"
+    },
+    {
+      "kind": "delimitedRows",
+      "file": "schema-fix-backlog.csv",
+      "equals": 111
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "schema-fix-backlog.csv",
+      "row": 0,
+      "column": "sku",
+      "equals": "CLB-10"
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "schema-fix-backlog.csv",
+      "row": 0,
+      "column": "severity",
+      "equals": "spam"
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "schema-fix-backlog.csv",
+      "row": 1,
+      "column": "issue_code",
+      "equals": "REVIEW_AUTHOR"
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "schema-fix-backlog.csv",
+      "row": 6,
+      "column": "issue_code",
+      "equals": "CONFLICTING_PRODUCT"
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "schema-fix-backlog.csv",
+      "row": 6,
+      "column": "schema_type",
+      "equals": "JSON-LD"
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "schema-fix-backlog.csv",
+      "row": 9,
+      "column": "issue_code",
+      "equals": "PRICE_MISMATCH"
+    },
+    {
+      "kind": "contains",
+      "file": "dashboard.html",
+      "equals": "Content-Security-Policy"
+    },
+    {
+      "kind": "contains",
+      "file": "dashboard.html",
+      "equals": "default-src 'none'"
+    },
+    {
+      "kind": "contains",
+      "file": "dashboard.html",
+      "equals": "JSON-LD patch preview"
+    },
+    {
+      "kind": "contains",
+      "file": "dashboard.html",
+      "equals": "Duplicate product blocks on 2 pages"
+    },
+    {
+      "kind": "contains",
+      "file": "dashboard.html",
+      "equals": "TODO_REPLACE_VARIANT_AXIS"
+    },
+    {
+      "kind": "contains",
+      "file": "dashboard.html",
+      "equals": "VELA BOTANICALS"
+    }
+  ],
+  "summaryMetrics": [
+    {
+      "label": "Catalog score",
+      "path": "summary.score",
+      "file": "schema-audit.json"
+    },
+    {
+      "label": "Both checks passed",
+      "path": "richResultEligibility.rate",
+      "file": "schema-audit.json",
+      "format": "percent"
+    },
+    {
+      "label": "Product pages",
+      "path": "summary.totalPages",
+      "file": "schema-audit.json"
+    },
+    {
+      "label": "Draft patches",
+      "path": "summary.patchCount",
+      "file": "schema-audit.json"
+    }
+  ],
+  "screenshot": {
+    "file": "dashboard.html",
+    "title": "Product schema audit",
+    "viewports": [
+      {
+        "viewport": "desktop",
+        "width": 1280,
+        "height": 800
+      },
+      {
+        "viewport": "mobile",
+        "width": 390,
+        "height": 844
+      }
+    ],
+    "checks": [
+      {
+        "selector": "h1",
+        "action": "text",
+        "equals": "Product schema audit"
+      },
+      {
+        "selector": ".ring strong",
+        "action": "text",
+        "equals": "70.8"
+      },
+      {
+        "selector": ".rate",
+        "action": "text",
+        "equals": "30%"
+      },
+      {
+        "selector": ".pillar",
+        "action": "count",
+        "equals": 6
+      },
+      {
+        "selector": ".alert",
+        "action": "visible",
+        "equals": true
+      },
+      {
+        "selector": ".alert a",
+        "action": "count",
+        "equals": 2
+      },
+      {
+        "selector": "details",
+        "action": "count",
+        "equals": 10
+      },
+      {
+        "selector": "pre",
+        "action": "count",
+        "equals": 8
+      },
+      {
+        "selector": ".pass",
+        "action": "count",
+        "equals": 7
+      },
+      {
+        "selector": ".fail",
+        "action": "count",
+        "equals": 13
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "product": {
+    "name": "SOLA Vitamin C + Ferulic Serum"
+  },
+  "analytics": {
+    "monthlySessions": 42000,
+    "conversionRatePct": "2.35",
+    "aovUsd": "76.50",
+    "addToCartSessions": 3696,
+    "checkoutSessions": 1932
+  },
+  "html": "<!doctype html><html lang='en'><head><title>SOLA Vitamin C + Ferulic Serum</title><meta property='product:price:amount' content='68.00'><meta property='product:price:currency' content='USD'><link rel='preload' as='image' href='serum-hero.webp'></head><body><main><h1>Brighter-looking skin in one morning step</h1><p>Vitamin C + Ferulic Serum · $68.00 / 30 mL</p><img data-pdp-gallery='hero' src='serum-hero.webp' alt='SOLA serum bottle'><label>Size <select><option>30 mL</option></select></label><button type='button' data-pdp-cta='buy'>Add to bag</button><section><img data-pdp-below-fold data-pdp-gallery='lifestyle' src='morning-routine.webp' loading='lazy' alt='Serum on a bathroom shelf'><img data-pdp-below-fold data-pdp-gallery='scale' src='in-hand.webp' loading='lazy' alt='Serum bottle held in one hand'><img data-pdp-below-fold data-pdp-gallery='detail' src='ingredient-guide.webp' loading='lazy' alt='Vitamin C and ferulic acid ingredient guide'><video data-pdp-gallery='video' controls preload='none'></video><ul><li>Brightens the look of dull skin</li><li>Helps even the appearance of tone</li><li>Layers beneath sunscreen without pilling</li></ul></section></main><footer>Free standard shipping on orders over $75. Delivery takes 3–5 business days. Returns accepted within 30 days.</footer></body></html>",
+  "signals": [
+    { "id": "outcome-headline", "value": true },
+    { "id": "price-clarity", "value": true },
+    { "id": "above-fold-variants", "value": true },
+    { "id": "uncluttered", "value": false },
+    { "id": "sticky-mobile-cta", "value": false },
+    { "id": "variant-stock", "value": true },
+    { "id": "selection-help", "value": false },
+    { "id": "express-checkout", "value": true },
+    { "id": "tap-target-px", "value": 48 },
+    { "id": "required-steps", "value": 1 },
+    { "id": "verified-review-count", "value": 846 },
+    { "id": "star-distribution", "value": true },
+    { "id": "review-media", "value": true },
+    { "id": "review-filters", "value": false },
+    { "id": "delivery-near-cta", "value": false },
+    { "id": "returns-near-cta", "value": false },
+    { "id": "shipping-threshold", "value": true },
+    { "id": "buy-box-faq", "value": false },
+    { "id": "benefit-bullets", "value": 3 },
+    { "id": "tiered-bundle", "value": false },
+    { "id": "subscription-terms", "value": true },
+    { "id": "complementary-cross-sell", "value": true },
+    { "id": "lcp-seconds", "value": 3.6 },
+    { "id": "cls", "value": 0.07 },
+    { "id": "third-party-scripts", "value": 19 }
+  ]
+}

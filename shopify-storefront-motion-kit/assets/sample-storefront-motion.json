@@ -1,0 +1,219 @@
+{
+  "brand": "KOVA Studio",
+  "storeDomain": "kovastudio.co",
+  "currency": "USD",
+  "countryCode": "US",
+  "market": "United States",
+  "theme": {
+    "accentColor": "#1E4D3B",
+    "accentSoftColor": "#EBF3EF",
+    "surfaceColor": "#FFFFFF",
+    "canvasColor": "#F7F6F2",
+    "inkColor": "#18211D",
+    "mutedColor": "#5A6660",
+    "borderColor": "#E2E0D8",
+    "borderRadiusPx": 14
+  },
+  "motionPolicy": {
+    "reducedMotionStrategy": "disable-transforms-keep-opacity",
+    "maxMicroDurationMs": 320,
+    "cardAspectRatio": "4 / 5",
+    "enableTouchTilt": false,
+    "marqueeSpeedSec": 26,
+    "revealStaggerMs": 70
+  },
+  "modules": {
+    "atcPulse": {
+      "enabled": true,
+      "selector": "[data-gmv-motion-atc]",
+      "ctaLabel": "Add to bag",
+      "stickyCueLabel": "Ready to ship · Free 30-day returns",
+      "durationMs": 260
+    },
+    "shippingMilestone": {
+      "enabled": true,
+      "threshold": 75.0,
+      "activeCartSubtotal": 64.5,
+      "unlockHeadline": "Free Express Shipping Unlocked",
+      "progressTemplate": "Add {{remaining}} for Free US Shipping",
+      "durationMs": 320
+    },
+    "productCardTilt": {
+      "enabled": true,
+      "aspectRatio": "4 / 5",
+      "maxTiltDeg": 5,
+      "hoverScale": 1.03,
+      "durationMs": 280
+    },
+    "trustMarqueeReveal": {
+      "enabled": true,
+      "speedSec": 26,
+      "pauseOnHover": true,
+      "pauseOnFocusWithin": true,
+      "revealDistancePx": 18,
+      "durationMs": 360
+    }
+  },
+  "featuredProducts": [
+    {
+      "sku": "KOVA-DRIP-01",
+      "title": "Fluted Ceramic Pour-Over",
+      "subtitle": "Thermal ribbed stoneware · Matte oat",
+      "price": 42.0,
+      "compareAtPrice": 52.0,
+      "badge": "Best Seller",
+      "aspectRatio": "4 / 5",
+      "primaryFinish": "Oat Stoneware",
+      "hoverFinish": "60° Spiral Ribbing",
+      "palette": ["#EFE8DA", "#C7B59B", "#1E4D3B"],
+      "art": "dripper"
+    },
+    {
+      "sku": "KOVA-KETL-02",
+      "title": "Precision Gooseneck Kettle",
+      "subtitle": "0.9L variable PID · Brushed walnut",
+      "price": 128.0,
+      "compareAtPrice": null,
+      "badge": "Zero-CLS",
+      "aspectRatio": "4 / 5",
+      "primaryFinish": "Matte Obsidian",
+      "hoverFinish": "Flow-Restrictor Spout",
+      "palette": ["#EAECE9", "#28332E", "#8B5E3C"],
+      "art": "kettle"
+    },
+    {
+      "sku": "KOVA-SCAL-03",
+      "title": "Micro-Brew Flow Scale",
+      "subtitle": "0.1g precision · Auto-tare timer",
+      "price": 64.5,
+      "compareAtPrice": 78.0,
+      "badge": "Top Rated",
+      "aspectRatio": "4 / 5",
+      "primaryFinish": "Anodized Slate",
+      "hoverFinish": "Silicone Heat Shield",
+      "palette": ["#E8EEEC", "#394844", "#1E4D3B"],
+      "art": "scale"
+    },
+    {
+      "sku": "KOVA-TUMB-04",
+      "title": "Double-Wall Tasting Tumbler",
+      "subtitle": "8oz ceramic-lined · Spill-lock lid",
+      "price": 38.0,
+      "compareAtPrice": null,
+      "badge": "New Drop",
+      "aspectRatio": "4 / 5",
+      "primaryFinish": "Forest Glaze",
+      "hoverFinish": "True-Taste Ceramic",
+      "palette": ["#E4EDE8", "#1E4D3B", "#C5A880"],
+      "art": "tumbler"
+    }
+  ],
+  "trustBadges": [
+    {
+      "icon": "truck",
+      "label": "Free US shipping over $75",
+      "detail": "Carbon-neutral ground dispatch"
+    },
+    {
+      "icon": "shield",
+      "label": "2-year brew hardware warranty",
+      "detail": "Instant replacement coverage"
+    },
+    {
+      "icon": "rotate",
+      "label": "30-day home trial returns",
+      "detail": "Prepaid return label included"
+    },
+    {
+      "icon": "leaf",
+      "label": "Small-batch kiln-fired stoneware",
+      "detail": "Calibrated by Portland baristas"
+    }
+  ],
+  "shippingScenarios": [
+    {
+      "id": "in-progress",
+      "label": "Starter Tumbler Cart",
+      "market": "United States",
+      "cartSubtotal": 38.0,
+      "featured": true
+    },
+    {
+      "id": "almost-there",
+      "label": "Micro-Brew Scale Cart",
+      "market": "United States",
+      "cartSubtotal": 64.5,
+      "featured": true
+    },
+    {
+      "id": "unlocked",
+      "label": "Pour-Over + Beans Bundle",
+      "market": "United States",
+      "cartSubtotal": 89.0,
+      "featured": true
+    },
+    {
+      "id": "empty-cart",
+      "label": "Empty Bag Baseline",
+      "market": "United States",
+      "cartSubtotal": 0.0,
+      "featured": false
+    },
+    {
+      "id": "paper-filters",
+      "label": "Filter Pack Refill",
+      "market": "United States",
+      "cartSubtotal": 18.0,
+      "featured": false
+    },
+    {
+      "id": "roaster-bag",
+      "label": "Single-Origin Whole Bean",
+      "market": "United States",
+      "cartSubtotal": 26.5,
+      "featured": false
+    },
+    {
+      "id": "ceramic-dripper",
+      "label": "Ceramic Pour-Over Cart",
+      "market": "United States",
+      "cartSubtotal": 42.0,
+      "featured": false
+    },
+    {
+      "id": "mid-bundle",
+      "label": "Dripper + Filters Combo",
+      "market": "United States",
+      "cartSubtotal": 56.0,
+      "featured": false
+    },
+    {
+      "id": "one-cent-short",
+      "label": "Boundary · One Cent Away",
+      "market": "United States",
+      "cartSubtotal": 74.99,
+      "featured": false
+    },
+    {
+      "id": "exact-threshold",
+      "label": "Boundary · Exact Threshold",
+      "market": "United States",
+      "cartSubtotal": 75.0,
+      "featured": false
+    },
+    {
+      "id": "kettle-order",
+      "label": "Precision Gooseneck Kettle",
+      "market": "United States",
+      "cartSubtotal": 128.0,
+      "featured": false
+    },
+    {
+      "id": "ineligible-market",
+      "label": "International Order (Canada)",
+      "market": "Canada",
+      "cartSubtotal": 89.0,
+      "featured": false
+    }
+  ]
+}

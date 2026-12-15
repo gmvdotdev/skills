@@ -1,0 +1,56 @@
+{
+  "slug": "unboxing-first-impression-video",
+  "archetype": "visual-promo-video",
+  "testedAt": "2026-12-12T16:32:12.881Z",
+  "runnerHost": "Local Node.js CLI",
+  "runnerRuntime": "Node.js v24.22.1",
+  "durationMs": 2901.036,
+  "dataSource": "demo-products/nord-collagen.png",
+  "assertionsPassed": 8,
+  "assertionsTotal": 8,
+  "sidekickSupported": false,
+  "summaryMetrics": [
+    {
+      "label": "Reel",
+      "value": "10 seconds of vertical video with stereo sound"
+    },
+    {
+      "label": "First look",
+      "value": "Open the parcel, lift the product, inspect the finish and find its place"
+    },
+    {
+      "label": "Captions",
+      "value": "A separate subtitle file keeps the product in view"
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "cover",
+      "title": "Cover preview",
+      "viewport": "16:10",
+      "src": "/api/skill-media/unboxing-first-impression-video/cover.webp",
+      "width": 1200,
+      "height": 750
+    },
+    {
+      "kind": "video",
+      "title": "Promo video",
+      "viewport": "720x1280",
+      "src": "/api/skill-media/unboxing-first-impression-video/hover.mp4",
+      "width": 720,
+      "height": 1280
+    }
+  ],
+  "outputFiles": [
+    "captions.srt",
+    "cover.webp",
+    "hover.mp4",
+    "manifest.json",
+    "master.mp4",
+    "poster.webp",
+    "prompt-pack.json",
+    "qa-strip.png",
+    "storyboard.json",
+    "video-receipt.json"
+  ]
+}

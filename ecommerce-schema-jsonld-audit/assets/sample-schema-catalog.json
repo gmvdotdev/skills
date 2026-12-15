@@ -1,0 +1,538 @@
+{
+  "store": "VELA BOTANICALS",
+  "defaults": {
+    "hasMerchantReturnPolicy": {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": "US",
+      "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+      "merchantReturnDays": 30,
+      "returnMethod": "https://schema.org/ReturnByMail",
+      "returnFees": "https://schema.org/FreeReturn"
+    },
+    "shippingDetails": {
+      "@type": "OfferShippingDetails",
+      "shippingRate": {
+        "@type": "MonetaryAmount",
+        "value": "5.95",
+        "currency": "USD"
+      },
+      "shippingDestination": {
+        "@type": "DefinedRegion",
+        "addressCountry": "US"
+      },
+      "deliveryTime": {
+        "@type": "ShippingDeliveryTime",
+        "handlingTime": {
+          "@type": "QuantitativeValue",
+          "minValue": 1,
+          "maxValue": 2,
+          "unitCode": "DAY"
+        },
+        "transitTime": {
+          "@type": "QuantitativeValue",
+          "minValue": 2,
+          "maxValue": 5,
+          "unitCode": "DAY"
+        }
+      }
+    }
+  },
+  "records": [
+    {
+      "url": "https://velabotanicals.example/products/neroli-night-oil",
+      "visiblePrice": "68.00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Neroli Night Oil",
+        "sku": "NNO-30",
+        "gtin12": "850023409010",
+        "brand": {
+          "@type": "Brand",
+          "name": "VELA BOTANICALS"
+        },
+        "description": "A 30 ml evening oil with neroli and cold-pressed jojoba.",
+        "image": [
+          "https://velabotanicals.example/products/neroli-night-oil.jpg"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "url": "https://velabotanicals.example/products/neroli-night-oil",
+          "price": "68.00",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "priceValidUntil": "2032-12-31",
+          "itemCondition": "https://schema.org/NewCondition",
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 30,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/FreeReturn"
+          },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": 0,
+              "currency": "USD"
+            },
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 2,
+                "maxValue": 5,
+                "unitCode": "DAY"
+              }
+            }
+          }
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": 4.8,
+          "reviewCount": 86
+        },
+        "review": {
+          "@type": "Review",
+          "author": {
+            "@type": "Person",
+            "name": "A. Reed"
+          },
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": 5
+          },
+          "reviewBody": "The pump dispenses just enough for one application."
+        }
+      }
+    },
+    {
+      "url": "https://velabotanicals.example/products/rosewater-mist",
+      "visiblePrice": "32.00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@context": "https://schema.org",
+            "@type": "Product",
+            "name": "Rosewater Mist",
+            "sku": "RWM-100",
+            "gtin12": "850023409027",
+            "brand": {
+              "@type": "Brand",
+              "name": "VELA BOTANICALS"
+            },
+            "description": "A fine rose and aloe facial mist in a refillable glass bottle.",
+            "image": [
+              "https://velabotanicals.example/products/rosewater-mist.jpg"
+            ],
+            "offers": {
+              "@type": "Offer",
+              "url": "https://velabotanicals.example/products/rosewater-mist",
+              "price": "32.00",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock",
+              "priceValidUntil": "2032-12-31",
+              "itemCondition": "https://schema.org/NewCondition",
+              "hasMerchantReturnPolicy": {
+                "@type": "MerchantReturnPolicy",
+                "applicableCountry": "US",
+                "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+                "merchantReturnDays": 30,
+                "returnMethod": "https://schema.org/ReturnByMail",
+                "returnFees": "https://schema.org/FreeReturn"
+              },
+              "shippingDetails": {
+                "@type": "OfferShippingDetails",
+                "shippingRate": {
+                  "@type": "MonetaryAmount",
+                  "value": 5.95,
+                  "currency": "USD"
+                },
+                "shippingDestination": {
+                  "@type": "DefinedRegion",
+                  "addressCountry": "US"
+                },
+                "deliveryTime": {
+                  "@type": "ShippingDeliveryTime",
+                  "handlingTime": {
+                    "@type": "QuantitativeValue",
+                    "minValue": 1,
+                    "maxValue": 2,
+                    "unitCode": "DAY"
+                  },
+                  "transitTime": {
+                    "@type": "QuantitativeValue",
+                    "minValue": 2,
+                    "maxValue": 5,
+                    "unitCode": "DAY"
+                  }
+                }
+              }
+            },
+            "aggregateRating": {
+              "@type": "AggregateRating",
+              "ratingValue": 4.8,
+              "reviewCount": 61
+            }
+          }
+        ]
+      }
+    },
+    {
+      "url": "https://velabotanicals.example/products/willow-bark-cleanser",
+      "visiblePrice": "34.00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Willow Bark Cleanser",
+        "sku": "WBC-150",
+        "brand": {
+          "@type": "Brand",
+          "name": "VELA BOTANICALS"
+        },
+        "description": "A low-foam daily gel cleanser with willow bark.",
+        "image": [
+          "https://velabotanicals.example/products/willow-bark-cleanser.jpg"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "url": "https://velabotanicals.example/products/willow-bark-cleanser",
+          "price": "34.00",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "itemCondition": "https://schema.org/NewCondition",
+          "priceValidUntil": "2032-12-31"
+        },
+        "mpn": "VELA-WB-150"
+      }
+    },
+    {
+      "url": "https://velabotanicals.example/products/cloudberry-balm",
+      "visiblePrice": "42.00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Cloudberry Balm",
+        "sku": "CBB-50",
+        "brand": {
+          "@type": "Brand",
+          "name": "VELA BOTANICALS"
+        },
+        "image": [
+          "https://velabotanicals.example/products/cloudberry-balm.jpg"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "url": "https://velabotanicals.example/products/cloudberry-balm",
+          "price": "42.00",
+          "priceCurrency": "USD"
+        }
+      }
+    },
+    {
+      "url": "https://velabotanicals.example/products/marine-mineral-soak",
+      "visiblePrice": "29.50",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Marine Mineral Soak",
+        "sku": "MMS-400",
+        "brand": {
+          "@type": "Brand",
+          "name": "VELA BOTANICALS"
+        },
+        "description": "Mineral bath salts with dried lavender and kelp.",
+        "image": [
+          "https://velabotanicals.example/products/marine-mineral-soak.jpg"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "url": "https://velabotanicals.example/products/marine-mineral-soak",
+          "price": "29.50",
+          "availability": "https://schema.org/InStock",
+          "priceValidUntil": "2023-07-31"
+        }
+      }
+    },
+    {
+      "url": "https://velabotanicals.example/products/fig-leaf-hand-wash",
+      "visiblePrice": "26.00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Fig Leaf Hand Wash",
+        "sku": "FHW-300",
+        "brand": {
+          "@type": "Brand",
+          "name": "VELA BOTANICALS"
+        },
+        "description": "A botanical hand wash scented with fig and vetiver.",
+        "image": [
+          "http://velabotanicals.example/products/fig-leaf-hand-wash.jpg"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "url": "https://velabotanicals.example/products/fig-leaf-hand-wash",
+          "price": "24.00",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 30,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/FreeReturn"
+          }
+        }
+      }
+    },
+    {
+      "url": "https://velabotanicals.example/products/fig-leaf-hand-wash",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Fig Leaf Hand Wash",
+        "sku": "FHW-300",
+        "offers": {
+          "@type": "Offer",
+          "price": "26.00",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://velabotanicals.example/products/fig-leaf-hand-wash"
+        }
+      }
+    },
+    {
+      "url": "https://velabotanicals.example/products/meadowfoam-serum",
+      "visiblePrice": "72.00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Meadowfoam Serum",
+        "sku": "MFS-30",
+        "description": "A concentrated facial serum with meadowfoam seed oil.",
+        "image": [
+          "https://velabotanicals.example/products/meadowfoam-serum.jpg"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "url": "http://velabotanicals.example/products/meadowfoam-serum",
+          "price": "72.00",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": 0,
+              "currency": "USD"
+            },
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 2,
+                "maxValue": 5,
+                "unitCode": "DAY"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "url": "https://velabotanicals.example/products/meadowfoam-serum",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Meadowfoam Serum",
+        "sku": "MFS-30",
+        "offers": {
+          "@type": "Offer",
+          "price": "72.00",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/OutOfStock",
+          "url": "https://velabotanicals.example/products/meadowfoam-serum"
+        }
+      }
+    },
+    {
+      "url": "https://velabotanicals.example/products/calendula-lip-butter",
+      "visiblePrice": "16.00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Calendula Lip Butter",
+        "sku": "CLB-10",
+        "brand": {
+          "@type": "Brand",
+          "name": "VELA BOTANICALS"
+        },
+        "description": "A soft lip balm made with calendula-infused cocoa butter.",
+        "image": [
+          "https://velabotanicals.example/products/calendula-lip-butter.jpg"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "url": "https://velabotanicals.example/products/calendula-lip-butter",
+          "price": "16.00",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "priceValidUntil": "2032-12-31",
+          "itemCondition": "https://schema.org/NewCondition",
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 30,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/FreeReturn"
+          }
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": 5,
+          "reviewCount": 0
+        }
+      }
+    },
+    {
+      "url": "https://velabotanicals.example/products/green-tea-clay-mask",
+      "visiblePrice": "39.00",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Green Tea Clay Mask",
+        "sku": "GTM-60",
+        "gtin12": "850023409096",
+        "brand": {
+          "@type": "Brand",
+          "name": "VELA BOTANICALS"
+        },
+        "description": "An unscented green clay mask with finely milled matcha.",
+        "image": [
+          "https://velabotanicals.example/products/green-tea-clay-mask.jpg"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "url": "https://velabotanicals.example/products/green-tea-clay-mask",
+          "price": "39.00",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "priceValidUntil": "2032-12-31",
+          "itemCondition": "https://schema.org/NewCondition",
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": 5.95,
+              "currency": "USD"
+            },
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 1,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 2,
+                "maxValue": 5,
+                "unitCode": "DAY"
+              }
+            }
+          }
+        },
+        "review": {
+          "@type": "Review",
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": 6
+          },
+          "reviewBody": "The jar lasted three months."
+        }
+      }
+    },
+    {
+      "url": "https://velabotanicals.example/products/cedar-body-milk",
+      "jsonLd": {
+        "@context": "https://schema.org",
+        "@type": "ProductGroup",
+        "name": "Cedar Body Milk",
+        "brand": {
+          "@type": "Brand",
+          "name": "VELA BOTANICALS"
+        },
+        "description": "Lightweight cedar and bergamot lotion in two sizes.",
+        "image": [
+          "https://velabotanicals.example/products/cedar-body-milk.jpg"
+        ],
+        "productGroupID": "CBM",
+        "hasVariant": [
+          {
+            "@type": "Product",
+            "name": "Cedar Body Milk 150 ml",
+            "sku": "CBM-150",
+            "size": "150 ml",
+            "image": [
+              "https://velabotanicals.example/products/cedar-body-milk.jpg"
+            ],
+            "offers": {
+              "@type": "Offer",
+              "url": "https://velabotanicals.example/products/cedar-body-milk?variant=150",
+              "price": "38.00",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock"
+            }
+          },
+          {
+            "@type": "Product",
+            "name": "Cedar Body Milk 300 ml",
+            "sku": "CBM-300",
+            "size": "300 ml",
+            "image": [
+              "https://velabotanicals.example/products/cedar-body-milk.jpg"
+            ],
+            "offers": {
+              "@type": "Offer",
+              "url": "https://velabotanicals.example/products/cedar-body-milk?variant=300",
+              "price": "54.00",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

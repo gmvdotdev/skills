@@ -1,0 +1,49 @@
+{
+  "slug": "amazon-listing-seo-compliance-kit",
+  "archetype": "storefront-ui",
+  "testedAt": "2026-12-11T16:56:32.429Z",
+  "runnerHost": "Local Node.js CLI",
+  "runnerRuntime": "Node.js v24.22.1 · Playwright 1.58.0 · Chromium 158.0.8127.108",
+  "durationMs": 48.018,
+  "dataSource": "assets/sample-amazon-listings.csv",
+  "assertionsPassed": 89,
+  "assertionsTotal": 89,
+  "sidekickSupported": true,
+  "summaryMetrics": [
+    {
+      "label": "Average listing score",
+      "value": 86.4
+    },
+    {
+      "label": "Listings over the byte limit",
+      "value": 3
+    },
+    {
+      "label": "Listings with high suppression risk",
+      "value": 2
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "screenshot",
+      "title": "Amazon listing compliance dashboard",
+      "viewport": "desktop",
+      "src": "/proofs/amazon-listing-seo-compliance-kit/desktop.png",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "kind": "screenshot",
+      "title": "Amazon listing compliance dashboard",
+      "viewport": "mobile",
+      "src": "/proofs/amazon-listing-seo-compliance-kit/mobile.png",
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "outputFiles": [
+    "listing-audit.json",
+    "backend-keywords-rewrite.csv",
+    "dashboard.html"
+  ]
+}

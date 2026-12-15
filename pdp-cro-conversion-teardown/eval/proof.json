@@ -1,0 +1,49 @@
+{
+  "slug": "pdp-cro-conversion-teardown",
+  "archetype": "storefront-ui",
+  "testedAt": "2026-12-11T16:41:49.078Z",
+  "runnerHost": "Local Node.js CLI",
+  "runnerRuntime": "Node.js v24.22.1 · Playwright 1.58.0 · Chromium 158.0.8127.108",
+  "durationMs": 35.757,
+  "dataSource": "assets/sample-pdp-teardown.json",
+  "assertionsPassed": 113,
+  "assertionsTotal": 113,
+  "sidekickSupported": true,
+  "summaryMetrics": [
+    {
+      "label": "Conversion score",
+      "value": 64
+    },
+    {
+      "label": "Purchase conversion",
+      "value": "2.35%"
+    },
+    {
+      "label": "Estimated test days",
+      "value": 26
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "screenshot",
+      "title": "Product page conversion teardown",
+      "viewport": "desktop",
+      "src": "/proofs/pdp-cro-conversion-teardown/desktop.png",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "kind": "screenshot",
+      "title": "Product page conversion teardown",
+      "viewport": "mobile",
+      "src": "/proofs/pdp-cro-conversion-teardown/mobile.png",
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "outputFiles": [
+    "cro-teardown.json",
+    "ab-test-roadmap.csv",
+    "dashboard.html"
+  ]
+}

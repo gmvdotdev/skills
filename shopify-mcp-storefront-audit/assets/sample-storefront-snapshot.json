@@ -1,0 +1,686 @@
+{
+  "store": {
+    "name": "NORDIC BREW CO.",
+    "domain": "nordicbrew.example",
+    "canonicalUrl": "https://nordicbrew.example/",
+    "market": "United States",
+    "currency": "USD"
+  },
+  "capturedOn": "2026-12-11",
+  "storefrontMcpEndpoint": "https://nordicbrew.example/api/mcp",
+  "protocolCapabilities": [
+    "search_shop_policies_and_faqs"
+  ],
+  "commerceMcp": {
+    "endpoint": "https://nordicbrew.example/api/ucp/mcp",
+    "capabilities": [
+      "search_catalog",
+      "lookup_catalog",
+      "get_product"
+    ]
+  },
+  "policies": {
+    "shipping": "https://nordicbrew.example/policies/shipping-policy",
+    "returns": "https://nordicbrew.example/policies/refund-policy",
+    "faq": null,
+    "contact": "https://nordicbrew.example/pages/contact"
+  },
+  "robotsTxt": "# Nordic Brew Co. storefront\nUser-agent: *\nDisallow: /admin\nDisallow: /checkout\nDisallow: /products/private-\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ClaudeBot\nUser-agent: Google-Extended\nDisallow: / # training preference\n\nUser-agent: PerplexityBot\nDisallow: /products/*-filters$\n\nUser-agent: perplexitybot\nAllow: /products/pour-over-filters$\n\nSitemap: https://nordicbrew.example/sitemap.xml\n",
+  "sitemapUrl": "https://nordicbrew.example/sitemap.xml",
+  "llmsTxt": null,
+  "shipping": {
+    "freeShippingThreshold": "75.00",
+    "currency": "USD",
+    "disclosure": null,
+    "freeShippingAvailable": true
+  },
+  "returns": {
+    "windowDays": 30,
+    "disclosure": "Unused gear can be returned within 30 days of delivery."
+  },
+  "products": [
+    {
+      "productId": "pour-over-dripper",
+      "sku": "NB-DRP-SND",
+      "title": "Ceramic Pour-Over Dripper, Sand",
+      "canonicalUrl": "https://nordicbrew.example/products/pour-over-dripper",
+      "market": "United States",
+      "currency": "USD",
+      "price": "32.00",
+      "displayCurrency": "USD",
+      "displayPrice": "32.00",
+      "availability": "in_stock",
+      "inventoryStatus": "in_stock",
+      "variantAxes": [
+        "color"
+      ],
+      "variantOptions": {
+        "color": "Sand"
+      },
+      "specifications": {
+        "material": "Glazed ceramic",
+        "capacity": "1–2 cups"
+      },
+      "images": [
+        {
+          "alt": "Ceramic Pour-Over Dripper, Sand on a kitchen counter"
+        }
+      ],
+      "productJsonLd": {
+        "@type": "Product",
+        "sku": "NB-DRP-SND",
+        "brand": {
+          "@type": "Brand",
+          "name": "Nordic Brew Co."
+        },
+        "gtin13": "2000000000008",
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.7",
+          "reviewCount": 18
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "30.00",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 30
+          },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "6.00",
+              "currency": "USD"
+            }
+          }
+        }
+      }
+    },
+    {
+      "productId": "pour-over-dripper",
+      "sku": "NB-DRP-PNE",
+      "title": "Ceramic Pour-Over Dripper, Pine",
+      "canonicalUrl": "https://nordicbrew.example/products/pour-over-dripper",
+      "market": "United States",
+      "currency": "USD",
+      "price": "32.00",
+      "displayCurrency": "USD",
+      "displayPrice": "32.00",
+      "availability": "in_stock",
+      "inventoryStatus": "in_stock",
+      "variantAxes": [
+        "color"
+      ],
+      "variantOptions": {
+        "color": "Pine"
+      },
+      "specifications": {
+        "material": "Glazed ceramic",
+        "capacity": "1–2 cups"
+      },
+      "images": [
+        {
+          "alt": "Ceramic Pour-Over Dripper, Pine on a kitchen counter"
+        }
+      ],
+      "productJsonLd": {
+        "@type": "Product",
+        "sku": "NB-DRP-PNE",
+        "brand": {
+          "@type": "Brand",
+          "name": "Nordic Brew Co."
+        },
+        "gtin13": "2000000000015",
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.7",
+          "reviewCount": 23
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "32.00",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "6.00",
+              "currency": "USD"
+            }
+          }
+        }
+      }
+    },
+    {
+      "productId": "travel-tumbler",
+      "sku": "NB-TMB-12",
+      "title": "Insulated Travel Tumbler, 12 oz",
+      "canonicalUrl": "https://nordicbrew.example/products/travel-tumbler",
+      "market": "United States",
+      "currency": "USD",
+      "price": "28.50",
+      "displayCurrency": "USD",
+      "displayPrice": "28.50",
+      "availability": "in_stock",
+      "inventoryStatus": "in_stock",
+      "variantAxes": [
+        "size"
+      ],
+      "variantOptions": {
+        "size": "12 oz"
+      },
+      "specifications": {
+        "material": "Stainless steel",
+        "capacity": "12 fl oz"
+      },
+      "images": [
+        {
+          "alt": "Insulated Travel Tumbler, 12 Oz on a kitchen counter"
+        }
+      ],
+      "productJsonLd": {
+        "@type": "Product",
+        "sku": "NB-TMB-12",
+        "brand": {
+          "@type": "Brand",
+          "name": "Nordic Brew Co."
+        },
+        "gtin13": "2000000000022",
+        "offers": {
+          "@type": "Offer",
+          "price": "28.50",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/OutOfStock",
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 30
+          }
+        }
+      },
+      "compareAtPrice": "33.50"
+    },
+    {
+      "productId": "travel-tumbler",
+      "sku": "NB-TMB-16",
+      "title": "+ Insulated Travel Tumbler, 16 oz",
+      "canonicalUrl": "https://nordicbrew.example/products/travel-tumbler",
+      "market": "United States",
+      "currency": "USD",
+      "price": "34.50",
+      "displayCurrency": "USD",
+      "displayPrice": "34.50",
+      "availability": "in_stock",
+      "inventoryStatus": "in_stock",
+      "variantAxes": [
+        "size"
+      ],
+      "variantOptions": {
+        "size": "16 oz"
+      },
+      "specifications": {
+        "material": "Stainless steel",
+        "capacity": "16 fl oz"
+      },
+      "images": [
+        {
+          "alt": null
+        }
+      ],
+      "productJsonLd": {
+        "@type": "Product",
+        "sku": "NB-TMB-16",
+        "brand": {
+          "@type": "Brand",
+          "name": "Nordic Brew Co."
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "34.50",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "6.00",
+              "currency": "USD"
+            }
+          }
+        }
+      }
+    },
+    {
+      "productId": "burr-grinder",
+      "sku": "NB-GRN-OAK",
+      "title": "Hand Burr Grinder, Oak Handle",
+      "canonicalUrl": "https://nordicbrew.example/products/burr-grinder",
+      "market": "United States",
+      "currency": "USD",
+      "price": "78.00",
+      "displayCurrency": "USD",
+      "displayPrice": "78.00",
+      "availability": "out_of_stock",
+      "inventoryStatus": null,
+      "variantAxes": [
+        "color"
+      ],
+      "variantOptions": {
+        "color": "Oak"
+      },
+      "specifications": {
+        "burr": "38 mm steel",
+        "hopper": "25 g"
+      },
+      "images": [
+        {
+          "alt": "Hand Burr Grinder, Oak Handle on a kitchen counter"
+        }
+      ],
+      "productJsonLd": {
+        "@type": "Product",
+        "sku": "NB-GRN-OAK",
+        "brand": {
+          "@type": "Brand",
+          "name": "Nordic Brew Co."
+        },
+        "gtin13": "2000000000046",
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.7",
+          "reviewCount": 38
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "78.00",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/OutOfStock",
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 30
+          },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "6.00",
+              "currency": "USD"
+            }
+          }
+        }
+      }
+    },
+    {
+      "productId": "burr-grinder",
+      "sku": "NB-GRN-BLK",
+      "title": "Hand Burr Grinder, Black Handle",
+      "canonicalUrl": "https://nordicbrew.example/products/burr-grinder",
+      "market": "United States",
+      "currency": "USD",
+      "price": "78.00",
+      "displayCurrency": "USD",
+      "displayPrice": "78.00",
+      "availability": "in_stock",
+      "inventoryStatus": "in_stock",
+      "variantAxes": [
+        "color"
+      ],
+      "variantOptions": {
+        "color": ""
+      },
+      "specifications": {
+        "burr": "38 mm steel"
+      },
+      "images": [
+        {
+          "alt": "Hand Burr Grinder, Black Handle on a kitchen counter"
+        }
+      ],
+      "productJsonLd": {
+        "@type": "Product",
+        "sku": "NB-GRN-BLK",
+        "gtin13": "2000000000053",
+        "offers": {
+          "@type": "Offer",
+          "price": "78.00",
+          "priceCurrency": "USD",
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 30
+          }
+        }
+      }
+    },
+    {
+      "productId": "pour-over-filters",
+      "sku": "NB-FLT-100",
+      "title": "Pour-Over Paper Filters, 100 Pack",
+      "canonicalUrl": "https://nordicbrew.example/products/pour-over-filters",
+      "market": "United States",
+      "currency": "USD",
+      "price": "11.00",
+      "displayCurrency": "USD",
+      "displayPrice": "11.00",
+      "availability": "in_stock",
+      "inventoryStatus": null,
+      "variantAxes": [],
+      "variantOptions": {},
+      "specifications": {
+        "quantity": "100",
+        "paper": "Unbleached paper"
+      },
+      "images": [
+        {
+          "alt": "Pour-Over Paper Filters, 100 Pack on a kitchen counter"
+        }
+      ],
+      "productJsonLd": {
+        "@type": "Product",
+        "sku": "NB-FLT-100",
+        "brand": {
+          "@type": "Brand",
+          "name": "Nordic Brew Co."
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.7",
+          "reviewCount": 48
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "11.00",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 30
+          },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "6.00",
+              "currency": "USD"
+            }
+          }
+        }
+      }
+    },
+    {
+      "productId": "cold-brew-filters",
+      "sku": "NB-CBF-50",
+      "title": "Cold Brew Filters, 50 Pack",
+      "canonicalUrl": "https://nordicbrew.example/products/cold-brew-filters",
+      "market": "United States",
+      "currency": "USD",
+      "price": "12.50",
+      "displayCurrency": "USD",
+      "displayPrice": "12.00",
+      "availability": "backorder",
+      "inventoryStatus": null,
+      "variantAxes": [],
+      "variantOptions": {},
+      "specifications": {
+        "quantity": "50"
+      },
+      "images": [
+        {
+          "alt": null
+        }
+      ],
+      "productJsonLd": {
+        "@type": "Product",
+        "sku": "NB-CBF-50",
+        "brand": {
+          "@type": "Brand",
+          "name": "Nordic Brew Co."
+        },
+        "gtin13": "2000000000077",
+        "offers": {
+          "@type": "Offer",
+          "price": "12.50",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/BackOrder"
+        }
+      }
+    },
+    {
+      "productId": "cold-brew-carafe",
+      "sku": "NB-CBC-1L",
+      "title": "Glass Cold Brew Carafe, 1 L",
+      "canonicalUrl": "https://nordicbrew.example/products/cold-brew-carafe",
+      "market": "United States",
+      "currency": "USD",
+      "price": "45.00",
+      "displayCurrency": "USD",
+      "displayPrice": "45.00",
+      "availability": "in_stock",
+      "inventoryStatus": "in_stock",
+      "variantAxes": [
+        "size"
+      ],
+      "variantOptions": {
+        "size": "1 L"
+      },
+      "specifications": {
+        "material": "Borosilicate glass",
+        "capacity": "1 L"
+      },
+      "images": [
+        {
+          "alt": "Glass Cold Brew Carafe, 1 L on a kitchen counter"
+        }
+      ],
+      "productJsonLd": {
+        "@type": "Product",
+        "sku": "NB-CBC-1L",
+        "brand": {
+          "@type": "Brand",
+          "name": "Nordic Brew Co."
+        },
+        "gtin13": "2000000000084",
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.7",
+          "reviewCount": 58
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "45.00",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 30
+          },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "6.00",
+              "currency": "USD"
+            }
+          }
+        }
+      }
+    },
+    {
+      "productId": "glass-server",
+      "sku": "NB-SRV-600",
+      "title": "Glass Coffee Server, 600 mL",
+      "canonicalUrl": "https://nordicbrew.example/products/glass-server",
+      "market": "United States",
+      "currency": "USD",
+      "price": "29.00",
+      "displayCurrency": "USD",
+      "displayPrice": "29.00",
+      "availability": "preorder",
+      "inventoryStatus": "preorder",
+      "variantAxes": [
+        "size"
+      ],
+      "variantOptions": {
+        "size": "600 mL"
+      },
+      "specifications": {},
+      "images": [
+        {
+          "alt": "Glass Coffee Server, 600 Ml on a kitchen counter"
+        }
+      ],
+      "productJsonLd": {
+        "@type": "Product",
+        "sku": "NB-SRV-600",
+        "gtin13": "2000000000091",
+        "offers": {
+          "@type": "Offer",
+          "price": "29.00",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/PreOrder",
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 30
+          },
+          "priceValidUntil": "2026-11-30"
+        }
+      }
+    },
+    {
+      "productId": "gift-set",
+      "sku": "NB-GFT-01",
+      "title": "NORDIC BREW STARTER SET",
+      "canonicalUrl": "https://nordicbrew.example/products/gift-set",
+      "market": "United States",
+      "currency": "USD",
+      "price": "89.95",
+      "displayCurrency": "USD",
+      "displayPrice": "89.95",
+      "availability": "in_stock",
+      "inventoryStatus": "in_stock",
+      "variantAxes": [],
+      "variantOptions": {},
+      "specifications": {
+        "contents": "Dripper, grinder and 100 filters",
+        "giftBox": "Recyclable cardboard"
+      },
+      "images": [
+        {
+          "alt": "Nordic Brew Starter Set on a kitchen counter"
+        }
+      ],
+      "productJsonLd": {
+        "@type": "Product",
+        "sku": "NB-GFT-01",
+        "brand": {
+          "@type": "Brand",
+          "name": "Nordic Brew Co."
+        },
+        "gtin13": "2000000000107",
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.7",
+          "reviewCount": 68
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "89.95",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "US"
+            },
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "6.00",
+              "currency": "USD"
+            }
+          }
+        }
+      },
+      "compareAtPrice": "79.95"
+    },
+    {
+      "productId": "espresso-cup",
+      "sku": "NB-ESP-02",
+      "title": "Stoneware Espresso Cups, Set of 2",
+      "canonicalUrl": "https://nordicbrew.example/products/espresso-cup",
+      "market": "United States",
+      "currency": "USD",
+      "price": "18.00",
+      "displayCurrency": "USD",
+      "displayPrice": "18.00",
+      "availability": "in_stock",
+      "inventoryStatus": null,
+      "variantAxes": [
+        "color",
+        "size"
+      ],
+      "variantOptions": {
+        "color": "Slate"
+      },
+      "specifications": {
+        "capacity": "3 fl oz each"
+      },
+      "images": [
+        {
+          "alt": null
+        }
+      ],
+      "productJsonLd": {
+        "@type": "Product",
+        "brand": {
+          "@type": "Brand",
+          "name": "Nordic Brew Co."
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "18.00",
+          "priceCurrency": "CAD",
+          "availability": "https://schema.org/InStock",
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 30
+          }
+        }
+      }
+    }
+  ]
+}

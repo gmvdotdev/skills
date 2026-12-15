@@ -1,0 +1,7 @@
+{
+  "nordic-clinical":   { "preset": "clinical-white",   "accent": "#14636B" },
+  "botanical-linen":   { "preset": "warm-editorial",   "accent": "#386346" },
+  "sunrise-wellness":  { "preset": "bold-dtc",         "accent": "#B64322" },
+  "slate-studio":      { "preset": "brutalist-stone",  "accent": "#3B5073" },
+  "obsidian-night":    { "preset": "obsidian-keynote", "accent": "#A3DFCE" }
+}

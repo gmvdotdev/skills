@@ -1,0 +1,34 @@
+{
+  "slug": "new-year-routine-tracker-ad",
+  "archetype": "visual-ad-creative",
+  "sidekickSupported": false,
+  "entrypoint": "scripts/create.mjs",
+  "visualNiches": ["supplements", "beauty-skincare", "food-drink"],
+  "adAngle": "feature-callout",
+  "specBadges": ["multi-ratio", "tiktok-safe-zone", "label-fidelity", "zero-api-cost"],
+  "generatesWith": ["Standard SKILL.md", "Multi-Size Image Export"],
+  "demoProduct": "nord-collagen.png",
+  "coverFit": "cover",
+  "createArgs": ["--theme", "nordic-clinical", "--accent", "#14636B", "--ratios", "1:1,4:5,9:16,1200x750", "--auto-fit"],
+  "cover": {
+    "ratio": "16:10",
+    "file": "index-1200x750.html",
+    "width": 1200,
+    "height": 750,
+    "dpr": 1
+  },
+  "layoutGuard": {
+    "enabled": true,
+    "autoFit": true
+  },
+  "ratios": [
+    { "ratio": "1:1", "label": "Meta Feed 1:1", "file": "index-1x1.html", "width": 1080, "height": 1080, "dpr": 1 },
+    { "ratio": "4:5", "label": "Meta Portrait 4:5", "file": "index-4x5.html", "width": 1080, "height": 1350, "dpr": 1, "safeZone": "meta-4x5" },
+    { "ratio": "9:16", "label": "TikTok / Reels 9:16", "file": "index-9x16.html", "width": 1080, "height": 1920, "dpr": 1, "safeZone": "tiktok-9x16" }
+  ],
+  "summaryMetrics": [
+    { "label": "Routine milestones", "value": "Day 1, Day 14 and Day 30" },
+    { "label": "Ad sizes", "value": "Square, portrait and vertical" },
+    { "label": "TikTok", "value": "Room for captions and buttons" }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "style": "asmr-unboxing",
+  "durationSec": 10,
+  "aspect": "9:16",
+  "safeZonePx720x1280": {
+    "leftMinPx": 52,
+    "rightMinPx": 124,
+    "topMinPx": 115,
+    "bottomMinPx": 270
+  },
+  "overlayBeats": [
+    {
+      "id": "beat-1",
+      "role": "launch_headline",
+      "startSec": 0.35,
+      "endSec": 2.55,
+      "placement": "top-safe",
+      "file": "overlays/beat-1.png"
+    },
+    {
+      "id": "beat-2",
+      "role": "stat_callout_1",
+      "startSec": 2.75,
+      "endSec": 5.15,
+      "placement": "bottom-safe",
+      "file": "overlays/beat-2.png"
+    },
+    {
+      "id": "beat-3",
+      "role": "stat_callout_2",
+      "startSec": 5.35,
+      "endSec": 7.55,
+      "placement": "top-safe",
+      "file": "overlays/beat-3.png"
+    },
+    {
+      "id": "beat-4",
+      "role": "price_offer_card",
+      "startSec": 7.75,
+      "endSec": 9.9,
+      "placement": "bottom-safe",
+      "file": "overlays/beat-4.png"
+    }
+  ],
+  "shots": [
+    {
+      "id": "shot-1",
+      "role": "hook",
+      "startSec": 0,
+      "endSec": 2.6,
+      "camera": "Vertical 9:16 cinema macro slow orbital reveal around the headphones centered cleanly on a matte-black architectural stone pedestal",
+      "lighting": "Dramatic obsidian dark studio with warm champagne-gold rim key light grazing the sculpted earcup contours and dark woven headband",
+      "emotion": "Architectural launch anticipation and sculptural calm",
+      "voiceover": "NEW LAUNCH · AURA — SILENCE, REENGINEERED.",
+      "visual": "Sleek slow orbital studio macro shot of the AURA Studio ANC headphones standing upright on a matte-black architectural pedestal, framed squarely in the vertical center with clean dark negative space above and below."
+    },
+    {
+      "id": "shot-2",
+      "role": "emotion_peak",
+      "startSec": 2.6,
+      "endSec": 5.2,
+      "camera": "Smooth stabilized macro push-in glide across the brushed earcup bevel and plush matte-black memory-foam acoustic seal",
+      "lighting": "Precision directional specular rim light highlighting brushed aluminum grain and deep obsidian leatherette cushion texture",
+      "emotion": "Precision acoustic engineering authority",
+      "voiceover": "-48 dB · HYBRID ADAPTIVE ANC",
+      "visual": "Slow macro camera orbit gliding smoothly across the brushed metallic earcup and plush matte-black cushions while warm architectural rim light traces the acoustic silhouette."
+    },
+    {
+      "id": "shot-3",
+      "role": "product_hero",
+      "startSec": 5.2,
+      "endSec": 7.6,
+      "camera": "Refined low-angle studio arc gliding past the stitched charcoal fabric headband, machined slider notches, and rim controls",
+      "lighting": "Sculpted dual-tone dark studio lighting with subtle warm gold rim glow and velvety shadow depth",
+      "emotion": "Enduring tactile craftsmanship and lossless precision",
+      "voiceover": "40 HRS · STUDIO LOSSLESS BATTERY",
+      "visual": "Low-angle orbital showcase highlighting the stitched dark charcoal woven headband, precision slider metal work, and sleek matte-black acoustic contours against a clean obsidian dark backdrop."
+    },
+    {
+      "id": "shot-4",
+      "role": "cta",
+      "startSec": 7.6,
+      "endSec": 10.0,
+      "camera": "Calm three-quarter sculptural pullback settling into balanced hero framing centered in the vertical frame",
+      "lighting": "Balanced luxury architectural studio rim lighting with deep uncluttered obsidian studio backdrop",
+      "emotion": "Confident flagship launch invitation",
+      "voiceover": "$189 (reg. $249) · LAUNCH EDITION · FREE SHIPPING",
+      "visual": "Hero three-quarter studio reveal settling cleanly on the AURA Studio ANC headphones resting on the dark obsidian pedestal with unobstructed upper and lower negative space."
+    }
+  ]
+}

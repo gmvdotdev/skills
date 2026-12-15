@@ -1,0 +1,49 @@
+{
+  "slug": "shopify-storefront-motion-kit",
+  "archetype": "storefront-ui",
+  "testedAt": "2026-12-10T16:26:29.934Z",
+  "runnerHost": "Local Node.js CLI",
+  "runnerRuntime": "Node.js v24.22.1 · Playwright 1.58.0 · Chromium 158.0.8127.108",
+  "durationMs": 41.247,
+  "dataSource": "assets/sample-storefront-motion.json",
+  "assertionsPassed": 40,
+  "assertionsTotal": 40,
+  "sidekickSupported": true,
+  "summaryMetrics": [
+    {
+      "label": "Motion audit score",
+      "value": "100 / 100"
+    },
+    {
+      "label": "Estimated layout shift",
+      "value": "0.000 CLS"
+    },
+    {
+      "label": "Shipping threshold",
+      "value": "$75.00"
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "screenshot",
+      "title": "Storefront motion kit and layout-stability audit preview",
+      "viewport": "desktop",
+      "src": "/proofs/shopify-storefront-motion-kit/desktop.png",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "kind": "screenshot",
+      "title": "Storefront motion kit and layout-stability audit preview",
+      "viewport": "mobile",
+      "src": "/proofs/shopify-storefront-motion-kit/mobile.png",
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "outputFiles": [
+    "gmv-storefront-motion.liquid",
+    "motion-audit.json",
+    "preview.html"
+  ]
+}

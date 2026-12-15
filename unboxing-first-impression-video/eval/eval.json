@@ -1,0 +1,44 @@
+{
+  "slug": "unboxing-first-impression-video",
+  "archetype": "visual-promo-video",
+  "entrypoint": "scripts/create.mjs",
+  "requiresVideoByok": true,
+  "sidekickSupported": false,
+  "visualNiches": ["supplements", "beauty-skincare", "food-drink", "home-living"],
+  "adAngle": "feature-callout",
+  "specBadges": ["byok-video", "tiktok-safe-zone", "label-fidelity"],
+  "generatesWith": ["Standard SKILL.md", "MP4 Video Export"],
+  "demoProduct": "nord-collagen.png",
+  "coverFit": "cover",
+  "createArgs": ["--dry-run"],
+  "cover": { "ratio": "16:10", "file": "cover.webp", "width": 1200, "height": 750, "dpr": 1 },
+  "ratios": [
+    { "ratio": "9:16", "label": "Vertical 9:16 · 10s unboxing for TikTok and Reels", "file": "hover.mp4", "width": 720, "height": 1280, "safeZone": "tiktok-9x16" }
+  ],
+  "video": {
+    "file": "hover.mp4",
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "durationSec": 10,
+    "coverTimeSec": 3.7,
+    "safeZone": "tiktok-9x16"
+  },
+  "layoutGuard": { "enabled": false, "autoFit": false },
+  "summaryMetrics": [
+    { "label": "Reel", "value": "10 seconds of vertical video with stereo sound" },
+    { "label": "First look", "value": "Open the parcel, lift the product, inspect the finish and find its place" },
+    { "label": "Captions", "value": "A separate subtitle file keeps the product in view" }
+  ],
+  "assertions": [
+    { "kind": "exists", "file": "manifest.json" },
+    { "kind": "exists", "file": "hover.mp4" },
+    { "kind": "exists", "file": "cover.webp" },
+    { "kind": "exists", "file": "poster.webp" },
+    { "kind": "exists", "file": "qa-strip.png" },
+    { "kind": "exists", "file": "captions.srt" },
+    { "kind": "exists", "file": "storyboard.json" },
+    { "kind": "exists", "file": "prompt-pack.json" },
+    { "kind": "exists", "file": "video-receipt.json" }
+  ]
+}

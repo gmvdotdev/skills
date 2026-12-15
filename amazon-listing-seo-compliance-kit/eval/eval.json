@@ -1,0 +1,592 @@
+{
+  "slug": "amazon-listing-seo-compliance-kit",
+  "archetype": "storefront-ui",
+  "sidekickSupported": true,
+  "input": {
+    "file": "assets/sample-amazon-listings.csv",
+    "minimumRecords": 12
+  },
+  "outputFiles": [
+    "listing-audit.json",
+    "backend-keywords-rewrite.csv",
+    "dashboard.html"
+  ],
+  "assertions": [
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "backendByteLimit",
+      "equals": 249
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "summary.listingCount",
+      "equals": 12
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "summary.averageScore",
+      "equals": 86.4
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "summary.cleanListingCount",
+      "equals": 3
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "summary.backendOverflowCount",
+      "equals": 3
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "summary.originalBackendBytes",
+      "equals": 1563
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "summary.optimizedBackendBytes",
+      "equals": 1181
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "summary.bytesSaved",
+      "equals": 382
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "summary.peakOptimizedBackendBytes",
+      "equals": 249
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "suppressionRiskCounts",
+      "equals": {
+        "high": 2,
+        "medium": 7,
+        "low": 3
+      }
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "summary.issueCounts",
+      "equals": {
+        "BACKEND_OVERFLOW": 3,
+        "BACKEND_CLEANUP": 4,
+        "FDA_MEDICAL_CLAIM": 1,
+        "EPA_PESTICIDE_CLAIM": 1,
+        "TITLE_ALL_CAPS": 2,
+        "TITLE_PROMOTION": 2,
+        "TITLE_BANNED_SYMBOL": 2,
+        "TITLE_REPEATED_WORD": 1,
+        "BULLET_ALL_CAPS": 1,
+        "BULLET_DUPLICATE": 1,
+        "BULLET_MISSING": 2,
+        "IMAGE_TOO_SMALL_OR_UNKNOWN": 2,
+        "APLUS_NOT_READY": 2
+      }
+    },
+    {
+      "kind": "jsonLength",
+      "file": "listing-audit.json",
+      "path": "asins",
+      "equals": 12
+    },
+    {
+      "kind": "delimitedRows",
+      "file": "backend-keywords-rewrite.csv",
+      "equals": 12
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "asins.0.optimizedBackendBytes",
+      "equals": 50
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "backend-keywords-rewrite.csv",
+      "row": 0,
+      "column": "optimized_bytes",
+      "equals": "50"
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "asins.1.optimizedBackendBytes",
+      "equals": 245
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "backend-keywords-rewrite.csv",
+      "row": 1,
+      "column": "optimized_bytes",
+      "equals": "245"
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "asins.2.optimizedBackendBytes",
+      "equals": 42
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "backend-keywords-rewrite.csv",
+      "row": 2,
+      "column": "optimized_bytes",
+      "equals": "42"
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "asins.3.optimizedBackendBytes",
+      "equals": 49
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "backend-keywords-rewrite.csv",
+      "row": 3,
+      "column": "optimized_bytes",
+      "equals": "49"
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "asins.4.optimizedBackendBytes",
+      "equals": 41
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "backend-keywords-rewrite.csv",
+      "row": 4,
+      "column": "optimized_bytes",
+      "equals": "41"
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "asins.5.optimizedBackendBytes",
+      "equals": 48
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "backend-keywords-rewrite.csv",
+      "row": 5,
+      "column": "optimized_bytes",
+      "equals": "48"
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "asins.6.optimizedBackendBytes",
+      "equals": 37
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "backend-keywords-rewrite.csv",
+      "row": 6,
+      "column": "optimized_bytes",
+      "equals": "37"
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "asins.7.optimizedBackendBytes",
+      "equals": 49
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "backend-keywords-rewrite.csv",
+      "row": 7,
+      "column": "optimized_bytes",
+      "equals": "49"
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "asins.8.optimizedBackendBytes",
+      "equals": 56
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "backend-keywords-rewrite.csv",
+      "row": 8,
+      "column": "optimized_bytes",
+      "equals": "56"
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "asins.9.optimizedBackendBytes",
+      "equals": 67
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "backend-keywords-rewrite.csv",
+      "row": 9,
+      "column": "optimized_bytes",
+      "equals": "67"
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "asins.10.optimizedBackendBytes",
+      "equals": 248
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "backend-keywords-rewrite.csv",
+      "row": 10,
+      "column": "optimized_bytes",
+      "equals": "248"
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "asins.11.optimizedBackendBytes",
+      "equals": 249
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "backend-keywords-rewrite.csv",
+      "row": 11,
+      "column": "optimized_bytes",
+      "equals": "249"
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "asins.0.optimizedBackendKeywords",
+      "equals": "café barista camping origami slowbrew coffeemaker"
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "asins.1.asin",
+      "equals": "B0GS000002"
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "asins.1.sku",
+      "equals": "-GRIND-02"
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "asins.1.originalBackendBytes",
+      "equals": 357
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "asins.1.bytesSaved",
+      "equals": 112
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "asins.1.scores",
+      "equals": {
+        "title": 25,
+        "bullets": 25,
+        "backend": 8,
+        "compliance": 25
+      }
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "asins.1.grade",
+      "equals": "B"
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "asins.1.removedTerms.0",
+      "equals": {
+        "term": "free shipping",
+        "reason": "restricted_claim"
+      }
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "asins.1.removedTerms.1",
+      "equals": {
+        "term": "coffee",
+        "reason": "already_in_listing"
+      }
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "asins.1.removedTerms.3",
+      "equals": {
+        "term": "and",
+        "reason": "stop_word"
+      }
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "asins.1.removedTerms.5",
+      "equals": {
+        "term": "b0zz123456",
+        "reason": "asin"
+      }
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "asins.1.removedTerms.6",
+      "equals": {
+        "term": "cedar peak",
+        "reason": "competitor_brand"
+      }
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "asins.2.issues.0.code",
+      "equals": "FDA_MEDICAL_CLAIM"
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "asins.3.issues.0.code",
+      "equals": "EPA_PESTICIDE_CLAIM"
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "asins.4.issues.3.code",
+      "equals": "TITLE_REPEATED_WORD"
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "asins.4.score",
+      "equals": 69
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "asins.5.issues.3.field",
+      "equals": "bullet_3"
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "asins.6.mainImagePx",
+      "equals": 840
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "asins.6.aplusEnabled",
+      "equals": false
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "asins.7.bulletCharacters.2",
+      "equals": 0
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "asins.8.bulletCharacters.2",
+      "equals": 95
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "asins.10.originalBackendBytes",
+      "equals": 369
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "asins.11.originalBackendBytes",
+      "equals": 390
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "asins.11.optimizedBackendKeywords",
+      "equals": "über naïve café pedestal notebook ergonomics workstation typing elevador ordenador portátil höhenverstellung schreibtisch aufsteller ordenadorportátil ordinateur support inclinable réglable alumínio portátilmesa mesaordenada coworking stöd"
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "asins.0.score",
+      "equals": 100
+    },
+    {
+      "kind": "jsonLength",
+      "file": "listing-audit.json",
+      "path": "asins.0.issues",
+      "equals": 0
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "asins.8.score",
+      "equals": 100
+    },
+    {
+      "kind": "jsonLength",
+      "file": "listing-audit.json",
+      "path": "asins.8.issues",
+      "equals": 0
+    },
+    {
+      "kind": "json",
+      "file": "listing-audit.json",
+      "path": "asins.9.score",
+      "equals": 100
+    },
+    {
+      "kind": "jsonLength",
+      "file": "listing-audit.json",
+      "path": "asins.9.issues",
+      "equals": 0
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "backend-keywords-rewrite.csv",
+      "row": 1,
+      "column": "sku",
+      "equals": "'-GRIND-02"
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "backend-keywords-rewrite.csv",
+      "row": 1,
+      "column": "current_bytes",
+      "equals": "357"
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "backend-keywords-rewrite.csv",
+      "row": 2,
+      "column": "suppression_risk",
+      "equals": "high"
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "backend-keywords-rewrite.csv",
+      "row": 3,
+      "column": "top_compliance_fix",
+      "equals": "Verify EPA registration and label wording, or remove the pesticide claim."
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "backend-keywords-rewrite.csv",
+      "row": 0,
+      "column": "optimized_backend_keywords",
+      "equals": "café barista camping origami slowbrew coffeemaker"
+    },
+    {
+      "kind": "contains",
+      "file": "dashboard.html",
+      "equals": "Amazon listing audit"
+    },
+    {
+      "kind": "contains",
+      "file": "dashboard.html",
+      "equals": "Suppression risk"
+    },
+    {
+      "kind": "contains",
+      "file": "dashboard.html",
+      "equals": "Backend byte overflow"
+    },
+    {
+      "kind": "contains",
+      "file": "dashboard.html",
+      "equals": "Listing compliance"
+    },
+    {
+      "kind": "contains",
+      "file": "dashboard.html",
+      "equals": "default-src 'none'"
+    }
+  ],
+  "summaryMetrics": [
+    {
+      "label": "Average listing score",
+      "file": "listing-audit.json",
+      "path": "summary.averageScore"
+    },
+    {
+      "label": "Listings over the byte limit",
+      "file": "listing-audit.json",
+      "path": "summary.backendOverflowCount"
+    },
+    {
+      "label": "Listings with high suppression risk",
+      "file": "listing-audit.json",
+      "path": "suppressionRiskCounts.high"
+    }
+  ],
+  "screenshot": {
+    "file": "dashboard.html",
+    "title": "Amazon listing compliance dashboard",
+    "viewports": [
+      {
+        "viewport": "desktop",
+        "width": 1280,
+        "height": 800
+      },
+      {
+        "viewport": "mobile",
+        "width": 390,
+        "height": 844
+      }
+    ],
+    "checks": [
+      {
+        "selector": "h1",
+        "action": "text",
+        "equals": "Amazon listing audit"
+      },
+      {
+        "selector": ".metric",
+        "action": "count",
+        "equals": 4
+      },
+      {
+        "selector": ".risk-key li",
+        "action": "count",
+        "equals": 3
+      },
+      {
+        "selector": ".overflow-list li",
+        "action": "count",
+        "equals": 3
+      },
+      {
+        "selector": "#listings tbody tr",
+        "action": "count",
+        "equals": 12
+      },
+      {
+        "selector": "script, iframe, link[rel=\"stylesheet\"]",
+        "action": "count",
+        "equals": 0
+      }
+    ]
+  }
+}

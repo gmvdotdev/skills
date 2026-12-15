@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>30-Day Routine Tracker</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      width: var(--canvas-width);
+      height: var(--canvas-height);
+      font: 500 1.2em/1.2 var(--font-sans);
+      color: var(--ink);
+    }
+    main {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      height: 100%;
+      padding: 46px 52px;
+      display: grid;
+      --headline-size: 102px;
+      grid-template-areas: "mast mast" "title title" "steps photo" "habit habit" "offer offer";
+      grid-template-rows: auto auto 1fr auto auto;
+      grid-template-columns: 47% 53%;
+      row-gap: 26px;
+      background:
+        radial-gradient(ellipse at 93% 60%, color-mix(in srgb, var(--accent) 19%, transparent), transparent 60%),
+        linear-gradient(135deg, var(--bg) 20%, var(--surface-alt));
+    }
+    .tide {
+      position: absolute;
+      z-index: -1;
+      inset: auto 0 0;
+      width: 100%;
+      height: 55%;
+      fill: none;
+      stroke: var(--accent-text);
+      stroke-width: 1.2;
+      opacity: .14;
+      mask-image: linear-gradient(black 34%, transparent 76%);
+    }
+    header, footer, .habit, .offer, .cta, .brand, .dots {
+      display: flex;
+      align-items: center;
+    }
+    header { grid-area: mast; gap: 24px; }
+    .rule { flex: 1; height: 1px; background: currentColor; opacity: .26; }
+    .brand { gap: 12px; font-size: 36px; font-weight: 850; letter-spacing: .075em; }
+    .brand svg { width: 45px; color: var(--accent-text); }
+    .eyebrow, h2, .counter, figcaption {
+      font-family: var(--font-mono);
+      font-weight: 650;
+      text-transform: uppercase;
+      letter-spacing: .075em;
+    }
+    .eyebrow {
+      padding: 12px 21px;
+      border-radius: 40px;
+      background: var(--badge-bg);
+      color: var(--badge-fg);
+      font-size: 18px;
+    }
+    /* The linen theme uses a wider serif face. */
+    main[data-theme="warm-editorial"] { --type-scale: .84; }
+    h1 {
+      grid-area: title;
+      font: 760 calc(var(--headline-size) * var(--type-scale, 1))/1.06 var(--font-display);
+      letter-spacing: -.027em;
+      word-spacing: .04em;
+      text-wrap: balance;
+      max-height: 2.36em;
+      padding-bottom: .16em;
+      color: var(--accent-text);
+    }
+    h1::first-line { color: var(--ink); }
+    .timeline {
+      grid-area: steps;
+      display: grid;
+      position: relative;
+      grid-template-rows: repeat(3, 1fr);
+      gap: 18px;
+      margin-block: 14px;
+      --icon: 68px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      inset: 14% auto 14% calc(var(--icon) / 2 - 1px);
+      width: 2px;
+      background: var(--accent-text);
+    }
+    article {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      position: relative;
+    }
+    .icon {
+      flex: none;
+      width: var(--icon);
+      height: var(--icon);
+      padding: 15px;
+      border-radius: 50%;
+      color: var(--on-accent);
+      background: var(--accent);
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.65;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    [data-slot] { min-width: 0; }
+    .card {
+      flex: 1;
+      min-width: 0;
+      background: var(--bg);
+      border-radius: 18px;
+      padding: 16px 24px;
+      align-self: stretch;
+      display: grid;
+      align-content: center;
+      gap: 7px;
+      box-shadow: 0 8px 28px color-mix(in srgb, var(--shadow-color) 32%, transparent);
+    }
+    h2 { color: var(--accent-text); font-size: 19px; }
+    p { font-size: 31px; line-height: 1.12; font-weight: 650; letter-spacing: -.025em; text-wrap: balance; }
+    figure {
+      grid-area: photo;
+      display: grid;
+      grid-template-rows: minmax(280px, 1fr) auto;
+      min-height: 0;
+      margin-left: 12px;
+    }
+    .stage { min-height: 0; }
+    .stage::before {
+      content: "";
+      position: absolute;
+      width: 86%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: linear-gradient(155deg, var(--bg), color-mix(in srgb, var(--accent) 24%, transparent));
+      outline: 1px solid color-mix(in srgb, var(--accent-text) 26%, transparent);
+      outline-offset: 14px;
+    }
+    .stage img[data-media] {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(4px 6px 4px #10162121) drop-shadow(16px 21px 14px #10162130);
+    }
+    figcaption { text-align: center; font-size: 17px; padding-top: 14px; }
+    .habit { grid-area: habit; gap: 22px; padding: 15px 0; }
+    .counter { font-size: 17px; letter-spacing: .025em; }
+    .dots { flex: 1; justify-content: space-between; }
+    .dots i {
+      display: grid;
+      place-content: center;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      border: 2px solid var(--accent-text);
+    }
+    .dots i:nth-child(5n+6) { margin-left: 6px; }
+    .dots i:nth-child(-n+28) { background: var(--accent-text); }
+    .dots i:nth-child(-n+28)::after {
+      content: "";
+      width: 8px;
+      height: 4px;
+      border: solid var(--bg);
+      border-width: 0 0 2px 2px;
+      transform: translateY(-1px) rotate(-45deg);
+    }
+    footer {
+      grid-area: offer;
+      padding: 18px 19px 18px 30px;
+      border-radius: 20px;
+      color: var(--bg);
+      background: var(--ink);
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .offer { font-weight: 700; font-size: 23px; gap: 12px; }
+    .offer::before { content: "·"; order: 1; }
+    .price { order: 2; }
+    .cta {
+      justify-content: center;
+      gap: 15px;
+      padding: 16px 24px;
+      color: var(--on-accent);
+      background: var(--accent);
+      border-radius: 40px;
+      font-size: 23px;
+      font-weight: 700;
+    }
+    .cta svg { width: 25px; flex: none; }
+
+    html[data-ratio="1:1"] main { row-gap: 20px; }
+    html[data-ratio="4:5"] main { padding-block: 66px; row-gap: 44px; grid-template-columns: 44% 56%; }
+    html[data-ratio="4:5"] h1 { --headline-size: 110px; }
+    html[data-ratio="4:5"] .timeline { gap: 28px; }
+    html[data-ratio="4:5"] p { font-size: 34px; }
+    html[data-ratio="4:5"] h2 { font-size: 22px; }
+
+    /* Leave space on the right and below for TikTok controls and captions. */
+    html[data-ratio="9:16"] main {
+      padding: 108px 184px 376px 56px;
+      row-gap: 26px;
+      grid-template-areas: "mast" "title" "photo" "steps" "habit" "offer";
+      grid-template-columns: 100%;
+      grid-template-rows: auto auto 1fr auto auto auto;
+    }
+    html[data-ratio="9:16"] h1 { --headline-size: 94px; text-align: center; }
+    html[data-ratio="9:16"] figure { margin: 0; }
+    html[data-ratio="9:16"] .stage::before { width: 53%; }
+    html[data-ratio="9:16"] figcaption { padding-top: 12px; font-size: 20px; }
+    html[data-ratio="9:16"] .timeline {
+      grid-template: auto / repeat(3, 1fr);
+      gap: 14px;
+      --icon: 60px;
+      margin: 4px 0 0;
+    }
+    html[data-ratio="9:16"] .timeline::before {
+      inset: calc(var(--icon) / 2 - 1px) 15% auto;
+      height: 2px;
+      width: auto;
+    }
+    html[data-ratio="9:16"] article { flex-direction: column; gap: 14px; text-align: center; }
+    html[data-ratio="9:16"] .card { padding: 22px 12px; gap: 10px; }
+    html[data-ratio="9:16"] p { font-size: 29px; }
+    html[data-ratio="9:16"] .habit { flex-direction: column; align-items: stretch; }
+    html[data-ratio="9:16"] .counter { font-size: 24px; }
+    html[data-ratio="9:16"] .dots i { width: 22px; height: 22px; }
+    html[data-ratio="9:16"] .offer { flex-direction: column; align-items: start; gap: 6px; font-size: 27px; }
+    html[data-ratio="9:16"] .offer::before { display: none; }
+    html[data-ratio="9:16"] footer { padding: 30px; }
+    html[data-ratio="9:16"] .cta { font-size: 27px; padding: 20px 30px; }
+
+    html[data-ratio="1200x750"] main {
+      padding: 30px 44px;
+      grid-template-areas: "mast mast" "title photo" "steps photo" "habit habit" "offer offer";
+      grid-template-columns: 54% 46%;
+      row-gap: 16px;
+    }
+    html[data-ratio="1200x750"] h1 { --headline-size: 68px; }
+    html[data-ratio="1200x750"] .timeline { margin: 0; gap: 12px; --icon: 60px; }
+    html[data-ratio="1200x750"] .card { padding-block: 10px; gap: 4px; }
+    html[data-ratio="1200x750"] p { font-size: 28px; }
+    html[data-ratio="1200x750"] h2 { font-size: 17px; }
+    html[data-ratio="1200x750"] .stage::before { width: 76%; }
+    html[data-ratio="1200x750"] figcaption { padding-top: 4px; }
+    html[data-ratio="1200x750"] .habit { padding: 8px 0; }
+    html[data-ratio="1200x750"] footer { padding-block: 12px; }
+  </style>
+</head>
+<body>
+  <main data-canvas="true" data-theme="{{themePreset}}">
+    <svg class="tide" viewBox="0 0 1080 600" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <path id="wave" d="M-10 140 C390 0 560 550 1090 10"/>
+        <g id="ripples">
+          <use href="#wave"/><use href="#wave" y="12"/><use href="#wave" y="24"/>
+          <use href="#wave" y="36"/><use href="#wave" y="48"/><use href="#wave" y="60"/>
+        </g>
+      </defs>
+      <use href="#ripples"/><use href="#ripples" y="72"/><use href="#ripples" y="144"/>
+    </svg>
+
+    <header data-guard-box="mast">
+      <div class="brand">
+        <svg viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="3.5" aria-hidden="true">
+          <path d="M2 15Q13 -4 24 15T46 15M2 24Q13 5 24 24T46 24"/>
+        </svg>
+        <span data-slot="brand">{{brand}}</span>
+      </div>
+      <div class="rule"></div>
+      <div class="eyebrow" data-slot="eyebrow">{{eyebrow}}</div>
+    </header>
+    <h1 data-slot="headline" data-auto-fit-text="true">{{headline}}</h1>
+
+    <section class="timeline" data-guard-box="timeline">
+      <article data-guard-box="first">
+        <svg class="icon" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M4 12H23V18A9.5 9.5 0 0 1 4 18ZM23 13H25A4 4 0 0 1 25 21H23M10 8C13 5 8 5 11 2M16 8C19 5 14 5 17 2M4 28H24"/>
+        </svg>
+        <div class="card">
+          <h2 data-slot="day1Title">{{day1Title}}</h2>
+          <p data-slot="day1Detail">{{day1Detail}}</p>
+        </div>
+      </article>
+      <article data-guard-box="middle">
+        <svg class="icon" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M16 2C13 8 6 13 6 19A10 10 0 0 0 26 19C26 13 19 8 16 2ZM11 19Q11 23 15 24"/>
+        </svg>
+        <div class="card">
+          <h2 data-slot="day14Title">{{day14Title}}</h2>
+          <p data-slot="day14Detail">{{day14Detail}}</p>
+        </div>
+      </article>
+      <article data-guard-box="last">
+        <svg class="icon" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M13 6Q14 16 24 17Q14 18 13 29Q12 18 2 17Q12 16 13 6ZM25 2Q25 7 30 7Q25 7 25 12Q25 7 20 7Q25 7 25 2ZM25 23V29M22 26H28"/>
+        </svg>
+        <div class="card">
+          <h2 data-slot="day30Title">{{day30Title}}</h2>
+          <p data-slot="day30Detail">{{day30Detail}}</p>
+        </div>
+      </article>
+    </section>
+
+    <figure data-guard-box="product">
+      <div class="vsk-product-stage stage" data-guard-box="media-product" data-fit="contain">
+        <img data-media="product" src="{{media.product}}" alt="Product photo">
+      </div>
+      <figcaption data-slot="productName">{{productName}}</figcaption>
+    </figure>
+
+    <section class="habit" data-guard-box="habit">
+      <div class="counter" data-guard-text="progress">28/30 days checked</div>
+      <div class="dots" aria-hidden="true"><!-- days --></div>
+    </section>
+
+    <footer data-guard-box="offer">
+      <div class="offer">
+        <span data-slot="offerLine">{{offerLine}}</span>
+        <span class="price" data-slot="price">{{price}}</span>
+      </div>
+      <div class="cta">
+        <span data-slot="cta">{{cta}}</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M2 12H21M13 4L21 12L13 20"/>
+        </svg>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

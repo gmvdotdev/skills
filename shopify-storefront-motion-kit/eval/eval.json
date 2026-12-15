@@ -1,0 +1,259 @@
+{
+  "slug": "shopify-storefront-motion-kit",
+  "archetype": "storefront-ui",
+  "sidekickSupported": true,
+  "input": {
+    "file": "assets/sample-storefront-motion.json",
+    "minimumRecords": 12,
+    "records": "shippingScenarios"
+  },
+  "outputFiles": [
+    "gmv-storefront-motion.liquid",
+    "motion-audit.json",
+    "preview.html"
+  ],
+  "assertions": [
+    {
+      "kind": "json",
+      "file": "motion-audit.json",
+      "path": "brand",
+      "equals": "KOVA Studio"
+    },
+    {
+      "kind": "json",
+      "file": "motion-audit.json",
+      "path": "score",
+      "equals": 100
+    },
+    {
+      "kind": "json",
+      "file": "motion-audit.json",
+      "path": "grade",
+      "equals": "A+"
+    },
+    {
+      "kind": "json",
+      "file": "motion-audit.json",
+      "path": "estimatedCls",
+      "equals": 0
+    },
+    {
+      "kind": "json",
+      "file": "motion-audit.json",
+      "path": "compositedOnly",
+      "equals": true
+    },
+    {
+      "kind": "json",
+      "file": "motion-audit.json",
+      "path": "reducedMotionCovered",
+      "equals": true
+    },
+    {
+      "kind": "json",
+      "file": "motion-audit.json",
+      "path": "aspectLockVerified",
+      "equals": true
+    },
+    {
+      "kind": "json",
+      "file": "motion-audit.json",
+      "path": "touchTiltDisabled",
+      "equals": true
+    },
+    {
+      "kind": "json",
+      "file": "motion-audit.json",
+      "path": "layoutThrashingViolations",
+      "equals": 0
+    },
+    {
+      "kind": "json",
+      "file": "motion-audit.json",
+      "path": "violationCount",
+      "equals": 0
+    },
+    {
+      "kind": "json",
+      "file": "motion-audit.json",
+      "path": "moduleCount",
+      "equals": 4
+    },
+    {
+      "kind": "json",
+      "file": "motion-audit.json",
+      "path": "shippingThresholdCents",
+      "equals": 7500
+    },
+    {
+      "kind": "json",
+      "file": "motion-audit.json",
+      "path": "activeCart",
+      "equals": {
+        "subtotalCents": 6450,
+        "remainingCents": 1050,
+        "progressPct": 86,
+        "scaleX": 0.86,
+        "status": "almost-there",
+        "eligible": false
+      }
+    },
+    {
+      "kind": "json",
+      "file": "motion-audit.json",
+      "path": "shippingScenarios.0.remainingCents",
+      "equals": 3700
+    },
+    {
+      "kind": "json",
+      "file": "motion-audit.json",
+      "path": "shippingScenarios.0.progressPct",
+      "equals": 50.67
+    },
+    {
+      "kind": "json",
+      "file": "motion-audit.json",
+      "path": "shippingScenarios.1.remainingCents",
+      "equals": 1050
+    },
+    {
+      "kind": "json",
+      "file": "motion-audit.json",
+      "path": "shippingScenarios.2.eligible",
+      "equals": true
+    },
+    {
+      "kind": "json",
+      "file": "motion-audit.json",
+      "path": "shippingScenarios.8.remainingCents",
+      "equals": 1
+    },
+    {
+      "kind": "json",
+      "file": "motion-audit.json",
+      "path": "shippingScenarios.9.eligible",
+      "equals": true
+    },
+    {
+      "kind": "json",
+      "file": "motion-audit.json",
+      "path": "shippingScenarios.11.progressPct",
+      "equals": null
+    },
+    {
+      "kind": "jsonLength",
+      "file": "motion-audit.json",
+      "path": "shippingScenarios",
+      "equals": 12
+    },
+    {
+      "kind": "json",
+      "file": "motion-audit.json",
+      "path": "byteBudget.jsWithinBudget",
+      "equals": true
+    },
+    {
+      "kind": "liquidSchema",
+      "file": "gmv-storefront-motion.liquid",
+      "path": "name",
+      "equals": "GMV Storefront Motion Kit"
+    },
+    {
+      "kind": "liquidSchema",
+      "file": "gmv-storefront-motion.liquid",
+      "path": "enabled_on.templates",
+      "equals": [
+        "index",
+        "collection",
+        "product",
+        "cart"
+      ]
+    },
+    {
+      "kind": "contains",
+      "file": "gmv-storefront-motion.liquid",
+      "equals": "cart.total_price"
+    },
+    {
+      "kind": "contains",
+      "file": "gmv-storefront-motion.liquid",
+      "equals": "prefers-reduced-motion: reduce"
+    },
+    {
+      "kind": "contains",
+      "file": "gmv-storefront-motion.liquid",
+      "equals": "scaleX("
+    },
+    {
+      "kind": "contains",
+      "file": "preview.html",
+      "equals": "KOVA Studio"
+    }
+  ],
+  "summaryMetrics": [
+    {
+      "label": "Motion audit score",
+      "file": "motion-audit.json",
+      "path": "scoreLabel"
+    },
+    {
+      "label": "Estimated layout shift",
+      "file": "motion-audit.json",
+      "path": "clsLabel"
+    },
+    {
+      "label": "Shipping threshold",
+      "file": "motion-audit.json",
+      "path": "shippingThresholdCents",
+      "format": "usdCents"
+    }
+  ],
+  "screenshot": {
+    "file": "preview.html",
+    "title": "Storefront motion kit and layout-stability audit preview",
+    "viewports": [
+      {
+        "viewport": "desktop",
+        "width": 1280,
+        "height": 800
+      },
+      {
+        "viewport": "mobile",
+        "width": 390,
+        "height": 844
+      }
+    ],
+    "checks": [
+      {
+        "selector": "h1",
+        "action": "text",
+        "equals": "Zero-CLS Storefront Motion Kit"
+      },
+      {
+        "selector": ".audit-kpi",
+        "action": "count",
+        "equals": 4
+      },
+      {
+        "selector": "[data-gmv-motion-card]",
+        "action": "count",
+        "equals": 4
+      },
+      {
+        "selector": "[data-gmv-motion-atc]",
+        "action": "visible",
+        "equals": true
+      },
+      {
+        "selector": "[data-gmv-motion-meter]",
+        "action": "visible",
+        "equals": true
+      },
+      {
+        "selector": "[data-gmv-motion-marquee]",
+        "action": "visible",
+        "equals": true
+      }
+    ]
+  }
+}

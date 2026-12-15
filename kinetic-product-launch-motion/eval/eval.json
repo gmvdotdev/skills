@@ -1,0 +1,149 @@
+{
+  "slug": "kinetic-product-launch-motion",
+  "archetype": "visual-promo-video",
+  "entrypoint": "scripts/create.mjs",
+  "requiresVideoByok": true,
+  "sidekickSupported": false,
+  "visualNiches": [
+    "tech-gadgets",
+    "home-living",
+    "outdoor-sports",
+    "beauty-skincare"
+  ],
+  "adAngle": "feature-callout",
+  "specBadges": [
+    "byok-video",
+    "tiktok-safe-zone",
+    "label-fidelity"
+  ],
+  "generatesWith": [
+    "Standard SKILL.md",
+    "MP4 Video Export"
+  ],
+  "demoProduct": "aura-headphones.png",
+  "coverFit": "cover",
+  "createArgs": [
+    "--dry-run"
+  ],
+  "cover": {
+    "ratio": "16:10",
+    "file": "cover.webp",
+    "width": 1200,
+    "height": 750,
+    "dpr": 1
+  },
+  "ratios": [
+    {
+      "ratio": "9:16",
+      "label": "Vertical 9:16 · 10s Hybrid Motion MP4 (TikTok / Reels)",
+      "file": "hover.mp4",
+      "width": 720,
+      "height": 1280,
+      "safeZone": "tiktok-9x16"
+    }
+  ],
+  "video": {
+    "file": "hover.mp4",
+    "width": 720,
+    "height": 1280,
+    "fps": 24,
+    "durationSec": 10,
+    "coverTimeSec": 1.4,
+    "safeZone": "tiktok-9x16"
+  },
+  "layoutGuard": {
+    "enabled": false,
+    "autoFit": false
+  },
+  "assertions": [
+    {
+      "id": "manifest-dry-run-mode",
+      "file": "manifest.json",
+      "kind": "json",
+      "path": "mode",
+      "equals": "dry-run"
+    },
+    {
+      "id": "manifest-overlay-count",
+      "file": "manifest.json",
+      "kind": "jsonLength",
+      "path": "overlays",
+      "equals": 4
+    },
+    {
+      "id": "hover-mp4-video",
+      "file": "hover.mp4",
+      "kind": "video",
+      "codec": "h264",
+      "pixFmt": "yuv420p",
+      "width": 720,
+      "height": 1280,
+      "audioCodec": "aac",
+      "maxBytes": 2621440
+    },
+    {
+      "id": "cover-webp-landscape",
+      "file": "cover.webp",
+      "kind": "image",
+      "width": 1200,
+      "height": 750,
+      "maxBytes": 122880
+    },
+    {
+      "id": "poster-webp-vertical",
+      "file": "poster.webp",
+      "kind": "image",
+      "width": 720,
+      "height": 1280,
+      "maxBytes": 122880
+    },
+    {
+      "id": "qa-strip-png",
+      "file": "qa-strip.png",
+      "kind": "image",
+      "format": "png"
+    },
+    {
+      "id": "captions-srt-sync",
+      "file": "captions.srt",
+      "kind": "contains",
+      "equals": "-48 dB"
+    },
+    {
+      "id": "overlay-beat-1-png",
+      "file": "overlays/beat-1.png",
+      "kind": "image",
+      "width": 720,
+      "height": 1280,
+      "format": "png"
+    },
+    {
+      "id": "overlay-beat-4-png",
+      "file": "overlays/beat-4.png",
+      "kind": "image",
+      "width": 720,
+      "height": 1280,
+      "format": "png"
+    },
+    {
+      "id": "prompt-txt-no-text-guard",
+      "file": "prompt.txt",
+      "kind": "contains",
+      "equals": "STRICTLY NO burned-in text"
+    }
+  ],
+  "summaryMetrics": [
+    {
+      "label": "Hybrid motion",
+      "value": "10s stereo studio cinema + 4 beat-synced kinetic typography beats"
+    },
+    {
+      "label": "Zero-typo pricing",
+      "value": "Crisp TikTok-safe-zone spec callouts and launch price card ($189 vs $249)"
+    },
+    {
+      "label": "Dual-mode workflow",
+      "value": "Live video API generation or $0 offline compositing onto any studio clip"
+    }
+  ]
+}

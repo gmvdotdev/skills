@@ -1,0 +1,620 @@
+{
+  "slug": "ecommerce-analytics-ga4-utm-audit",
+  "archetype": "storefront-ui",
+  "sidekickSupported": true,
+  "input": {
+    "file": "assets/sample-analytics-snapshot.json",
+    "records": "events",
+    "minimumRecords": 18
+  },
+  "outputFiles": [
+    "analytics-audit.json",
+    "tracking-fix-backlog.csv",
+    "dashboard.html"
+  ],
+  "assertions": [
+    {
+      "kind": "json",
+      "file": "analytics-audit.json",
+      "path": "overallScore",
+      "equals": 64
+    },
+    {
+      "kind": "json",
+      "file": "analytics-audit.json",
+      "path": "grade",
+      "equals": "D"
+    },
+    {
+      "kind": "json",
+      "file": "analytics-audit.json",
+      "path": "measurementTier",
+      "equals": "At risk"
+    },
+    {
+      "kind": "json",
+      "file": "analytics-audit.json",
+      "path": "pillarScores",
+      "equals": {
+        "funnel": 24,
+        "transactions": 11,
+        "utm": 5,
+        "consent": 10,
+        "tags": 14
+      }
+    },
+    {
+      "kind": "json",
+      "file": "analytics-audit.json",
+      "path": "counts",
+      "equals": {
+        "events": 18,
+        "orders": 12,
+        "campaigns": 14
+      }
+    },
+    {
+      "kind": "json",
+      "file": "analytics-audit.json",
+      "path": "funnelCounts",
+      "equals": {
+        "view_item": 2,
+        "add_to_cart": 2,
+        "begin_checkout": 1,
+        "purchase": 13
+      }
+    },
+    {
+      "kind": "json",
+      "file": "analytics-audit.json",
+      "path": "purchaseChecks.0.itemSumCents",
+      "equals": 14800
+    },
+    {
+      "kind": "json",
+      "file": "analytics-audit.json",
+      "path": "purchaseChecks.0.withTaxAndShippingCents",
+      "equals": 15762
+    },
+    {
+      "kind": "json",
+      "file": "analytics-audit.json",
+      "path": "purchaseChecks.2.itemSumCents",
+      "equals": 10240
+    },
+    {
+      "kind": "json",
+      "file": "analytics-audit.json",
+      "path": "purchaseChecks.2.itemDifferenceCents",
+      "equals": 0
+    },
+    {
+      "kind": "json",
+      "file": "analytics-audit.json",
+      "path": "purchaseChecks.6.withTaxAndShippingCents",
+      "equals": 5757
+    },
+    {
+      "kind": "json",
+      "file": "analytics-audit.json",
+      "path": "purchaseChecks.8.counted",
+      "equals": true
+    },
+    {
+      "kind": "json",
+      "file": "analytics-audit.json",
+      "path": "purchaseChecks.8.transactionId",
+      "equals": "SA-8408"
+    },
+    {
+      "kind": "json",
+      "file": "analytics-audit.json",
+      "path": "duplicateTransactions.0",
+      "equals": {
+        "transactionId": "SA-8401",
+        "fires": 2,
+        "extraRevenueCents": 14800
+      }
+    },
+    {
+      "kind": "json",
+      "file": "analytics-audit.json",
+      "path": "revenueReconciliation.storeRevenueCents",
+      "equals": 150375
+    },
+    {
+      "kind": "json",
+      "file": "analytics-audit.json",
+      "path": "revenueReconciliation.ga4RevenueCents",
+      "equals": 165175
+    },
+    {
+      "kind": "json",
+      "file": "analytics-audit.json",
+      "path": "revenueReconciliation.ga4DiscrepancyBps",
+      "equals": 984
+    },
+    {
+      "kind": "json",
+      "file": "analytics-audit.json",
+      "path": "revenueReconciliation.variance",
+      "equals": "warning"
+    },
+    {
+      "kind": "json",
+      "file": "analytics-audit.json",
+      "path": "revenueReconciliation.differenceCents",
+      "equals": 14800
+    },
+    {
+      "kind": "json",
+      "file": "analytics-audit.json",
+      "path": "revenueReconciliation.duplicateRevenueCents",
+      "equals": 14800
+    },
+    {
+      "kind": "json",
+      "file": "analytics-audit.json",
+      "path": "revenueReconciliation.deduplicatedRevenueCents",
+      "equals": 150375
+    },
+    {
+      "kind": "json",
+      "file": "analytics-audit.json",
+      "path": "revenueReconciliation.deduplicatedDifferenceCents",
+      "equals": 0
+    },
+    {
+      "kind": "json",
+      "file": "analytics-audit.json",
+      "path": "revenueReconciliation.inferredCurrencyPurchases",
+      "equals": 1
+    },
+    {
+      "kind": "json",
+      "file": "analytics-audit.json",
+      "path": "revenueReconciliation.excludedPurchases",
+      "equals": 0
+    },
+    {
+      "kind": "json",
+      "file": "analytics-audit.json",
+      "path": "sessions",
+      "equals": {
+        "total": 1000,
+        "direct": 286,
+        "notSet": 52,
+        "selfReferrals": 0,
+        "darkSocialBps": 3380
+      }
+    },
+    {
+      "kind": "json",
+      "file": "analytics-audit.json",
+      "path": "utmViolations.0.issue_code",
+      "equals": "URL_PII"
+    },
+    {
+      "kind": "json",
+      "file": "analytics-audit.json",
+      "path": "utmViolations.0.affected_scope",
+      "equals": "Link 4"
+    },
+    {
+      "kind": "json",
+      "file": "analytics-audit.json",
+      "path": "utmViolations.1.issue_code",
+      "equals": "INTERNAL_UTM"
+    },
+    {
+      "kind": "json",
+      "file": "analytics-audit.json",
+      "path": "utmViolations.1.affected_scope",
+      "equals": "Link 3"
+    },
+    {
+      "kind": "json",
+      "file": "analytics-audit.json",
+      "path": "utmViolations.2.issue_code",
+      "equals": "UTM_CASE"
+    },
+    {
+      "kind": "json",
+      "file": "analytics-audit.json",
+      "path": "utmViolations.3.issue_code",
+      "equals": "UTM_CASE"
+    },
+    {
+      "kind": "json",
+      "file": "analytics-audit.json",
+      "path": "utmViolations.4.issue_code",
+      "equals": "DARK_SOCIAL"
+    },
+    {
+      "kind": "json",
+      "file": "analytics-audit.json",
+      "path": "defaultBeforeConfig",
+      "equals": true
+    },
+    {
+      "kind": "json",
+      "file": "analytics-audit.json",
+      "path": "consentModeMatrix.ad_storage",
+      "equals": {
+        "EEA": "denied",
+        "UK": "denied",
+        "status": "Denied"
+      }
+    },
+    {
+      "kind": "json",
+      "file": "analytics-audit.json",
+      "path": "consentModeMatrix.analytics_storage",
+      "equals": {
+        "EEA": "denied",
+        "UK": "denied",
+        "status": "Denied"
+      }
+    },
+    {
+      "kind": "json",
+      "file": "analytics-audit.json",
+      "path": "consentModeMatrix.ad_user_data",
+      "equals": {
+        "EEA": "missing",
+        "UK": "missing",
+        "status": "Missing"
+      }
+    },
+    {
+      "kind": "json",
+      "file": "analytics-audit.json",
+      "path": "consentModeMatrix.ad_personalization",
+      "equals": {
+        "EEA": "missing",
+        "UK": "missing",
+        "status": "Missing"
+      }
+    },
+    {
+      "kind": "json",
+      "file": "analytics-audit.json",
+      "path": "criticalBlockers.0.issue_code",
+      "equals": "DUPLICATE_TRANSACTION"
+    },
+    {
+      "kind": "json",
+      "file": "analytics-audit.json",
+      "path": "criticalBlockers.1.issue_code",
+      "equals": "URL_PII"
+    },
+    {
+      "kind": "json",
+      "file": "analytics-audit.json",
+      "path": "quickWins.0.affected_scope",
+      "equals": "Link 1"
+    },
+    {
+      "kind": "json",
+      "file": "analytics-audit.json",
+      "path": "quickWins.1.affected_scope",
+      "equals": "Link 2"
+    },
+    {
+      "kind": "jsonLength",
+      "file": "analytics-audit.json",
+      "path": "purchaseChecks",
+      "equals": 13
+    },
+    {
+      "kind": "jsonLength",
+      "file": "analytics-audit.json",
+      "path": "duplicateTransactions",
+      "equals": 1
+    },
+    {
+      "kind": "jsonLength",
+      "file": "analytics-audit.json",
+      "path": "utmViolations",
+      "equals": 5
+    },
+    {
+      "kind": "jsonLength",
+      "file": "analytics-audit.json",
+      "path": "criticalBlockers",
+      "equals": 4
+    },
+    {
+      "kind": "jsonLength",
+      "file": "analytics-audit.json",
+      "path": "quickWins",
+      "equals": 3
+    },
+    {
+      "kind": "jsonLength",
+      "file": "analytics-audit.json",
+      "path": "findings",
+      "equals": 10
+    },
+    {
+      "kind": "delimitedRows",
+      "file": "tracking-fix-backlog.csv",
+      "equals": 10
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "tracking-fix-backlog.csv",
+      "row": 0,
+      "column": "priority",
+      "equals": "P0"
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "tracking-fix-backlog.csv",
+      "row": 0,
+      "column": "issue_code",
+      "equals": "DUPLICATE_TRANSACTION"
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "tracking-fix-backlog.csv",
+      "row": 0,
+      "column": "affected_scope",
+      "equals": "SA-8401"
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "tracking-fix-backlog.csv",
+      "row": 0,
+      "column": "revenue_accuracy_impact",
+      "equals": "Overstated revenue"
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "tracking-fix-backlog.csv",
+      "row": 1,
+      "column": "issue_code",
+      "equals": "URL_PII"
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "tracking-fix-backlog.csv",
+      "row": 1,
+      "column": "recommended_fix",
+      "equals": "Remove personal fields from the query string."
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "tracking-fix-backlog.csv",
+      "row": 2,
+      "column": "pillar",
+      "equals": "consent"
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "tracking-fix-backlog.csv",
+      "row": 2,
+      "column": "affected_scope",
+      "equals": "ad_user_data"
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "tracking-fix-backlog.csv",
+      "row": 3,
+      "column": "affected_scope",
+      "equals": "ad_personalization"
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "tracking-fix-backlog.csv",
+      "row": 4,
+      "column": "issue_code",
+      "equals": "MISSING_CURRENCY"
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "tracking-fix-backlog.csv",
+      "row": 4,
+      "column": "affected_scope",
+      "equals": "SA-8408"
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "tracking-fix-backlog.csv",
+      "row": 5,
+      "column": "priority",
+      "equals": "P1"
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "tracking-fix-backlog.csv",
+      "row": 5,
+      "column": "issue_code",
+      "equals": "REVENUE_VARIANCE"
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "tracking-fix-backlog.csv",
+      "row": 6,
+      "column": "issue_code",
+      "equals": "INTERNAL_UTM"
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "tracking-fix-backlog.csv",
+      "row": 7,
+      "column": "issue_code",
+      "equals": "UTM_CASE"
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "tracking-fix-backlog.csv",
+      "row": 9,
+      "column": "priority",
+      "equals": "P2"
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "tracking-fix-backlog.csv",
+      "row": 9,
+      "column": "issue_code",
+      "equals": "DARK_SOCIAL"
+    },
+    {
+      "kind": "contains",
+      "file": "dashboard.html",
+      "equals": "default-src 'none'"
+    },
+    {
+      "kind": "contains",
+      "file": "dashboard.html",
+      "equals": "STRIDE ATHLETICS"
+    },
+    {
+      "kind": "contains",
+      "file": "dashboard.html",
+      "equals": "USD assumed for 1 purchase"
+    },
+    {
+      "kind": "contains",
+      "file": "dashboard.html",
+      "equals": "Without repeats · $1,503.75 matches the store"
+    },
+    {
+      "kind": "contains",
+      "file": "dashboard.html",
+      "equals": "SA-8401 recorded 2 times"
+    },
+    {
+      "kind": "contains",
+      "file": "dashboard.html",
+      "equals": "33.80% direct or unassigned"
+    },
+    {
+      "kind": "contains",
+      "file": "dashboard.html",
+      "equals": "4 links to review"
+    },
+    {
+      "kind": "contains",
+      "file": "dashboard.html",
+      "equals": "Consent Mode v2"
+    }
+  ],
+  "summaryMetrics": [
+    {
+      "label": "Tracking score",
+      "file": "analytics-audit.json",
+      "path": "overallScore"
+    },
+    {
+      "label": "Store orders",
+      "file": "analytics-audit.json",
+      "path": "counts.orders"
+    },
+    {
+      "label": "GA4 purchases",
+      "file": "analytics-audit.json",
+      "path": "funnelCounts.purchase"
+    },
+    {
+      "label": "Repeat revenue",
+      "file": "analytics-audit.json",
+      "path": "revenueReconciliation.duplicateRevenueCents",
+      "format": "usdCents"
+    }
+  ],
+  "screenshot": {
+    "file": "dashboard.html",
+    "title": "Measurement audit",
+    "viewports": [
+      {
+        "viewport": "desktop",
+        "width": 1280,
+        "height": 800
+      },
+      {
+        "viewport": "mobile",
+        "width": 390,
+        "height": 844
+      }
+    ],
+    "checks": [
+      {
+        "selector": "h1",
+        "action": "text",
+        "equals": "Measurement audit"
+      },
+      {
+        "selector": ".ring strong",
+        "action": "text",
+        "equals": "64"
+      },
+      {
+        "selector": ".delta",
+        "action": "text",
+        "equals": "+9.84%"
+      },
+      {
+        "selector": ".totals strong",
+        "action": "count",
+        "equals": 3
+      },
+      {
+        "selector": ".totals div:first-child strong",
+        "action": "text",
+        "equals": "$1,651.75"
+      },
+      {
+        "selector": ".totals div:last-child strong",
+        "action": "text",
+        "equals": "+$148.00"
+      },
+      {
+        "selector": ".pillar",
+        "action": "count",
+        "equals": 5
+      },
+      {
+        "selector": ".flag",
+        "action": "count",
+        "equals": 4
+      },
+      {
+        "selector": ".flag .missing",
+        "action": "count",
+        "equals": 2
+      },
+      {
+        "selector": ".alert",
+        "action": "count",
+        "equals": 2
+      },
+      {
+        "selector": ".alert:first-child strong",
+        "action": "text",
+        "equals": "$148.00 in repeats"
+      },
+      {
+        "selector": ".alert:last-child strong",
+        "action": "text",
+        "equals": "4 links to review"
+      },
+      {
+        "selector": "details",
+        "action": "count",
+        "equals": 10
+      },
+      {
+        "selector": "summary .P0",
+        "action": "count",
+        "equals": 4
+      },
+      {
+        "selector": "script, iframe, link, img",
+        "action": "count",
+        "equals": 0
+      }
+    ]
+  }
+}

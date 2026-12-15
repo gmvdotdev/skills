@@ -1,0 +1,45 @@
+{
+  "sampleCueTimes": [[0.3, 2.45], [3.3, 5.1], [5.3, 6.4], [6.8, 9.4]],
+  "shots": [
+    {
+      "role": "hook",
+      "startSec": 0,
+      "endSec": 2.5,
+      "camera": "Looking down over the counter",
+      "lighting": "Low sun across oak grain",
+      "emotion": "Curious",
+      "visual": "Start in motion. Real hands open a crisp kraft and matte-white parcel box and fold back tissue with a close cardboard rustle.",
+      "demoVisual": "Reveal the jar nestled upright inside."
+    },
+    {
+      "role": "emotion_peak",
+      "startSec": 2.5,
+      "endSec": 5,
+      "camera": "Follow the lift, then hold the front steady",
+      "lighting": "Warm morning sunlight",
+      "emotion": "Pleasantly surprised",
+      "visual": "Lift the product out into the light. Feel its weight, pause in delight and brush a thumb across the finish, clear of the print.",
+      "demoVisual": "Pull out the single NORD jar and face its label toward the lens."
+    },
+    {
+      "role": "product_hero",
+      "startSec": 5,
+      "endSec": 7.5,
+      "camera": "Move close to the fingertips",
+      "lighting": "Grazing window light without glare",
+      "emotion": "Absorbed",
+      "visual": "Inspect a texture or fine detail in close-up. Leave a pause for the sound of handling it.",
+      "demoVisual": "Twist open the brushed steel lid. Hear the metal threads turn and a soft clink as the lid comes free."
+    },
+    {
+      "role": "cta",
+      "startSec": 7.5,
+      "endSec": 10,
+      "camera": "Ease back and settle at counter height",
+      "lighting": "Soft daylight and true contact shadows",
+      "emotion": "Welcoming",
+      "visual": "Set it in its everyday place, front facing forward. Hands withdraw during the spoken invitation. Hold to the end.",
+      "demoVisual": "Place the open jar beside a ceramic coffee cup, lid alongside."
+    }
+  ]
+}

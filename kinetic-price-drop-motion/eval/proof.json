@@ -1,0 +1,58 @@
+{
+  "slug": "kinetic-price-drop-motion",
+  "archetype": "visual-promo-video",
+  "testedAt": "2026-12-11T16:28:20.786Z",
+  "runnerHost": "Local Node.js CLI",
+  "runnerRuntime": "Node.js v24.22.1",
+  "durationMs": 3877.514,
+  "dataSource": "demo-products/kova-espresso.png",
+  "assertionsPassed": 8,
+  "assertionsTotal": 8,
+  "sidekickSupported": false,
+  "summaryMetrics": [
+    {
+      "label": "Flash sale",
+      "value": "Four timed cards for the offer, price drop, perks, and deadline"
+    },
+    {
+      "label": "Demo price",
+      "value": "$349 to $249 · Save $100"
+    },
+    {
+      "label": "Footage options",
+      "value": "Generate with your video key or edit local footage for $0"
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "cover",
+      "title": "Cover preview",
+      "viewport": "16:10",
+      "src": "/api/skill-media/kinetic-price-drop-motion/cover.webp",
+      "width": 1200,
+      "height": 750
+    },
+    {
+      "kind": "video",
+      "title": "Promo video",
+      "viewport": "720x1280",
+      "src": "/api/skill-media/kinetic-price-drop-motion/hover.mp4",
+      "width": 720,
+      "height": 1280
+    }
+  ],
+  "outputFiles": [
+    "captions.srt",
+    "cover.webp",
+    "hover.mp4",
+    "manifest.json",
+    "master.mp4",
+    "overlays",
+    "poster.webp",
+    "prompt-pack.json",
+    "prompt.txt",
+    "qa-strip.png",
+    "storyboard.json",
+    "video-receipt.json"
+  ]
+}

@@ -1,0 +1,557 @@
+{
+  "store": "STRIDE ATHLETICS",
+  "currency": "USD",
+  "valueBasis": "merchandise",
+  "storeDomain": "stride.example",
+  "checkoutDomain": "checkout.shopify.com",
+  "events": [
+    {
+      "event": "view_item",
+      "ecommerce": {
+        "currency": "USD",
+        "value": "148.00",
+        "items": [
+          {
+            "item_id": "TR-01",
+            "item_name": "Tempo Road Runner",
+            "price": "148.00",
+            "quantity": 1
+          }
+        ]
+      }
+    },
+    {
+      "event": "add_to_cart",
+      "ecommerce": {
+        "currency": "USD",
+        "value": "148.00",
+        "items": [
+          {
+            "item_id": "TR-01",
+            "item_name": "Tempo Road Runner",
+            "price": "148.00",
+            "quantity": 1
+          }
+        ]
+      }
+    },
+    {
+      "event": "begin_checkout",
+      "ecommerce": {
+        "currency": "USD",
+        "value": "148.00",
+        "items": [
+          {
+            "item_id": "TR-01",
+            "item_name": "Tempo Road Runner",
+            "price": "148.00",
+            "quantity": 1
+          }
+        ]
+      }
+    },
+    {
+      "event": "purchase",
+      "ecommerce": {
+        "currency": "USD",
+        "value": "148.00",
+        "items": [
+          {
+            "item_id": "TR-01",
+            "item_name": "Tempo Road Runner",
+            "price": "148.00",
+            "quantity": 1
+          }
+        ],
+        "transaction_id": "SA-8401",
+        "tax": "9.62",
+        "shipping": "0.00"
+      }
+    },
+    {
+      "event": "purchase",
+      "ecommerce": {
+        "currency": "USD",
+        "value": "148.00",
+        "items": [
+          {
+            "item_id": "TR-01",
+            "item_name": "Tempo Road Runner",
+            "price": "148.00",
+            "quantity": 1
+          }
+        ],
+        "transaction_id": "SA-8401",
+        "tax": "9.62",
+        "shipping": "0.00"
+      }
+    },
+    {
+      "event": "view_item",
+      "ecommerce": {
+        "currency": "USD",
+        "value": "102.40",
+        "items": [
+          {
+            "item_id": "SH-02",
+            "item_name": "Pace Shorts",
+            "price": "62.50",
+            "quantity": 1
+          },
+          {
+            "item_id": "SO-03",
+            "item_name": "Crew Sock Set",
+            "price": "19.95",
+            "quantity": 2
+          }
+        ]
+      }
+    },
+    {
+      "event": "add_to_cart",
+      "ecommerce": {
+        "currency": "USD",
+        "value": "102.40",
+        "items": [
+          {
+            "item_id": "SH-02",
+            "item_name": "Pace Shorts",
+            "price": "62.50",
+            "quantity": 1
+          },
+          {
+            "item_id": "SO-03",
+            "item_name": "Crew Sock Set",
+            "price": "19.95",
+            "quantity": 2
+          }
+        ]
+      }
+    },
+    {
+      "event": "purchase",
+      "ecommerce": {
+        "currency": "USD",
+        "value": "102.40",
+        "items": [
+          {
+            "item_id": "SH-02",
+            "item_name": "Pace Shorts",
+            "price": "62.50",
+            "quantity": 1
+          },
+          {
+            "item_id": "SO-03",
+            "item_name": "Crew Sock Set",
+            "price": "19.95",
+            "quantity": 2
+          }
+        ],
+        "transaction_id": "SA-8402",
+        "tax": "6.66",
+        "shipping": "0.00"
+      }
+    },
+    {
+      "event": "purchase",
+      "ecommerce": {
+        "currency": "USD",
+        "value": "128.00",
+        "items": [
+          {
+            "item_id": "JK-08",
+            "item_name": "Wind Shell",
+            "price": "128.00",
+            "quantity": 1
+          }
+        ],
+        "transaction_id": "SA-8403",
+        "tax": "8.32",
+        "shipping": "0.00"
+      }
+    },
+    {
+      "event": "purchase",
+      "ecommerce": {
+        "currency": "USD",
+        "value": "124.75",
+        "items": [
+          {
+            "item_id": "TK-05",
+            "item_name": "Cool Mesh Tank",
+            "price": "44.00",
+            "quantity": 2
+          },
+          {
+            "item_id": "BT-01",
+            "item_name": "Trail Belt",
+            "price": "36.75",
+            "quantity": 1
+          }
+        ],
+        "transaction_id": "SA-8404",
+        "tax": "8.11",
+        "shipping": "0.00"
+      }
+    },
+    {
+      "event": "purchase",
+      "ecommerce": {
+        "currency": "USD",
+        "value": "162.00",
+        "items": [
+          {
+            "item_id": "TR-02",
+            "item_name": "Ridge Trail Runner",
+            "price": "162.00",
+            "quantity": 1
+          }
+        ],
+        "transaction_id": "SA-8405",
+        "tax": "10.53",
+        "shipping": "0.00"
+      }
+    },
+    {
+      "event": "purchase",
+      "ecommerce": {
+        "currency": "USD",
+        "value": "47.95",
+        "items": [
+          {
+            "item_id": "CP-02",
+            "item_name": "Five Panel Cap",
+            "price": "28.00",
+            "quantity": 1
+          },
+          {
+            "item_id": "SO-03",
+            "item_name": "Crew Sock Set",
+            "price": "19.95",
+            "quantity": 1
+          }
+        ],
+        "transaction_id": "SA-8406",
+        "tax": "3.12",
+        "shipping": "6.50"
+      }
+    },
+    {
+      "event": "purchase",
+      "ecommerce": {
+        "currency": "USD",
+        "value": "152.00",
+        "items": [
+          {
+            "item_id": "LG-04",
+            "item_name": "Distance Tights",
+            "price": "98.00",
+            "quantity": 1
+          },
+          {
+            "item_id": "BR-06",
+            "item_name": "Support Bra",
+            "price": "54.00",
+            "quantity": 1
+          }
+        ],
+        "transaction_id": "SA-8407",
+        "tax": "9.88",
+        "shipping": "0.00"
+      }
+    },
+    {
+      "event": "purchase",
+      "ecommerce": {
+        "value": "62.50",
+        "items": [
+          {
+            "item_id": "SH-02",
+            "item_name": "Pace Shorts",
+            "price": "62.50",
+            "quantity": 1
+          }
+        ],
+        "transaction_id": "SA-8408",
+        "tax": "4.06",
+        "shipping": "6.50"
+      }
+    },
+    {
+      "event": "purchase",
+      "ecommerce": {
+        "currency": "USD",
+        "value": "117.50",
+        "items": [
+          {
+            "item_id": "HD-09",
+            "item_name": "Recovery Hoodie",
+            "price": "89.50",
+            "quantity": 1
+          },
+          {
+            "item_id": "CP-02",
+            "item_name": "Five Panel Cap",
+            "price": "28.00",
+            "quantity": 1
+          }
+        ],
+        "transaction_id": "SA-8409",
+        "tax": "7.64",
+        "shipping": "0.00"
+      }
+    },
+    {
+      "event": "purchase",
+      "ecommerce": {
+        "currency": "USD",
+        "value": "201.90",
+        "items": [
+          {
+            "item_id": "TR-02",
+            "item_name": "Ridge Trail Runner",
+            "price": "162.00",
+            "quantity": 1
+          },
+          {
+            "item_id": "SO-03",
+            "item_name": "Crew Sock Set",
+            "price": "19.95",
+            "quantity": 2
+          }
+        ],
+        "transaction_id": "SA-8410",
+        "tax": "13.12",
+        "shipping": "0.00"
+      }
+    },
+    {
+      "event": "purchase",
+      "ecommerce": {
+        "currency": "USD",
+        "value": "64.75",
+        "items": [
+          {
+            "item_id": "BT-01",
+            "item_name": "Trail Belt",
+            "price": "36.75",
+            "quantity": 1
+          },
+          {
+            "item_id": "CP-02",
+            "item_name": "Five Panel Cap",
+            "price": "28.00",
+            "quantity": 1
+          }
+        ],
+        "transaction_id": "SA-8411",
+        "tax": "4.21",
+        "shipping": "6.50"
+      }
+    },
+    {
+      "event": "purchase",
+      "ecommerce": {
+        "currency": "USD",
+        "value": "192.00",
+        "items": [
+          {
+            "item_id": "TR-01",
+            "item_name": "Tempo Road Runner",
+            "price": "148.00",
+            "quantity": 1
+          },
+          {
+            "item_id": "TK-05",
+            "item_name": "Cool Mesh Tank",
+            "price": "44.00",
+            "quantity": 1
+          }
+        ],
+        "transaction_id": "SA-8412",
+        "tax": "12.48",
+        "shipping": "0.00"
+      }
+    }
+  ],
+  "orders": [
+    {
+      "transaction_id": "SA-8401",
+      "currency": "USD",
+      "revenue": "148.00"
+    },
+    {
+      "transaction_id": "SA-8402",
+      "currency": "USD",
+      "revenue": "102.40"
+    },
+    {
+      "transaction_id": "SA-8403",
+      "currency": "USD",
+      "revenue": "128.00"
+    },
+    {
+      "transaction_id": "SA-8404",
+      "currency": "USD",
+      "revenue": "124.75"
+    },
+    {
+      "transaction_id": "SA-8405",
+      "currency": "USD",
+      "revenue": "162.00"
+    },
+    {
+      "transaction_id": "SA-8406",
+      "currency": "USD",
+      "revenue": "47.95"
+    },
+    {
+      "transaction_id": "SA-8407",
+      "currency": "USD",
+      "revenue": "152.00"
+    },
+    {
+      "transaction_id": "SA-8408",
+      "currency": "USD",
+      "revenue": "62.50"
+    },
+    {
+      "transaction_id": "SA-8409",
+      "currency": "USD",
+      "revenue": "117.50"
+    },
+    {
+      "transaction_id": "SA-8410",
+      "currency": "USD",
+      "revenue": "201.90"
+    },
+    {
+      "transaction_id": "SA-8411",
+      "currency": "USD",
+      "revenue": "64.75"
+    },
+    {
+      "transaction_id": "SA-8412",
+      "currency": "USD",
+      "revenue": "192.00"
+    }
+  ],
+  "campaigns": [
+    {
+      "internal": false,
+      "url": "https://stride.example/collections/running?utm_source=Meta&utm_medium=paid_social&utm_campaign=winter_miles"
+    },
+    {
+      "internal": false,
+      "url": "https://stride.example/collections/running?utm_source=Instagram&utm_medium=social&utm_campaign=club_run"
+    },
+    {
+      "internal": true,
+      "url": "https://stride.example/collections/running?utm_source=home&utm_medium=banner&utm_campaign=holiday"
+    },
+    {
+      "internal": false,
+      "url": "https://stride.example/collections/running?utm_source=newsletter&utm_medium=email&utm_campaign=restock&email=sample%40example.invalid"
+    },
+    {
+      "internal": false,
+      "url": "https://stride.example/collections/running?utm_source=google&utm_medium=cpc&utm_campaign=brand_search"
+    },
+    {
+      "internal": false,
+      "url": "https://stride.example/collections/running?utm_source=meta&utm_medium=paid_social&utm_campaign=retargeting"
+    },
+    {
+      "internal": false,
+      "url": "https://stride.example/collections/running?utm_source=instagram&utm_medium=social&utm_campaign=training"
+    },
+    {
+      "internal": false,
+      "url": "https://stride.example/collections/running?utm_source=youtube&utm_medium=video&utm_campaign=trail"
+    },
+    {
+      "internal": false,
+      "url": "https://stride.example/collections/running?utm_source=bing&utm_medium=cpc&utm_campaign=running_shoes"
+    },
+    {
+      "internal": false,
+      "url": "https://stride.example/collections/running?utm_source=tiktok&utm_medium=paid_social&utm_campaign=new_year"
+    },
+    {
+      "internal": false,
+      "url": "https://stride.example/collections/running?utm_source=strava&utm_medium=referral&utm_campaign=challenge"
+    },
+    {
+      "internal": false,
+      "url": "https://stride.example/collections/running?utm_source=newsletter&utm_medium=email&utm_campaign=members"
+    },
+    {
+      "internal": false,
+      "url": "https://stride.example/collections/running?utm_source=pinterest&utm_medium=social&utm_campaign=winter"
+    },
+    {
+      "internal": false,
+      "url": "https://stride.example/collections/running?utm_source=google&utm_medium=shopping&utm_campaign=road"
+    }
+  ],
+  "sessions": [
+    {
+      "source": "google",
+      "medium": "organic",
+      "count": 340
+    },
+    {
+      "source": "meta",
+      "medium": "paid_social",
+      "count": 185
+    },
+    {
+      "source": "newsletter",
+      "medium": "email",
+      "count": 95
+    },
+    {
+      "source": "instagram",
+      "medium": "social",
+      "count": 42
+    },
+    {
+      "source": "(direct)",
+      "medium": "(none)",
+      "count": 286
+    },
+    {
+      "source": "(not set)",
+      "medium": "(not set)",
+      "count": 52
+    }
+  ],
+  "consentMode": {
+    "sequence": [
+      "default",
+      "config",
+      "update"
+    ],
+    "defaults": {
+      "EEA": {
+        "ad_storage": "denied",
+        "analytics_storage": "denied"
+      },
+      "UK": {
+        "ad_storage": "denied",
+        "analytics_storage": "denied"
+      }
+    }
+  },
+  "tags": {
+    "measurementIds": [
+      "G-ST4IDE2026"
+    ],
+    "linkerDomains": [
+      "stride.example",
+      "checkout.shopify.com"
+    ],
+    "serverSideParity": true,
+    "conversionApiParity": true
+  }
+}

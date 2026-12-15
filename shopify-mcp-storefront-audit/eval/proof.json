@@ -1,0 +1,53 @@
+{
+  "slug": "shopify-mcp-storefront-audit",
+  "archetype": "storefront-ui",
+  "testedAt": "2026-12-11T16:15:23.358Z",
+  "runnerHost": "Local Node.js CLI",
+  "runnerRuntime": "Node.js v24.22.1 · Playwright 1.58.0 · Chromium 158.0.8127.108",
+  "durationMs": 37.798,
+  "dataSource": "assets/sample-storefront-snapshot.json",
+  "assertionsPassed": 73,
+  "assertionsTotal": 73,
+  "sidekickSupported": true,
+  "summaryMetrics": [
+    {
+      "label": "Readiness score",
+      "value": "75.92%"
+    },
+    {
+      "label": "Readiness grade",
+      "value": "C"
+    },
+    {
+      "label": "Sampled SKUs",
+      "value": 12
+    },
+    {
+      "label": "Price conflicts",
+      "value": 4
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "screenshot",
+      "title": "Shopify MCP storefront audit",
+      "viewport": "desktop",
+      "src": "/proofs/shopify-mcp-storefront-audit/desktop.png",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "kind": "screenshot",
+      "title": "Shopify MCP storefront audit",
+      "viewport": "mobile",
+      "src": "/proofs/shopify-mcp-storefront-audit/mobile.png",
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "outputFiles": [
+    "mcp-readiness-report.json",
+    "agent-fix-backlog.csv",
+    "dashboard.html"
+  ]
+}

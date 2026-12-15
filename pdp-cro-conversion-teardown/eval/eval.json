@@ -1,0 +1,673 @@
+{
+  "slug": "pdp-cro-conversion-teardown",
+  "archetype": "storefront-ui",
+  "sidekickSupported": true,
+  "input": {
+    "file": "assets/sample-pdp-teardown.json",
+    "records": "signals",
+    "minimumRecords": 25
+  },
+  "outputFiles": [
+    "cro-teardown.json",
+    "ab-test-roadmap.csv",
+    "dashboard.html"
+  ],
+  "assertions": [
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "inputMode",
+      "equals": "json+html"
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "product.name",
+      "equals": "SOLA Vitamin C + Ferulic Serum"
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "product.headline",
+      "equals": "Brighter-looking skin in one morning step"
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "product.ctaLabel",
+      "equals": "Add to bag"
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "product.priceCents",
+      "equals": 6800
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "overallScore",
+      "equals": 64
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "assessedPoints",
+      "equals": 100
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "grade",
+      "equals": "D"
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "conversionTier",
+      "equals": "Needs attention"
+    },
+    {
+      "kind": "jsonLength",
+      "file": "cro-teardown.json",
+      "path": "pillarScores",
+      "equals": 7
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "pillarScores.0.earnedPoints",
+      "equals": 15
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "pillarScores.0.maxPoints",
+      "equals": 18
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "pillarScores.1.earnedPoints",
+      "equals": 9
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "pillarScores.1.maxPoints",
+      "equals": 16
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "pillarScores.2.earnedPoints",
+      "equals": 11
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "pillarScores.2.maxPoints",
+      "equals": 15
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "pillarScores.3.earnedPoints",
+      "equals": 3
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "pillarScores.3.maxPoints",
+      "equals": 15
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "pillarScores.4.earnedPoints",
+      "equals": 14
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "pillarScores.4.maxPoints",
+      "equals": 14
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "pillarScores.5.earnedPoints",
+      "equals": 7
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "pillarScores.5.maxPoints",
+      "equals": 12
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "pillarScores.6.earnedPoints",
+      "equals": 5
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "pillarScores.6.maxPoints",
+      "equals": 10
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "pillarScores.0.signals.3.source",
+      "equals": "html"
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "pillarScores.1.signals.0.status",
+      "equals": "gap"
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "pillarScores.2.signals.0.value",
+      "equals": 846
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "pillarScores.3.signals.2.status",
+      "equals": "pass"
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "pillarScores.4.signals.4.source",
+      "equals": "html"
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "pillarScores.5.signals.0.status",
+      "equals": "gap"
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "pillarScores.6.signals.0.value",
+      "equals": 3.6
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "pillarScores.6.signals.2.value",
+      "equals": 19
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "pillarScores.6.signals.3.source",
+      "equals": "html"
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "pillarScores.6.signals.4.status",
+      "equals": "pass"
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "funnelMetrics.monthlyPdpSessions",
+      "equals": 42000
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "funnelMetrics.addToCartRatePct",
+      "equals": 8.8
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "funnelMetrics.checkoutRatePct",
+      "equals": 4.6
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "funnelMetrics.conversionRatePct",
+      "equals": 2.35
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "funnelMetrics.averageOrderValueCents",
+      "equals": 7650
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "funnelMetrics.monthlyBaselineGmvCents",
+      "equals": 7550550
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "experimentCapacity.relativeMdePct",
+      "equals": 20
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "experimentCapacity.targetConversionRatePct",
+      "equals": 2.82
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "experimentCapacity.confidenceLevelPct",
+      "equals": 95
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "experimentCapacity.powerPct",
+      "equals": 80
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "experimentCapacity.sessionsPerVariant",
+      "equals": 17874
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "experimentCapacity.totalSessionsRequired",
+      "equals": 35748
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "experimentCapacity.estimatedRuntimeDays",
+      "equals": 26
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "experimentCapacity.maxSplitRuntimeDays",
+      "equals": 42
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "experimentCapacity.recommendedMethod",
+      "equals": "ab-test"
+    },
+    {
+      "kind": "jsonLength",
+      "file": "cro-teardown.json",
+      "path": "criticalLeaks",
+      "equals": 5
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "criticalLeaks.4.hypothesisId",
+      "equals": "lcp-seconds"
+    },
+    {
+      "kind": "jsonLength",
+      "file": "cro-teardown.json",
+      "path": "quickWins",
+      "equals": 4
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "quickWins.1.hypothesisId",
+      "equals": "returns-near-cta"
+    },
+    {
+      "kind": "jsonLength",
+      "file": "cro-teardown.json",
+      "path": "abTestRoadmap",
+      "equals": 10
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "abTestRoadmap.0.hypothesisId",
+      "equals": "sticky-mobile-cta"
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "abTestRoadmap.0.iceScore",
+      "equals": 57.6
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "abTestRoadmap.1.hypothesisId",
+      "equals": "delivery-near-cta"
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "abTestRoadmap.1.iceScore",
+      "equals": 56.7
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "abTestRoadmap.2.hypothesisId",
+      "equals": "returns-near-cta"
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "abTestRoadmap.2.iceScore",
+      "equals": 50.4
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "abTestRoadmap.3.hypothesisId",
+      "equals": "tiered-bundle"
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "abTestRoadmap.3.iceScore",
+      "equals": 44.8
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "abTestRoadmap.4.hypothesisId",
+      "equals": "selection-help"
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "abTestRoadmap.4.iceScore",
+      "equals": 44.8
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "abTestRoadmap.5.hypothesisId",
+      "equals": "buy-box-faq"
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "abTestRoadmap.5.iceScore",
+      "equals": 39.2
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "abTestRoadmap.6.hypothesisId",
+      "equals": "lcp-seconds"
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "abTestRoadmap.6.iceScore",
+      "equals": 39.2
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "abTestRoadmap.7.hypothesisId",
+      "equals": "uncluttered"
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "abTestRoadmap.7.iceScore",
+      "equals": 33.6
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "abTestRoadmap.8.hypothesisId",
+      "equals": "third-party-scripts"
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "abTestRoadmap.8.iceScore",
+      "equals": 29.4
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "abTestRoadmap.9.hypothesisId",
+      "equals": "review-filters"
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "abTestRoadmap.9.iceScore",
+      "equals": 28.8
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "abTestRoadmap.0.impact",
+      "equals": 9
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "abTestRoadmap.0.confidence",
+      "equals": 8
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "abTestRoadmap.0.ease",
+      "equals": 8
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "abTestRoadmap.0.modeledMonthlyGmv.lowCents",
+      "equals": 113258
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "abTestRoadmap.0.modeledMonthlyGmv.baseCents",
+      "equals": 264269
+    },
+    {
+      "kind": "json",
+      "file": "cro-teardown.json",
+      "path": "abTestRoadmap.2.modeledMonthlyGmv.lowCents",
+      "equals": 75506
+    },
+    {
+      "kind": "delimitedRows",
+      "file": "ab-test-roadmap.csv",
+      "equals": 10
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "ab-test-roadmap.csv",
+      "row": 0,
+      "column": "rank",
+      "equals": "1"
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "ab-test-roadmap.csv",
+      "row": 0,
+      "column": "hypothesis_id",
+      "equals": "sticky-mobile-cta"
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "ab-test-roadmap.csv",
+      "row": 0,
+      "column": "primary_metric",
+      "equals": "PDP purchase conversion rate"
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "ab-test-roadmap.csv",
+      "row": 0,
+      "column": "guardrail_metric",
+      "equals": "Mobile checkout completion rate"
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "ab-test-roadmap.csv",
+      "row": 0,
+      "column": "ice_score",
+      "equals": "57.6"
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "ab-test-roadmap.csv",
+      "row": 0,
+      "column": "est_runtime_days",
+      "equals": "26"
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "ab-test-roadmap.csv",
+      "row": 0,
+      "column": "recommended_method",
+      "equals": "ab-test"
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "ab-test-roadmap.csv",
+      "row": 0,
+      "column": "est_monthly_gmv_low_usd",
+      "equals": "1132.58"
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "ab-test-roadmap.csv",
+      "row": 0,
+      "column": "est_monthly_gmv_base_usd",
+      "equals": "2642.69"
+    },
+    {
+      "kind": "delimitedCell",
+      "file": "ab-test-roadmap.csv",
+      "row": 9,
+      "column": "rank",
+      "equals": "10"
+    },
+    {
+      "kind": "contains",
+      "file": "dashboard.html",
+      "equals": "Content-Security-Policy"
+    },
+    {
+      "kind": "contains",
+      "file": "dashboard.html",
+      "equals": "Seven conversion pillars"
+    },
+    {
+      "kind": "contains",
+      "file": "dashboard.html",
+      "equals": "Modeled estimates"
+    },
+    {
+      "kind": "contains",
+      "file": "dashboard.html",
+      "equals": "26 days"
+    }
+  ],
+  "summaryMetrics": [
+    {
+      "label": "Conversion score",
+      "file": "cro-teardown.json",
+      "path": "overallScore"
+    },
+    {
+      "label": "Purchase conversion",
+      "file": "cro-teardown.json",
+      "path": "funnelMetrics.conversionRatePct",
+      "format": "percent"
+    },
+    {
+      "label": "Estimated test days",
+      "file": "cro-teardown.json",
+      "path": "experimentCapacity.estimatedRuntimeDays"
+    }
+  ],
+  "screenshot": {
+    "file": "dashboard.html",
+    "title": "Product page conversion teardown",
+    "viewports": [
+      {
+        "viewport": "desktop",
+        "width": 1280,
+        "height": 800
+      },
+      {
+        "viewport": "mobile",
+        "width": 390,
+        "height": 844
+      }
+    ],
+    "checks": [
+      {
+        "selector": "h1",
+        "action": "text",
+        "equals": "SOLA Vitamin C + Ferulic Serum"
+      },
+      {
+        "selector": ".score-ring strong",
+        "action": "text",
+        "equals": "64"
+      },
+      {
+        "selector": ".pillar",
+        "action": "count",
+        "equals": 7
+      },
+      {
+        "selector": ".funnel .stage",
+        "action": "count",
+        "equals": 4
+      },
+      {
+        "selector": ".runtime",
+        "action": "text",
+        "equals": "26 days"
+      },
+      {
+        "selector": ".leaks li",
+        "action": "count",
+        "equals": 5
+      },
+      {
+        "selector": ".test-card",
+        "action": "count",
+        "equals": 10
+      },
+      {
+        "selector": "#test-sticky-mobile-cta h3",
+        "action": "text",
+        "equals": "1. Add a sticky mobile buy bar"
+      },
+      {
+        "selector": "script",
+        "action": "count",
+        "equals": 0
+      }
+    ]
+  }
+}

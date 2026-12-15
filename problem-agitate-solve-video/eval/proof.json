@@ -1,0 +1,56 @@
+{
+  "slug": "problem-agitate-solve-video",
+  "archetype": "visual-promo-video",
+  "testedAt": "2026-12-13T16:26:16.711Z",
+  "runnerHost": "Local Node.js CLI",
+  "runnerRuntime": "Node.js v24.22.1",
+  "durationMs": 2788.18,
+  "dataSource": "demo-products/mora-drink.png",
+  "assertionsPassed": 8,
+  "assertionsTotal": 8,
+  "sidekickSupported": false,
+  "summaryMetrics": [
+    {
+      "label": "Video",
+      "value": "10 seconds of vertical footage with stereo sound"
+    },
+    {
+      "label": "Story",
+      "value": "Show the problem, the failed fix, the solution and the offer"
+    },
+    {
+      "label": "Captions",
+      "value": "Four timed cues with room for mobile controls"
+    }
+  ],
+  "artifacts": [
+    {
+      "kind": "cover",
+      "title": "Cover preview",
+      "viewport": "16:10",
+      "src": "/api/skill-media/problem-agitate-solve-video/cover.webp",
+      "width": 1200,
+      "height": 750
+    },
+    {
+      "kind": "video",
+      "title": "Promo video",
+      "viewport": "720x1280",
+      "src": "/api/skill-media/problem-agitate-solve-video/hover.mp4",
+      "width": 720,
+      "height": 1280
+    }
+  ],
+  "outputFiles": [
+    "captions.srt",
+    "cover.webp",
+    "hover.mp4",
+    "manifest.json",
+    "master.mp4",
+    "poster.webp",
+    "prompt-pack.json",
+    "qa-strip.png",
+    "storyboard.json",
+    "video-receipt.json"
+  ]
+}
